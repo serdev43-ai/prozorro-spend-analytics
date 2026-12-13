@@ -46,6 +46,7 @@ contracts as (
     select
         tender_id,
         sum(case when contract_status = 'active' then value_uah end) as contracted_value_uah,
+        sum(case when contract_status = 'active' then value_net_uah end) as contracted_value_net_uah,
         sum(case when contract_status = 'active' then value_usd end) as contracted_value_usd,
         sum(case when contract_status = 'active' then value_eur end) as contracted_value_eur,
         sum(case when contract_status = 'active' then 1 else 0 end) as n_active_contracts
@@ -94,6 +95,11 @@ joined as (
         coalesce(c.max_valid_bids_per_lot, 0) = 1 and coalesce(c.has_published_bids, false) as is_single_bid,
         aw.awarded_value_uah,
         ct.contracted_value_uah,
+        -- savings compare like with like: net contract value when the expected value excludes VAT
+        case
+            when t.value_vat_included = false then coalesce(ct.contracted_value_net_uah, ct.contracted_value_uah)
+            else ct.contracted_value_uah
+        end as contracted_value_savings_basis_uah,
         ct.contracted_value_usd,
         ct.contracted_value_eur,
         coalesce(ct.n_active_contracts, 0) as n_active_contracts
@@ -118,11 +124,13 @@ select
     {{ date_key('tender_date') }} as date_key,
     {{ year_month('tender_date') }} as tender_year_month,
     case
-        when status = 'complete' and expected_value_uah > 0 and contracted_value_uah is not null
-            then {{ money('expected_value_uah - contracted_value_uah') }}
+        when status = 'complete' and expected_value_uah > 0 and contracted_value_savings_basis_uah is not null
+            then {{ money('expected_value_uah - contracted_value_savings_basis_uah') }}
     end as savings_uah,
     case
-        when status = 'complete' and expected_value_uah > 0 and contracted_value_uah is not null
-            then cast((expected_value_uah - contracted_value_uah) / expected_value_uah as {{ type_double() }})
+        when status = 'complete' and expected_value_uah > 0 and contracted_value_savings_basis_uah is not null
+            then cast(
+                (expected_value_uah - contracted_value_savings_basis_uah) / expected_value_uah as {{ type_double() }}
+            )
     end as savings_pct
 from joined
