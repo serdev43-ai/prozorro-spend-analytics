@@ -1,0 +1,56 @@
+# Secrets
+.env
+*.pem
+*-key.json
+*credentials*.json
+service-account*.json
+gcp-*.json
+
+# Data (bronze, warehouse, quarantine, ops) is local only
+data/
+!tests/fixtures/**
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+dbt/.user.yml
+logs/
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+.terraform.lock.hcl.bak
+
+# Airflow (docker volumes / logs)
+airflow/logs/
+airflow/plugins/
+
+# Dashboard (Evidence)
+dashboard/node_modules/
+dashboard/.evidence/
+dashboard/build/
+dashboard/.svelte-kit/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
