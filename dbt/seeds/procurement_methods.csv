@@ -1,0 +1,18 @@
+procurement_method_type,procurement_method,is_competitive,is_above_threshold,description_en,description_uk
+belowThreshold,open,true,false,Simplified procurement (below the open-tender thresholds),Спрощена закупівля
+aboveThreshold,open,true,true,Open tender with special features (wartime regime),Відкриті торги з особливостями
+aboveThresholdUA,open,true,true,Open tender,Відкриті торги
+aboveThresholdEU,open,true,true,Open tender with publication in English,Відкриті торги з публікацією англійською мовою
+competitiveDialogueUA,selective,true,true,Competitive dialogue (stage 1),Конкурентний діалог
+competitiveDialogueEU,selective,true,true,Competitive dialogue with publication in English (stage 1),Конкурентний діалог з публікацією англійською мовою
+competitiveDialogueUA.stage2,selective,true,true,Competitive dialogue (stage 2),Конкурентний діалог (2-й етап)
+competitiveDialogueEU.stage2,selective,true,true,Competitive dialogue with publication in English (stage 2),Конкурентний діалог з публікацією англійською мовою (2-й етап)
+esco,open,true,true,Energy service contract (ESCO) tender,Закупівля енергосервісу
+closeFrameworkAgreementUA,open,true,true,Framework agreement (stage 1),Укладання рамкової угоди
+closeFrameworkAgreementSelectionUA,selective,true,true,Selection under a framework agreement (stage 2),Відбір у межах рамкової угоди
+priceQuotation,selective,true,false,Request for quotations in the electronic catalogue,Запит ціни пропозицій (електронний каталог)
+requestForProposal,open,true,false,Request for proposals,Запит пропозицій
+complexAsset.arma,open,true,false,ARMA asset management tender (not a regular procurement),Тендер АРМА з управління активами
+reporting,limited,false,false,Report on a contract concluded without competition (direct award),Звіт про договір без використання електронної системи
+negotiation,limited,false,true,Negotiated procedure,Переговорна процедура
+negotiation.quick,limited,false,true,Negotiated procedure (urgent),Переговорна процедура (скорочена)

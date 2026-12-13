@@ -1,0 +1,51 @@
+name: prozorro_spend_analytics
+version: "1.0.0"
+config-version: 2
+profile: psa
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+target-path: target
+clean-targets: [target, dbt_packages]
+
+vars:
+  # Calendar spine for dim_date and the FX as-of join
+  date_spine_start: "2015-01-01"
+  date_spine_end: "2028-01-01"
+  # Enables the snapshot-vs-SCD2 equivalence test after scripts/build_fixture_bronze.py --replay-snapshots
+  snapshot_replay: false
+  # HHI above this value = highly concentrated market (US DoJ/FTC 2023 guidelines use 1800; EU and the
+  # classic DoJ threshold use 2500 — we follow the brief: 2500)
+  hhi_high_threshold: 2500
+  dependence_share_threshold: 0.5
+
+models:
+  prozorro_spend_analytics:
+    +persist_docs:
+      relation: true
+      columns: true
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+
+seeds:
+  prozorro_spend_analytics:
+    +schema: marts
+
+snapshots:
+  prozorro_spend_analytics:
+    +target_schema: snapshots
+
+data_tests:
+  prozorro_spend_analytics:
+    +store_failures: false

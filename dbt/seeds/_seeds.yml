@@ -1,0 +1,63 @@
+version: 2
+
+seeds:
+  - name: procurement_methods
+    description: >
+      Procurement method types of the OpenProcurement API with a competitiveness flag.
+      `procurement_method` (open/selective/limited) was verified against the live feed on 2026-12-13
+      (30 feed pages with opt_fields=procurementMethodType,procurementMethod; see docs/sources.md).
+      Non-competitive = the "limited" procedures of the Law of Ukraine "On Public Procurement"
+      (reporting = contract report without the e-system, negotiation, negotiation.quick).
+      is_above_threshold is a coarse label: open tenders and negotiations apply above the thresholds of
+      Art. 3 of the Law; simplified procurement, price quotation and reports below them.
+    config:
+      column_types:
+        procurement_method_type: varchar
+        is_competitive: boolean
+        is_above_threshold: boolean
+    columns:
+      - name: procurement_method_type
+        data_tests: [unique, not_null]
+      - name: procurement_method
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [open, selective, limited]
+      - name: is_competitive
+        data_tests: [not_null]
+
+  - name: regions
+    description: Ukrainian regions (24 oblasts, Kyiv City, Sevastopol City, Autonomous Republic of Crimea) with ISO 3166-2:UA codes, plus an UNKNOWN member.
+    config:
+      column_types:
+        region_code: varchar
+    columns:
+      - name: region_code
+        data_tests: [unique, not_null]
+
+  - name: region_aliases
+    description: Normalised (lower-cased, trimmed) spellings of region names seen in addresses, mapped to ISO codes. Generated from regions.csv with common variants ("обл.", English names, "м.Київ").
+    config:
+      column_types:
+        alias_normalised: varchar
+        region_code: varchar
+    columns:
+      - name: alias_normalised
+        data_tests: [unique, not_null]
+      - name: region_code
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('regions')
+                field: region_code
+
+  - name: cpv_divisions
+    description: >
+      CPV 2008 divisions (first two digits of the code), English names from Commission Regulation (EC)
+      No 213/2008, Annex I. Ukrainian ДК 021:2015 is a translation of CPV 2008 with the same codes.
+    config:
+      column_types:
+        cpv_division: varchar
+    columns:
+      - name: cpv_division
+        data_tests: [unique, not_null]
