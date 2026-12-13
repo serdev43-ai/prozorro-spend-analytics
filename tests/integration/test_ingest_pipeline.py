@@ -15,7 +15,7 @@ from psa.pipeline import ingest_nbu, ingest_prozorro
 from psa.sources.faults import FaultConfig, InjectedCrash
 from psa.sources.nbu.client import NbuClient
 from psa.sources.prozorro.client import ProzorroClient
-from tests.fakes import FIXTURES, FakeProzorro, iso, load_tender_fixtures
+from psa.testing import FIXTURES, FakeProzorro, iso, load_tender_fixtures
 
 pytestmark = pytest.mark.integration
 D0 = datetime(2026, 12, 10, tzinfo=UTC)
@@ -132,7 +132,7 @@ def test_crash_mid_window_then_rerun_matches_clean_run(
 
 
 def test_nbu_ingest_from_fixture_and_cache(settings: Settings) -> None:
-    payload = json.loads((FIXTURES / "nbu" / "exchange_site_20261201_20261212.json").read_text())
+    payload = json.loads((FIXTURES / "nbu" / "exchange_site_20261101_20261212.json").read_text())
     calls: list[str] = []
 
     def handler(request: httpx.Request) -> httpx.Response:

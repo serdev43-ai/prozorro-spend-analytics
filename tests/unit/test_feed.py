@@ -6,7 +6,7 @@ import pytest
 from psa.sources.faults import FaultConfig
 from psa.sources.prozorro.client import ProzorroClient
 from psa.sources.prozorro.feed import FeedStats, iter_changes, offset_epoch, to_utc
-from tests.fakes import FakeProzorro, iso, load_tender_fixtures
+from psa.testing import FakeProzorro, iso, load_tender_fixtures
 
 pytestmark = pytest.mark.unit
 W0 = datetime(2026, 12, 10, tzinfo=UTC)
