@@ -48,6 +48,8 @@ jobs:
       # Builds bronze + DuckDB from recorded fixtures through the real ingestion code, replays
       # dbt snapshots day by day, then runs the full dbt build incl. the SCD2 equivalence test.
       - run: make dbt-ci
+      - name: Planted defects must be caught
+        run: make dq-demo-fail
       - run: make dbt-docs TARGET=ci
 
   sqlfluff:
