@@ -1,0 +1,103 @@
+version: 2
+
+models:
+  - name: agg_buyer_spend_monthly
+    description: "Q1: contracted value per buyer and month (active contracts)."
+    config:
+      meta: {grain: "buyer_key, year_month", owner: analytics, question: 1}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [buyer_key, year_month]
+
+  - name: agg_supplier_spend_monthly
+    description: "Q1: contracted value per supplier and month (pseudonymised individuals)."
+    config:
+      meta: {grain: "supplier_key, year_month", owner: analytics, question: 1}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [supplier_key, year_month]
+
+  - name: agg_competition_by_method_month
+    description: "Q2: valid bids per lot, single-bid share, bid-count distribution."
+    config:
+      meta: {grain: "year_month, procurement_method_type, cpv_division, region_code", owner: analytics, question: 2}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [year_month, procurement_method_type, cpv_division, region_code]
+    columns:
+      - name: single_bid_share
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+
+  - name: agg_noncompetitive_share_month
+    description: "Q3: share of non-competitive procedures by count and contracted value."
+    config:
+      meta: {grain: "year_month, buyer_kind", owner: analytics, question: 3}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [year_month, buyer_kind]
+    columns:
+      - name: noncompetitive_share_count
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+
+  - name: agg_savings_by_method_cpv
+    description: "Q4: savings by year, method and CPV division (complete tenders)."
+    config:
+      meta: {grain: "year, procurement_method_type, cpv_division", owner: analytics, question: 4}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [year, procurement_method_type, cpv_division]
+
+  - name: agg_hhi_cpv_year
+    description: "Q5: Herfindahl-Hirschman Index of suppliers per CPV division and year (shares in %, 0..10 000)."
+    config:
+      meta: {grain: "year, cpv_division", owner: analytics, question: 5}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [year, cpv_division]
+    columns:
+      - name: hhi
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 10000.001
+
+  - name: agg_region_month
+    description: "Q6: spend and competition per region and month."
+    config:
+      meta: {grain: "year_month, region_code", owner: analytics, question: 6}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [year_month, region_code]
+
+  - name: agg_buyer_supplier_dependence_year
+    description: "Q7: per buyer and year, the top-1 supplier share of contracted value; is_dependent when > 50 %."
+    config:
+      meta: {grain: "year, buyer_key", owner: analytics, question: 7}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [year, buyer_key]
+    columns:
+      - name: top_supplier_share
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1.000001

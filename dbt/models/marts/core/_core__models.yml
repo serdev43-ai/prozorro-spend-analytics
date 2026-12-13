@@ -1,0 +1,245 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Calendar dimension.
+    config:
+      meta: {grain: day, owner: analytics}
+    columns:
+      - name: date_key
+        description: yyyymmdd
+        data_tests: [unique, not_null]
+
+  - name: dim_buyer
+    description: >
+      Buyers (procuring entities) as SCD Type 2, derived from the full version history (no MERGE, works
+      on the BigQuery Sandbox). valid_to is exclusive, null for the current row. buyer_sk '-1' = unknown.
+    config:
+      meta: {grain: "buyer_key, valid_from", owner: analytics, scd: type2}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [buyer_key, valid_from]
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "valid_to is null or valid_to > valid_from"
+    columns:
+      - name: buyer_sk
+        description: md5(buyer_key, valid_from)
+        data_tests: [unique, not_null]
+      - name: buyer_key
+        description: "<scheme>:<id> (individuals: IND:<salted sha256>)"
+        data_tests: [not_null]
+      - name: region_code
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_region')
+                field: region_code
+
+  - name: dim_supplier
+    description: Suppliers as SCD Type 2 from award suppliers in all versions. Individual entrepreneurs are pseudonymised (docs/privacy.md).
+    config:
+      meta: {grain: "supplier_key, valid_from", owner: analytics, scd: type2}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [supplier_key, valid_from]
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "valid_to is null or valid_to > valid_from"
+    columns:
+      - name: supplier_sk
+        data_tests: [unique, not_null]
+      - name: supplier_name
+        description: Legal name; 'Individual entrepreneur #<hash>' for individuals
+        data_tests: [not_null]
+
+  - name: dim_cpv
+    description: CPV (ДК 021:2015) codes seen in items with their hierarchy (division=2, group=3, class=4, category=5 digits).
+    config:
+      meta: {grain: cpv_code, owner: analytics}
+    columns:
+      - name: cpv_code
+        data_tests: [unique, not_null]
+      - name: cpv_division
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('cpv_divisions')
+                field: cpv_division
+              config:
+                severity: warn
+
+  - name: dim_procurement_method
+    description: Procurement method types with competitiveness flag (seed) + UNKNOWN.
+    config:
+      meta: {grain: procurement_method_type, owner: analytics}
+    columns:
+      - name: procurement_method_type
+        data_tests: [unique, not_null]
+
+  - name: dim_region
+    description: Regions of Ukraine (ISO 3166-2:UA).
+    config:
+      meta: {grain: region_code, owner: analytics}
+    columns:
+      - name: region_code
+        data_tests: [unique, not_null]
+
+  - name: dim_currency
+    description: Currencies with NBU rates plus UAH.
+    config:
+      meta: {grain: currency_code, owner: analytics}
+    columns:
+      - name: currency_code
+        data_tests: [unique, not_null]
+
+  - name: fct_tenders
+    description: >
+      One row per tender (latest version). Expected value and contracted value in UAH/USD/EUR; competition
+      (valid bids, single bid), competitiveness from the method seed; savings for complete tenders.
+    config:
+      meta: {grain: tender_id, owner: analytics}
+    columns:
+      - name: tender_id
+        data_tests: [unique, not_null]
+      - name: buyer_sk
+        description: SCD2 buyer version as of the tender date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_buyer')
+                field: buyer_sk
+      - name: date_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: procurement_method_type
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_procurement_method')
+                field: procurement_method_type
+              config:
+                severity: warn
+      - name: region_code
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_region')
+                field: region_code
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [draft, active.enquiries, active.tendering, active.pre-qualification,
+                         active.pre-qualification.stand-still, active.auction, active.qualification,
+                         active.qualification.stand-still, active.awarded, active, complete,
+                         unsuccessful, cancelled]
+              config:
+                severity: warn
+      - name: expected_value_uah
+        description: >
+          Expected value in UAH at the NBU rate as of the tender date. Null when the tender has no
+          expected value, which is legitimate for `reporting` tenders (ADR-0011).
+        data_tests:
+          - not_null:
+              config:
+                where: "procurement_method_type <> 'reporting'"
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+      - name: savings_pct
+        description: (expected - contracted) / expected; complete tenders only
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: -1
+                max_value: 1
+              config:
+                severity: warn
+
+  - name: fct_awards
+    description: One row per award. Supplier and buyer SCD2 keys as of the award date.
+    config:
+      meta: {grain: "tender_id, award_id", owner: analytics}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tender_id, award_id]
+    columns:
+      - name: supplier_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_supplier')
+                field: supplier_sk
+      - name: buyer_sk
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_buyer')
+                field: buyer_sk
+
+  - name: fct_contracts
+    description: >
+      One row per contract. Value at the NBU rate as of the contract date (fx_date_source tells which date);
+      contracted value = status 'active'. Integer-range partitioned by signed_year_month on BigQuery.
+    config:
+      meta: {grain: "tender_id, contract_id", owner: analytics}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tender_id, contract_id]
+    columns:
+      - name: supplier_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_supplier')
+                field: supplier_sk
+      - name: buyer_sk
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_buyer')
+                field: buyer_sk
+      - name: value_uah
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+      - name: currency
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_currency')
+                field: currency_code
+      - name: contract_date
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "<= current_date"
+
+  - name: fct_bids
+    description: One row per bid.
+    config:
+      meta: {grain: "tender_id, bid_id", owner: analytics}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tender_id, bid_id]
+    columns:
+      - name: tender_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('fct_tenders')
+                field: tender_id
