@@ -25,7 +25,8 @@ observed as (
         {{ party_name(json_value('sup', '$.identifier.scheme'), json_value('sup', '$.identifier.id'), json_value('sup', '$.name')) }} as supplier_name,
         {{ json_value('sup', '$.address.region') }} as supplier_region,
         {{ json_value('sup', '$.scale') }} as supplier_scale,
-        a.date_modified as observed_at,  -- noqa: RF03 (the unnest macro adds a second relation)
+        -- the unnest macro adds a second relation, so the qualifier is needed despite RF03
+        a.date_modified as observed_at,  -- noqa: RF03
         a.tender_id
     from awards as a
     {{ json_array_elements('a.suppliers_json', 'sup') }}

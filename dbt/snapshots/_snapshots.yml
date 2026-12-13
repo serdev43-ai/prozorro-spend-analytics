@@ -1,0 +1,19 @@
+version: 2
+
+snapshots:
+  - name: snap_buyers
+    description: dbt snapshot of current buyer attributes (DuckDB targets only), used to verify dim_buyer.
+    config:
+      meta: {grain: "buyer_key, dbt_valid_from"}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [buyer_key, dbt_valid_from]
+  - name: snap_suppliers
+    description: dbt snapshot of current supplier attributes (DuckDB targets only), used to verify dim_supplier.
+    config:
+      meta: {grain: "supplier_key, dbt_valid_from"}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [supplier_key, dbt_valid_from]
