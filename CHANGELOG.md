@@ -4,6 +4,9 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Fixed
+- Savings compare expected and contract values on the same VAT basis (ADR-0010).
+
 ### Changed
 - Tender data contract v2 (ADR-0011): `value` is optional because `reporting` tenders may omit it;
   `signerInfo` is opaque and `contractTemplateName` is known. Found by the quarantine threshold on the
@@ -22,3 +25,6 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - dbt project (DuckDB dev/ci, BigQuery prod): cross-db macros, staging, SCD2 buyer/supplier dimensions
   derived from version history (checked against dbt snapshots on DuckDB), Kimball facts, 8 aggregate marts.
 - CI job building dbt on fixture bronze with day-by-day snapshot replay; sqlfluff (dbt templater).
+- Data quality: 126 dbt data tests and 5 unit tests, severity policy, reconciliation tests,
+  `psa dq reconcile` (→ `ops.dq_results`), `psa ops ingest-dbt-artifacts` (→ `ops.dbt_runs`),
+  `make dq-demo-fail` in CI.

@@ -20,6 +20,8 @@ Batch ELT: Prozorro API + NBU FX → bronze Parquet (local) → raw (DuckDB dev/
 - `psa backfill --start --end [--source prozorro|nbu|all]`
 - `psa load duckdb [--start --end] [--changed-only]` → `make dbt-deps && make dbt-build TARGET=dev`
 - `make dbt-ci` — fixture bronze (Dec 6–10 scenario) + snapshot replay + `dbt build --target ci`; `make sqlfluff`
+- `make dq-demo-fail` (needs `make dbt-ci`), `make dq-reconcile`, `make dbt-unit`, `psa ops ingest-dbt-artifacts`
+- `uv run python scripts/data_model_report.py` → paste into docs/data_model.md (real numbers only)
 - `uv run python scripts/gen_contract.py data/bronze/prozorro/tenders > contracts/prozorro_tender.v2.yaml` (contract regeneration, review diff)
 - Fault drills: `FAULT_HTTP_429_RATE`, `FAULT_HTTP_500_RATE`, `FAULT_TIMEOUT_RATE`, `FAULT_DRIFT_RATE`, `FAULT_DUPLICATE_PAGES`, `FAULT_KILL_AFTER_N`
 
@@ -38,4 +40,6 @@ Batch ELT: Prozorro API + NBU FX → bronze Parquet (local) → raw (DuckDB dev/
 - Reading bronze dirs with pyarrow: pass `partitioning=None` (files already carry the partition column).
 - `reporting` tenders may have no top-level `value` (contract v2, ADR-0011); `procuringEntity.signerInfo` is personal data, opaque.
 - DuckDB 2.0: relations have no `.fetchone()`; use `con.execute(sql).fetchall()`.
+- Contract `value.amount` is gross; when the tender's `valueAddedTaxIncluded=false` compare with `amountNet` (ADR-0010).
+- CPV `99999999-9` is Prozorro's "not elsewhere classified" placeholder (division 99, not CPV 2008).
 - dbt 1.12: generic test args go under `arguments:`; `dbt.type_float()` is 32-bit on DuckDB → `type_double()` macro.
