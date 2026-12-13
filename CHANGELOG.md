@@ -18,3 +18,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Bronze writer with union-then-truncate idempotency, atomic writes and per-partition manifests.
 - ODCS v3.2.0 data contracts, Pydantic mirror, schema-drift log and quarantine with threshold failure.
 - Run metrics in `data/ops/ingest_runs`, fault injection flags for failure drills.
+- DuckDB raw loader (`psa load duckdb`): per-partition DELETE + INSERT in one transaction, load ledger.
+- dbt project (DuckDB dev/ci, BigQuery prod): cross-db macros, staging, SCD2 buyer/supplier dimensions
+  derived from version history (checked against dbt snapshots on DuckDB), Kimball facts, 8 aggregate marts.
+- CI job building dbt on fixture bronze with day-by-day snapshot replay; sqlfluff (dbt templater).

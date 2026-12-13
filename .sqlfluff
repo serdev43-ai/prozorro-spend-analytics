@@ -1,0 +1,29 @@
+[sqlfluff]
+templater = dbt
+dialect = duckdb
+max_line_length = 140
+# Relaxed: layout rules that fight Jinja-heavy SQL; AL03 because UNION ALL branches (unknown
+# members) inherit column names from the first branch.
+exclude_rules = LT05, ST06, RF04, AM04, ST05, LT14, AL03
+large_file_skip_byte_limit = 50000
+
+[sqlfluff:templater:dbt]
+project_dir = dbt
+profiles_dir = dbt
+profile = psa
+target = ci
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.literals]
+capitalisation_policy = lower
+
+[sqlfluff:rules:aliasing.table]
+aliasing = explicit
+
+[sqlfluff:rules:aliasing.column]
+aliasing = explicit
