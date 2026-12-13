@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: int_fx__daily_asof
+    description: Calendar spine × currency with the latest NBU rate on or before each day (as-of / forward fill). UAH = 1.
+    config:
+      meta: {grain: "date_day, currency_code", owner: data-engineering}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [date_day, currency_code]
+    columns:
+      - name: rate_date_used
+        description: Date of the NBU rate actually used (<= date_day)
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "<= date_day"
+
+  - name: int_buyers__versions
+    description: Buyer attribute states from all tender versions; only real changes create rows (hash vs lag). First state valid since 1900-01-01.
+    config:
+      meta: {grain: "buyer_key, valid_from", owner: data-engineering}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [buyer_key, valid_from]
+
+  - name: int_buyers__current
+    description: Latest attributes per buyer; source of the DuckDB snapshot.
+    config:
+      meta: {grain: buyer_key, owner: data-engineering}
+    columns:
+      - name: buyer_key
+        data_tests: [unique, not_null]
+
+  - name: int_suppliers__versions
+    description: Supplier attribute states from all award suppliers in all tender versions (pseudonymised).
+    config:
+      meta: {grain: "supplier_key, valid_from", owner: data-engineering}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [supplier_key, valid_from]
+
+  - name: int_suppliers__current
+    description: Latest attributes per supplier; source of the DuckDB snapshot.
+    config:
+      meta: {grain: supplier_key, owner: data-engineering}
+    columns:
+      - name: supplier_key
+        data_tests: [unique, not_null]
+
+  - name: int_tenders__competition
+    description: Valid bids per tender lot ('__tender__' when the tender has no lots), single-bid flag and competitiveness of the method.
+    config:
+      meta: {grain: "tender_id, lot_key", owner: data-engineering}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tender_id, lot_key]
+    columns:
+      - name: n_valid_bids
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+
+  - name: int_contracts__fx
+    description: Contracts with supplier (via award), FX date choice and values in UAH/USD/EUR.
+    config:
+      meta: {grain: "tender_id, contract_id", owner: data-engineering}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tender_id, contract_id]
+    columns:
+      - name: fx_date_source
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [date_signed, contract_date, award_date, tender_date]
