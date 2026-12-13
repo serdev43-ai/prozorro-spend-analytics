@@ -23,6 +23,8 @@ class Settings(BaseSettings):
     prozorro_opt_fields: str = DEFAULT_OPT_FIELDS
     prozorro_max_tenders_per_window: int | None = None
     prozorro_method_types: str = ""  # comma list; empty = all methods
+    # Deterministic sample of tender ids in percent (ADR-009). 100 = everything.
+    prozorro_sample_pct: float = Field(default=100.0, gt=0, le=100)
     prozorro_max_retries: int = 6
     prozorro_circuit_breaker_threshold: int = 10
     prozorro_timeout_s: float = 30.0
