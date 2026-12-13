@@ -1,0 +1,3683 @@
+{
+ "data": {
+  "description": "",
+  "criteria": [
+   {
+    "id": "9495ee67091246e7a53d785ef82923f8",
+    "description": "Замовник має незаперечні докази того, що учасник процедури закупівлі пропонує, дає або погоджується дати прямо чи опосередковано будь-якій службовій (посадовій) особі замовника, іншого державного органу винагороду в будь-якій формі (пропозиція щодо найму на роботу, цінна річ, послуга тощо) з метою вплинути на прийняття рішення щодо визначення переможця процедури закупівлі або застосування замовником певної процедури закупівлі",
+    "source": "procuringEntity",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.MISINTERPRETATION"
+    },
+    "title": "Наявність впливу на прийняття рішення замовника",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.1"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "b4c3d5fd277d4ae3be57e5dfb1bcc1f9",
+      "description": "Підтверджується, що",
+      "requirements": [
+       {
+        "id": "725a07fc08764c97ae511450757c1429",
+        "title": "Учасник процедури закупівлі пропонує, дає або погоджується дати прямо чи опосередковано будь-якій службовій (посадовій) особі замовника, іншого державного органу винагороду в будь-якій формі (пропозиція щодо найму на роботу, цінна річ, послуга тощо) з метою вплинути на прийняття рішення щодо визначення переможця процедури закупівлі або застосування замовником певної процедури закупівлі",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "3de020f55cea45ada56db74eca0952ef"
+         }
+        ],
+        "status": "cancelled",
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "a09a78121952462e8cfc0c6114c00353",
+    "description": "Відомості про юридичну особу, яка є учасником процедури закупівлі, внесено до Єдиного державного реєстру осіб, які вчинили корупційні або пов’язані з корупцією правопорушення; Службову (посадову) особу учасника процедури закупівлі, яку уповноважено учасником представляти його інтереси під час проведення процедури закупівлі, фізичну особу, яка є учасником, було притягнуто згідно із законом до відповідальності за вчинення корупційного правопорушення або правопорушення, пов’язаного з корупцією",
+    "source": "winner",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.CONVICTIONS.CORRUPTION"
+    },
+    "title": "Вчинення корупційних правопорушень",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.2"
+     },
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.3"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "eec6661c1f5449ebaf92fb47bfd76e82",
+      "description": "Юридичною особою підтверджується, що",
+      "requirements": [
+       {
+        "id": "faca1c03f1414fc5b2b13e63de0fa16b",
+        "title": "Відомості про учасника процедури закупівлі не внесено до Єдиного державного реєстру осіб, які вчинили корупційні або пов'язані з корупцією правопорушення",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "c5f36f45576a43e7830654dc96ef42ca"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       },
+       {
+        "id": "d515c3246084486b83dc7c74b5f7eaef",
+        "title": "Службову (посадову) особу учасника процедури закупівлі, яку уповноважено учасником представляти його інтереси під час проведення процедури закупівлі, не було притягнуто згідно із законом до відповідальності за вчинення корупційного правопорушення або правопорушення, пов'язаного з корупцією",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "279c8cf521ca4b228af50d521cad0345"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       }
+      ]
+     },
+     {
+      "id": "eadff168a09244cc90375cb86e8d6c70",
+      "description": "Фізичною особою підтверджується, що",
+      "requirements": [
+       {
+        "id": "630891dea18849c4aaf49c088b9bf301",
+        "title": "Учасника процедури закупівлі не було притягнуто згідно із законом до відповідальності за вчинення корупційного правопорушення або правопорушення, пов'язаного з корупцією",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "402b8cd0f3cb4550a677153f60b23f8a"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "a80aadd9e9144bb797687d6b7e7f7d93",
+    "description": "Cуб’єкт господарювання (учасник) протягом останніх трьох років притягувався до відповідальності за порушення, передбачене пунктом 4 частини другої статті 6, пунктом 1 статті 50 Закону України \"Про захист економічної конкуренції\", у вигляді вчинення антиконкурентних узгоджених дій, що стосуються спотворення результатів тендерів",
+    "source": "tenderer",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.CONVICTIONS.FRAUD"
+    },
+    "title": "Вчинення економічних правопорушень",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.4"
+     },
+     {
+      "version": "2024-05-16",
+      "identifier": {
+       "id": "2210-III",
+       "legalName": "Закон України \"Про захист економічної конкуренції\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/2210-14#n46"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "6.2.4"
+     },
+     {
+      "version": "2024-05-16",
+      "identifier": {
+       "id": "2210-III",
+       "legalName": "Закон України \"Про захист економічної конкуренції\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/2210-14#n456"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "50.1"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "d06d44f9b8164ed2839e61a50a2b5589",
+      "description": "Підтверджується, що",
+      "requirements": [
+       {
+        "id": "7d83f8221aa045f08c229ce9538cec97",
+        "title": "Учасник процедури закупівлі протягом останніх трьох років не притягувався до відповідальності за порушення у вигляді вчинення антиконкурентних узгоджених дій, що стосуються спотворення результатів торгів, аукціонів, конкурсів, тендерів",
+        "dataType": "boolean",
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "1e3b4b38d8bb439f8b944dde6153861c",
+    "description": "Службова (посадова) особа учасника процедури закупівлі, яка підписала тендерну пропозицію (або уповноважена на підписання договору в разі переговорної процедури закупівлі) або фізична особа, яка є учасником процедури закупівлі, була засуджена за кримінальне правопорушення, вчинене з корисливих мотивів (зокрема, пов’язане з хабарництвом, шахрайством та відмиванням коштів), судимість з якої не знято або не погашено у встановленому законом порядку",
+    "source": "winner",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.CONVICTIONS.PARTICIPATION_IN_CRIMINAL_ORGANISATION"
+    },
+    "title": "Вчинення кримінальних правопорушень",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.5"
+     },
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.6"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "f3da2f07740d4a128ef3f8be100760a8",
+      "description": "Фізичною особою підтверджується, що",
+      "requirements": [
+       {
+        "id": "b3b76bcbfe36429faf71a2ec5799baf6",
+        "title": "Учасник процедури закупівлі не був засуджений за кримінальне правопорушення, вчинене з корисливих мотивів (зокрема, пов’язане з хабарництвом та відмиванням коштів), судимість з якої знято або погашено у встановленому законом порядку",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "067f4758b09d48b8b8d368bcc9f1f5aa"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       }
+      ]
+     },
+     {
+      "id": "32029da3f0ca438f80e445905ee52e84",
+      "description": "Юридичною особою підтверджується, що",
+      "requirements": [
+       {
+        "id": "61c96ffb3be84d7a88e1ebb97ab3d75a",
+        "title": "Службова (посадова) особа учасника процедури закупівлі, яка підписала тендерну пропозицію (або уповноважена на підписання договору в разі переговорної процедури закупівлі), не була засуджена за кримінальне правопорушення, вчинене з корисливих мотивів (зокрема, пов’язане з хабарництвом, шахрайством та відмиванням коштів), судимість з якої знято або погашено у встановленому законом порядку",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "5b8b27e2aab34df4b8fa27cb6145c03d"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "f95ca37ba45d4aa99776deac53dab54d",
+    "description": "Тендерна пропозиція подана учасником конкурентної процедури закупівлі або участь у переговорній процедурі бере учасник, який є пов’язаною особою з іншими учасниками процедури закупівлі та/або з уповноваженою особою (особами), та/або з керівником замовника",
+    "source": "procuringEntity",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.MISCONDUCT.MARKET_DISTORTION"
+    },
+    "title": "Наявність зв'язку учасника з іншими учасниками процедури або замовником",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.7"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "d83a01811d064c5186b5956733f10795",
+      "description": "Підтверджується, що",
+      "requirements": [
+       {
+        "id": "bb7d974e2e3a4f0bacc425cea82394e5",
+        "title": "Учасник процедури закупівлі є пов'язаною особою з іншими учасниками та/або з уповноваженою особою (особами), та/або з керівником замовника",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "14a8cace8603485a95ba6f1f2ac6a06a"
+         }
+        ],
+        "status": "cancelled",
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "107cb94423604bd2b5b7939b2eff7757",
+    "description": "Учасник процедури закупівлі визнаний у встановленому законом порядку банкрутом та стосовно нього відкрита ліквідаційна процедура",
+    "source": "winner",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.BUSINESS.BANKRUPTCY"
+    },
+    "title": "Порушення справи про банкрутство",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.8"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "ccdd54128f6c495ca146297b29c8ad89",
+      "description": "Підтверджується, що",
+      "requirements": [
+       {
+        "id": "4c32a7aa126b4c428e6732419380f26c",
+        "title": "Учасник процедури закупівлі не визнаний у встановленому законом порядку банкрутом та стосовно нього не відкрита ліквідаційна процедура",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "d1a00377d0fb4440a90c0fd6dd7dd7a0"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "de5422b0a38d43b7876daaf83127e3fe",
+    "description": "Учасник процедури закупівлі є особою, до якої застосовано санкцію у виді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\"",
+    "source": "tenderer",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
+    },
+    "title": "Вчинення правопорушень, повʼязаних із застосуванням санкцій",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.11"
+     },
+     {
+      "version": "2024-04-08",
+      "identifier": {
+       "id": "1644-VII",
+       "legalName": "Закон України \"Про санкції\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/1644-18"
+      },
+      "type": "NATIONAL_LEGISLATION"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "0b74058e8b5b486784750d3eb69b132f",
+      "description": "Підтверджується, що",
+      "requirements": [
+       {
+        "id": "3d435283455a4af28dfcc43de7ec4559",
+        "title": "Учасник процедури закупівлі не є особою, до якої застосовано санкцію у вигляді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\"",
+        "dataType": "boolean",
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "8807cbea7cf9486f9e162124b61c6ccc",
+    "description": "Cлужбова (посадова) особа учасника процедури закупівлі, яку уповноважено учасником представляти його інтереси під час проведення процедури закупівлі, фізичну особу, яка є учасником, було притягнуто згідно із законом до відповідальності за вчинення правопорушення, пов’язаного з використанням дитячої праці чи будь-якими формами торгівлі людьми",
+    "source": "winner",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.CONVICTIONS.CHILD_LABOUR-HUMAN_TRAFFICKING"
+    },
+    "title": "Вчинення правопорушень, пов'язаних з використанням дитячої праці чи будь-якими формами торгівлі людьми",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.12"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "721278c4a3994ce597c8111302915ec4",
+      "description": "Фізичною особою підтверджується, що",
+      "requirements": [
+       {
+        "id": "23233dba99874af587814994cbc3c698",
+        "title": "Учасника процедури закупівлі не було притягнуто згідно із законом до відповідальності за вчинення правопорушення, пов'язаного з використанням дитячої праці чи будь-якими формами торгівлі людьми",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "cb8743e1949b4c3b91f7620aa8dc8e74"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       }
+      ]
+     },
+     {
+      "id": "b8c9dea1ee094ca9aedce75d89da376d",
+      "description": "Юридичною особою підтверджується, що",
+      "requirements": [
+       {
+        "id": "139e8e66e7e84cabac1fdd0779f7a17a",
+        "title": "Службова (посадова) особа учасника процедури закупівлі, яку уповноважено учасником представляти його інтереси під час проведення процедури закупівлі не було притягнуто згідно із законом до відповідальності за вчинення правопорушення, пов'язаного з використанням дитячої праці чи будь-якими формами торгівлі людьми",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "39c9c9d392cc41cb96a9538d1f4d7d3f"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "5eb16657a44048d19871696030fc3cae",
+    "description": "Учасник процедури закупівлі має заборгованість із сплати податків і зборів (обов’язкових платежів), крім випадку, якщо такий учасник здійснив заходи щодо розстрочення і відстрочення такої заборгованості у порядку та на умовах, визначених законодавством країни реєстрації такого учасника",
+    "source": "winner",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.CONTRIBUTIONS.PAYMENT_OF_TAXES"
+    },
+    "title": "Наявність заборгованості зі сплати податків і зборів",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.13"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "210b35f20d0d4f87a8e51b9ed07f6553",
+      "description": "При відсутності заборгованості підтверджується, що",
+      "requirements": [
+       {
+        "id": "4319ecf2966241ea8802fb3be0209124",
+        "title": "Учасник процедури закупівлі не має заборгованості зі сплати податків і зборів (обов'язкових платежів)",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "83f3060494c34b58bbf54726e0fc1894"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       }
+      ]
+     },
+     {
+      "id": "4f73a771a06e4853a3499671b4616d02",
+      "description": "При наявності заборгованності підтверджується, що",
+      "requirements": [
+       {
+        "id": "19c9970af15648829c4fb56cd5dacf6c",
+        "title": "Учасник процедури закупівлі здійснив заходи щодо розстрочення і відстрочення такої заборгованості у порядку та на умовах, визначених законодавством країни реєстрації такого учасника",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "6629adcf13974a348320f3db8a703a6a"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       },
+       {
+        "id": "b48c7b9889e445ceb358e4404fe66b8c",
+        "title": "Характер та причина існуючої заборгованості",
+        "dataType": "string",
+        "status": "cancelled",
+        "expectedValues": [
+         "Відсутність коштів",
+         "Бухгалтерська помилка",
+         "Адміністративні та технічні причини",
+         "Особливості діяльності під час воєнного стану"
+        ],
+        "expectedMinItems": 1,
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       },
+       {
+        "id": "480e35aee73348d18480e1e61e69a388",
+        "title": "Сума існуючої заборгованості, грн.",
+        "dataType": "number",
+        "status": "cancelled",
+        "unit": {
+         "code": "E50",
+         "name": "одиниця"
+        },
+        "minValue": 0.0,
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "0014c4d4fb86425ab392ac9106d4d533",
+    "description": "Замовник може прийняти рішення про відмову учаснику в участі у процедурі закупівлі та може відхилити тендерну пропозицію учасника в разі, якщо учасник процедури закупівлі не виконав свої зобов’язання за раніше укладеним договором про закупівлю з цим самим замовником, що призвело до його дострокового розірвання, і було застосовано санкції у вигляді штрафів та/або відшкодування збитків - протягом трьох років з дати дострокового розірвання такого договору. Учасник процедури закупівлі, що перебуває в обставинах, зазначених у частині другій цієї статті, може надати підтвердження вжиття заходів для доведення своєї надійності, незважаючи на наявність відповідної підстави для відмови в участі у процедурі закупівлі. Для цього учасник (суб’єкт господарювання) повинен довести, що він сплатив або зобов’язався сплатити відповідні зобов’язання та відшкодування завданих збитків. Якщо замовник вважає таке підтвердження достатнім, учаснику не може бути відмовлено в участі в процедурі закупівлі",
+    "source": "winner",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
+    },
+    "title": "Наявність не виконаних зобов'язань за раніше укладеним договором",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1273"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.2"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "dab60a2eaddd47f2a8b814249be49339",
+      "description": "При відсутності не виконаних зобов'язань за раніше укладеним договором підтверджується, що",
+      "requirements": [
+       {
+        "id": "89a691204ccb49f9be1907e32c9079ee",
+        "title": "Учасник процедури закупівлі не мав з цим самим замовником договору про закупівлю, який було достроково розірвано через невиконання учасником своїх зобов’язань із застосуванням санкцій у вигляді штрафів та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору",
+        "dataType": "boolean",
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       }
+      ]
+     },
+     {
+      "id": "7cfdd32d05194fb0b592a72efdf2c0bc",
+      "description": "При наявності не виконаних зобов'язань за раніше укладеним договором підтверджується, що",
+      "requirements": [
+       {
+        "id": "7e581e4d556e49d9874f77942862b636",
+        "title": "Учасник процедури закупівлі вжив заходів для доведення своєї надійності, а саме: сплатив або зобовʼязався сплатити відповідні зобовʼязання та відшкодування завданих збитків",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "4851f253cdd44eec80e314a14c0f249c"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "70e4755c708943e4ab2543648e8aa238",
+    "description": "У Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань відсутня інформація, передбачена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\" (крім нерезидентів)",
+    "source": "tenderer",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.NATIONAL.OTHER"
+    },
+    "title": "Наявність інших підстав для відмови в участі у процедурі закупівлі",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.9"
+     },
+     {
+      "version": "2024-09-23",
+      "identifier": {
+       "id": "755-IV",
+       "legalName": "Закон України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/755-15#n160"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "9.2.9"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "2075dfd71d544db69b1e71242ae403a8",
+      "description": "Резидентом підтверджується, що",
+      "requirements": [
+       {
+        "id": "ba84b27d74604c02a36628923e22d042",
+        "title": "У Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань присутня інформація, передбачена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\"",
+        "dataType": "boolean",
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       }
+      ]
+     },
+     {
+      "id": "db66d5c5f02c43748645dbd1b90facd5",
+      "description": "Нерезидентом підтверджується, що",
+      "requirements": [
+       {
+        "id": "4910cf185c454724bb6e932647450a34",
+        "title": "Учасник процедури закупівлі є нерезидентом",
+        "dataType": "boolean",
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "55309302e213467691adb4bc625a5aae",
+    "description": "Строк, протягом якого тендерні пропозиції вважаються дійсними, але не менше 90 днів із дати кінцевого строку подання тендерних пропозицій",
+    "source": "tenderer",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.OTHER.BID.VALIDITY_PERIOD"
+    },
+    "title": "Строк дії тендерної пропозиції",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1398"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "22.2.11"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "34213962e8cc4798a38a040329def7ee",
+      "description": "Підтверджується, що",
+      "requirements": [
+       {
+        "id": "afa15f37d1994aca91ac03807064024c",
+        "title": "Строк дії тендерної пропозиції із дати кінцевого строку подання тендерних пропозицій",
+        "dataType": "integer",
+        "status": "cancelled",
+        "unit": {
+         "code": "DAY",
+         "name": "день"
+        },
+        "expectedValue": 90,
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "18f4c7692c4c4b81be4804e939109d9e",
+    "description": "Тендерна пропозиція та усі документи, які передбачені вимогами тендерної документації і додатками до неї, складаються українською мовою.\nЯкщо в складі тендерної пропозиції надається документ на іншій мові, ніж українська, учасник надає автентичний переклад цього документа українською мовою. Відповідальність за якість та достовірність перекладу несе учасник. Тексти повинні бути автентичними, визначальним є текст викладений українською мовою.\nДана вимога не відноситься до власних назв та/або загальноприйнятих визначень, термінів, малюнків, креслень тощо",
+    "source": "tenderer",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.OTHER.BID.LANGUAGE"
+    },
+    "title": "Мова (мови) тендерної пропозиції",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1398"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "21.2.8"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "bd74d6acef3c4325905e407faa677b6d",
+      "description": "Підтверджується, що",
+      "requirements": [
+       {
+        "id": "5f90213db6b041c3a1319ceec53f6b93",
+        "title": "Мова тендерної пропозиції",
+        "dataType": "string",
+        "status": "cancelled",
+        "dataSchema": "ISO 639-3",
+        "expectedValues": [
+         "ukr"
+        ],
+        "expectedMinItems": 1,
+        "datePublished": "2026-11-12T20:44:09.995483+02:00"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "date": "2026-12-06T16:00:41.702571+02:00",
+  "dateModified": "2026-12-06T16:00:41.702571+02:00",
+  "dateCreated": "2026-11-12T20:44:09.452593+02:00",
+  "tenderID": "UA-2026-11-12-017599-a",
+  "status": "cancelled",
+  "owner": "prom.ua",
+  "title": "Запасні частини 9 тендер",
+  "mainProcurementCategory": "goods",
+  "procurementMethod": "open",
+  "contractChangeRationaleTypes": {
+   "durationExtension": {
+    "description_en": "Extension of the period of the procurement contract duration and the term of obligations fulfilment regarding the transfer of goods, implementation of works and provision of services in case of documented objective circumstances that led to such extension, including circumstances of force majeure, delays in funding of procuring entitys expenditures, provided that such changes will not increase the sum of money specified in the procurement contract",
+    "title_en": "Clause 4, Part 5, Article 41",
+    "description_uk": "Продовження строку дії договору про закупівлю та строку виконання зобов’язань щодо передачі товару, виконання робіт, надання послуг у разі виникнення документально підтверджених об’єктивних обставин, що спричинили таке продовження, у тому числі обставин непереборної сили, затримки фінансування витрат замовника, за умови що такі зміни не призведуть до збільшення суми, визначеної в договорі про закупівлю",
+    "title_uk": "Пункт 4 частини 5 статті 41",
+    "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
+    "scheme": "LAW922"
+   },
+   "fiscalYearExtension": {
+    "description_en": "Еffect of the procurement contract may be extended for a period sufficient for conduction of the procurement procedure/simplified procurement at the beginning of the next year in volume that does not exceed 20% of the sum specified in the initial procurement contract concluded in the previous year, if expenditures for achieving this goal are approved in the prescribed manner",
+    "title_en": "Part 6 of Article 41",
+    "description_uk": "Дія договору про закупівлю може бути продовжена на строк, достатній для проведення процедури закупівлі/спрощеної закупівлі на початку наступного року в обсязі, що не перевищує 20 відсотків суми, визначеної в початковому договорі про закупівлю, укладеному в попередньому році, якщо видатки на досягнення цієї цілі затверджено в установленому порядку",
+    "title_uk": "Частина 6 статті 41",
+    "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
+    "scheme": "LAW922"
+   },
+   "priceClarification": {
+    "description_en": "Drawing up a contract price, specified in accordance with the approved project documentation for the purchase contract, specified in paragraph three of part one of this article",
+    "title_en": "Clause 2, Part 7, Article 41",
+    "description_uk": "Складання договірної ціни, уточненої відповідно до затвердженої проектної документації до договору про закупівлю, зазначеного в абзаці третьому частини першої цієї статті",
+    "title_uk": "Пункт 2 частини 7 статті 41",
+    "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
+    "scheme": "LAW922"
+   },
+   "itemPriceVariation": {
+    "description_en": "An increase in the price per unit of goods by up to 10 percent in proportion to the increase in the market price of such goods in the event of fluctuations in the market price of such goods, provided that such a change does not lead to an increase in the amount specified in the procurement contract; - no more than once every 90 days from the date of signing the procurement contract/making changes to such a contract regarding an increase in the price per unit of goods. The restriction on the timing of changes in the price per unit of goods does not apply in cases of changes in the terms of the contract for the procurement of gasoline and diesel fuel, natural gas, and electricity",
+    "title_en": "Clause 2, Part 5, Article 41",
+    "description_uk": "Збільшення ціни за одиницю товару до 10 відсотків пропорційно збільшенню ціни такого товару на ринку у разі коливання ціни такого товару на ринку за умови, що така зміна не призведе до збільшення суми, визначеної в договорі про закупівлю, - не частіше ніж один раз на 90 днів з моменту підписання договору про закупівлю/внесення змін до такого договору щодо збільшення ціни за одиницю товару. Обмеження щодо строків зміни ціни за одиницю товару не застосовується у випадках зміни умов договору про закупівлю бензину та дизельного пального, природного газу та електричної енергії",
+    "title_uk": "Пункт 2 частини 5 статті 41",
+    "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
+    "scheme": "LAW922"
+   },
+   "priceReduction": {
+    "description_en": "Аpproval of price changes in the procurement contract in the direction of reduction (without changing the quantity (volume) and quality of goods, works and services), including in case of fluctuations in the price of goods on the market",
+    "title_en": "Clause 5, Part 5, Article 41",
+    "description_uk": "Погодження зміни ціни в договорі про закупівлю в бік зменшення (без зміни кількості (обсягу) та якості товарів, робіт і послуг), у тому числі у разі коливання ціни товару на ринку",
+    "title_uk": "Пункт 5 частини 5 статті 41",
+    "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
+    "scheme": "LAW922"
+   },
+   "qualityImprovement": {
+    "description_en": "Іmprovement of the item's quality, provided that such improvement will not increase the sum of money specified in the procurement contract",
+    "title_en": "Clause 3, Part 5, Article 41",
+    "description_uk": "Покращення якості предмета закупівлі, за умови що таке покращення не призведе до збільшення суми, визначеної в договорі про закупівлю",
+    "title_uk": "Пункт 3 частини 5 статті 41",
+    "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
+    "scheme": "LAW922"
+   },
+   "taxRate": {
+    "description_en": "Changes in the price in the purchase contract due to changes in tax and duty rates and/or changes in the conditions for granting tax benefits - in proportion to the change in such rates and/or tax benefits",
+    "title_en": "Clause 6, Part 5, Article 41",
+    "description_uk": "Зміни ціни в договорі про закупівлю у зв’язку зі зміною ставок податків і зборів та/або зміною умов щодо надання пільг з оподаткування - пропорційно до зміни таких ставок та/або пільг з оподаткування",
+    "title_uk": "Пункт 6 частини 5 статті 41",
+    "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
+    "scheme": "LAW922"
+   },
+   "thirdParty": {
+    "description_en": "Changes in the consumer price index established in accordance with the legislation by state statistics bodies, changes in foreign currency exchange rates, changes in stock market quotes or Platts, ARGUS indicators of regulated prices (tariffs) and standards applied in the procurement contract, if the procurement contract establishes the procedure for changing the price",
+    "title_en": "Clause 7, Part 5, Article 41",
+    "description_uk": "Зміни встановленого згідно із законодавством органами державної статистики індексу споживчих цін, зміни курсу іноземної валюти, зміни біржових котирувань або показників Platts, ARGUS регульованих цін (тарифів) і нормативів, що застосовуються в договорі про закупівлю, у разі встановлення в договорі про закупівлю порядку зміни ціни",
+    "title_uk": "Пункт 7 частини 5 статті 41",
+    "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
+    "scheme": "LAW922"
+   },
+   "volumeCuts": {
+    "description_en": "Reduction of the procurement's volume, particularly taking into account the actual expenditures of the procuring entity",
+    "title_en": "Clause 1, Part 5, Article 41",
+    "description_uk": "Зменшення обсягів закупівлі, зокрема з урахуванням фактичного обсягу видатків замовника",
+    "title_uk": "Пункт 1 частини 5 статті 41",
+    "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
+    "scheme": "LAW922"
+   }
+  },
+  "milestones": [
+   {
+    "id": "4f3207bf55ac48569e5544d9c74021c0",
+    "title": "signingTheContract",
+    "description": "Поставка товару здійснюється з розвантаженням, протягом 5 (п'яти) календарних днів після підписання договору, але не пізніше 05.12.2026 року. За невчасне постачання товару нараховується пеня.",
+    "type": "delivery",
+    "code": "standard",
+    "percentage": 100.0,
+    "duration": {
+     "days": 5,
+     "type": "calendar"
+    },
+    "sequenceNumber": 1,
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "6655b24d38f445ee889e59ad2db30302",
+    "title": "deliveryOfGoods",
+    "description": "Замовник має право на відстрочення платежу за поставлений товар до кінця поточного бюджетного року, без нарахування штрафних санкцій та за умови відсутності у Замовника бюджетних призначень за відповідним цільовим використанням.",
+    "type": "financing",
+    "code": "postpayment",
+    "percentage": 100.0,
+    "duration": {
+     "days": 10,
+     "type": "banking"
+    },
+    "sequenceNumber": 2,
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   }
+  ],
+  "submissionMethod": "electronicAuction",
+  "guarantee": {
+   "amount": 0.0,
+   "currency": "UAH"
+  },
+  "enquiryPeriod": {
+   "startDate": "2026-11-12T20:44:09.452593+02:00",
+   "endDate": "2026-11-18T00:00:00+02:00",
+   "clarificationsUntil": "2026-11-19T00:00:00+02:00"
+  },
+  "tenderPeriod": {
+   "startDate": "2026-11-18T00:00:00+02:00",
+   "endDate": "2026-11-20T00:00:00+02:00"
+  },
+  "items": [
+   {
+    "id": "cf51b305b4da44babeb75b469b7372de",
+    "description": "Фільтр повітряний Toyota Hilux VIII 2.4D/2.8D (15-), (з металевою сіткою), (кожен фільтр в індивідуа",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "58167bc306794e51b8cc56086fcb0709",
+    "description": "Фільтр масляний Kia, Mazda, Honda, Subaru D=68mm, H=87mm, M20x1.5",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "e5d5a03ab09146efa8972c3706b8f7a5",
+    "description": "Фільтр паливний Ford Transit 2.0D-2.4D (00-06)",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "eb6ae42ae64e484f870f75acd6542191",
+    "description": "Комплект ремня ГРМ",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "394f44788c6142fba444c8f64f180b54",
+    "description": "Втулка стабілізатора",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 2.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "ad1e5e3e01f44c86ba1aaf486f700d46",
+    "description": "Тяга стабілізатора / стійка стабілізатора",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 2.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "9ba6eb34ada244d088bd912f9fcd9e11",
+    "description": "Осьовий шарнір, кермова тяга",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "4a76b9c9465a431c87e8a3ef4c9114a8",
+    "description": "Опора кульова",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 2.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "fb1c25ffd9fe48dc9332dff4dd4249bb",
+    "description": "Колодки гальмівні бар. зад. Transit (FWD) 00-",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "724db98fdcbc491bace7e9aa038a841a",
+    "description": "Осьовий шарнір, рульова тяга",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "426793d99a1140d099a15bd412044243",
+    "description": "Накінечник кермової тяги",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 2.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "b1d1a2ad5bca480f80460c740e5d6b4c",
+    "description": "Комплект гальмівних колодок",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "f9f0826c828c48da8ffa6ed74db6170e",
+    "description": "LANDROVER Шарова опора нижн.лів./прав.Freelander",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 2.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "5987f31406ca44d48d22e952f9c81384",
+    "description": "Сайлентблок тяги задньої підвіски пд ричага",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 4.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "809252d70f8d469c8ac1105e1bfda298",
+    "description": "Колодки барабанні",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "01e1a7d1680c46c29badd309e23ab99f",
+    "description": "Болт",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 2.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "853288f7de1d4a16847e0f4b69a6a8b8",
+    "description": "Тяга кермова",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "013d163e4cc24e13a5197c9b1b7064c2",
+    "description": "Наконечник рульової тяги",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "d7a057a0fc984999b6aa7191373c60b9",
+    "description": "Сайлентблок",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 2.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "63c4790adc8e406fac2d11bf4209b95f",
+    "description": "Накінечник кермової тяги",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "b3b3697f53254ac693be7a22e094860d",
+    "description": "Кермова тяга",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "3078ef66a9f6401f9a863837295b548a",
+    "description": "Сайлентблок тяги задньої підвіски під важеля",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 4.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "66f3b0a2d37e40ed960bdaae8cec91ce",
+    "description": "Сайлентблок тяги",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 2.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "cdff206dd5e8449eab5db25fccb33881",
+    "description": "Колодки гальмівні HONDA CIVIC передн.",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "7d5dddf277b34198be14d84bef746914",
+    "description": "Гальмівний барабан",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 2.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "708f4a54a3334d639c6f54ec2d34d539",
+    "description": "Диск гальмівний",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 2.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "65a4e964e4ff42bcbfa576fdd446ef51",
+    "description": "Фільтр масляний Kia, Mazda, Honda, Subaru D=68mm, H=87mm, M20x1.5",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "c320c97180844a238d89f355c9afa779",
+    "description": "Фільтр повітряний",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "b1623ffb76db4f019f50a07237d1ca34",
+    "description": "Паливний фільтр",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "ca5901f340324f9e9cac15edc18ada5f",
+    "description": "Фільтр салону",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "227ad3c9f4d242f283602fb5e03dad0f",
+    "description": "Фільтр паливний MB 405D, 408D, 709D, 809",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 2.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "74b14bb8995342c3a8c74b1eac0bb46e",
+    "description": "Фільтр повітря",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "7e4cf04538804bee8c6ab8a94ad0bafb",
+    "description": "Масляний фільтр",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "64b97f6923374a26951068034801f914",
+    "description": "Фільтр осушувача повітря",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "05b074db1bc24b67a9ecde8206d6ea1a",
+    "description": "Оливний фільтр",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "4bb89e0f1b5d43e1aaaccb5f2a9d2fb2",
+    "description": "Фільтр паливний",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 2.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "4eef70ba9e0b4c0b974e8e664190e9ae",
+    "description": "Фільтр повітряний",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "9688142963564f08b4bd0e230948a1a7",
+    "description": "Ущільнювальне кільце",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 4.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "49b949c6832d4f3085cfd0376a6f2797",
+    "description": "Ущільнююче кільце",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 4.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "3967c149c50844ef986d26cd2d11930e",
+    "description": "Кульова опора, нижня",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 2.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "46c82111de7045b1a9b9d236c75c306c",
+    "description": "Регулятор пічки",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "6829b8b8cf3f456fa463128c3a2820bb",
+    "description": "Рокер клапана ГБЦ",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 4.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "2b3ea6ba056447e082e5a7af20c827ef",
+    "description": "Рокер клапана ГБЦ (впуск)",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 4.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "6768aabf2ecc4f69b095990beb06b2a4",
+    "description": "Прокладка клапанної кришки",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   },
+   {
+    "id": "a8e1229bc5b34a3591281d791de859dc",
+    "description": "Реле",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Запасні частини до вантажних транспортних засобів, фургонів та легкових автомобілів",
+     "scheme": "ДК021",
+     "id": "34330000-9"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-05T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "locality": "м.Слов'янськ",
+     "region": "Донецька область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "70082942ed13454087e29553a3ecf812"
+   }
+  ],
+  "procurementMethodType": "belowThreshold",
+  "awardCriteria": "lowestCost",
+  "procuringEntity": {
+   "name": "ВІЙСЬКОВА ЧАСТИНА А7048",
+   "identifier": {
+    "scheme": "UA-EDR",
+    "id": "26623371",
+    "legalName": "ВІЙСЬКОВА ЧАСТИНА А7048"
+   },
+   "address": {
+    "countryName": "Україна"
+   },
+   "contactPoint": {
+    "name": "Contact ab6aa7",
+    "email": "contact-904fb7@example.org",
+    "telephone": "+380001328811"
+   },
+   "kind": "defense"
+  },
+  "value": {
+   "currency": "UAH",
+   "valueAddedTaxIncluded": false,
+   "amount": 57930.15
+  },
+  "lots": [
+   {
+    "title": "Запасні частини 9 тендер",
+    "description": "",
+    "status": "active",
+    "id": "70082942ed13454087e29553a3ecf812",
+    "date": "2026-11-12T20:44:09.452593+02:00",
+    "value": {
+     "currency": "UAH",
+     "valueAddedTaxIncluded": false,
+     "amount": 57930.15
+    },
+    "minimalStep": {
+     "currency": "UAH",
+     "valueAddedTaxIncluded": false,
+     "amount": 579.3
+    },
+    "guarantee": {
+     "amount": 0.0,
+     "currency": "UAH"
+    },
+    "auctionPeriod": {
+     "startDate": "2026-11-20T13:54:40.495000+02:00",
+     "endDate": "2026-11-20T14:23:41.294865+02:00"
+    },
+    "auctionUrl": "https://auctions.prozorro.gov.ua/tenders/f51a6c46b1694c858233d323371436da_70082942ed13454087e29553a3ecf812"
+   }
+  ],
+  "noticePublicationDate": "2026-11-12T20:45:06.327311+02:00",
+  "bids": [
+   {
+    "items": [
+     {
+      "id": "cf51b305b4da44babeb75b469b7372de",
+      "description": "Фільтр повітряний Toyota Hilux VIII 2.4D/2.8D (15-), (з металевою сіткою), (кожен фільтр в індивідуа",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "58167bc306794e51b8cc56086fcb0709",
+      "description": "Фільтр масляний Kia, Mazda, Honda, Subaru D=68mm, H=87mm, M20x1.5",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "e5d5a03ab09146efa8972c3706b8f7a5",
+      "description": "Фільтр паливний Ford Transit 2.0D-2.4D (00-06)",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "eb6ae42ae64e484f870f75acd6542191",
+      "description": "Комплект ремня ГРМ",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "394f44788c6142fba444c8f64f180b54",
+      "description": "Втулка стабілізатора",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "ad1e5e3e01f44c86ba1aaf486f700d46",
+      "description": "Тяга стабілізатора / стійка стабілізатора",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "9ba6eb34ada244d088bd912f9fcd9e11",
+      "description": "Осьовий шарнір, кермова тяга",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "4a76b9c9465a431c87e8a3ef4c9114a8",
+      "description": "Опора кульова",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "fb1c25ffd9fe48dc9332dff4dd4249bb",
+      "description": "Колодки гальмівні бар. зад. Transit (FWD) 00-",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "724db98fdcbc491bace7e9aa038a841a",
+      "description": "Осьовий шарнір, рульова тяга",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "426793d99a1140d099a15bd412044243",
+      "description": "Накінечник кермової тяги",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "b1d1a2ad5bca480f80460c740e5d6b4c",
+      "description": "Комплект гальмівних колодок",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "f9f0826c828c48da8ffa6ed74db6170e",
+      "description": "LANDROVER Шарова опора нижн.лів./прав.Freelander",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "5987f31406ca44d48d22e952f9c81384",
+      "description": "Сайлентблок тяги задньої підвіски пд ричага",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 4.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "809252d70f8d469c8ac1105e1bfda298",
+      "description": "Колодки барабанні",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "01e1a7d1680c46c29badd309e23ab99f",
+      "description": "Болт",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "853288f7de1d4a16847e0f4b69a6a8b8",
+      "description": "Тяга кермова",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "013d163e4cc24e13a5197c9b1b7064c2",
+      "description": "Наконечник рульової тяги",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "d7a057a0fc984999b6aa7191373c60b9",
+      "description": "Сайлентблок",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "63c4790adc8e406fac2d11bf4209b95f",
+      "description": "Накінечник кермової тяги",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "b3b3697f53254ac693be7a22e094860d",
+      "description": "Кермова тяга",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "3078ef66a9f6401f9a863837295b548a",
+      "description": "Сайлентблок тяги задньої підвіски під важеля",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 4.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "66f3b0a2d37e40ed960bdaae8cec91ce",
+      "description": "Сайлентблок тяги",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "cdff206dd5e8449eab5db25fccb33881",
+      "description": "Колодки гальмівні HONDA CIVIC передн.",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "7d5dddf277b34198be14d84bef746914",
+      "description": "Гальмівний барабан",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "708f4a54a3334d639c6f54ec2d34d539",
+      "description": "Диск гальмівний",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "65a4e964e4ff42bcbfa576fdd446ef51",
+      "description": "Фільтр масляний Kia, Mazda, Honda, Subaru D=68mm, H=87mm, M20x1.5",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "c320c97180844a238d89f355c9afa779",
+      "description": "Фільтр повітряний",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "b1623ffb76db4f019f50a07237d1ca34",
+      "description": "Паливний фільтр",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "ca5901f340324f9e9cac15edc18ada5f",
+      "description": "Фільтр салону",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "227ad3c9f4d242f283602fb5e03dad0f",
+      "description": "Фільтр паливний MB 405D, 408D, 709D, 809",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "74b14bb8995342c3a8c74b1eac0bb46e",
+      "description": "Фільтр повітря",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "7e4cf04538804bee8c6ab8a94ad0bafb",
+      "description": "Масляний фільтр",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "64b97f6923374a26951068034801f914",
+      "description": "Фільтр осушувача повітря",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "05b074db1bc24b67a9ecde8206d6ea1a",
+      "description": "Оливний фільтр",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "4bb89e0f1b5d43e1aaaccb5f2a9d2fb2",
+      "description": "Фільтр паливний",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "4eef70ba9e0b4c0b974e8e664190e9ae",
+      "description": "Фільтр повітряний",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "9688142963564f08b4bd0e230948a1a7",
+      "description": "Ущільнювальне кільце",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 4.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "49b949c6832d4f3085cfd0376a6f2797",
+      "description": "Ущільнююче кільце",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 4.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "3967c149c50844ef986d26cd2d11930e",
+      "description": "Кульова опора, нижня",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "46c82111de7045b1a9b9d236c75c306c",
+      "description": "Регулятор пічки",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "6829b8b8cf3f456fa463128c3a2820bb",
+      "description": "Рокер клапана ГБЦ",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 4.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "2b3ea6ba056447e082e5a7af20c827ef",
+      "description": "Рокер клапана ГБЦ (впуск)",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 4.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "6768aabf2ecc4f69b095990beb06b2a4",
+      "description": "Прокладка клапанної кришки",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "a8e1229bc5b34a3591281d791de859dc",
+      "description": "Реле",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     }
+    ],
+    "lotValues": [
+     {
+      "value": {
+       "amount": 41528.88,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": false
+      },
+      "relatedLot": "70082942ed13454087e29553a3ecf812",
+      "status": "active",
+      "date": "2026-11-19T16:38:51.126456+02:00",
+      "initialValue": {
+       "amount": 41528.88,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": false
+      }
+     }
+    ],
+    "tenderers": [
+     {
+      "name": "ТОВАРИСТВО З ОБМЕЖЕНОЮ ВІДПОВІДАЛЬНІСТЮ \"АВТОНОВА-Д ПЛЮС\"",
+      "identifier": {
+       "scheme": "UA-EDR",
+       "id": "42055235",
+       "legalName": "ТОВАРИСТВО З ОБМЕЖЕНОЮ ВІДПОВІДАЛЬНІСТЮ \"АВТОНОВА-Д ПЛЮС\"",
+       "uri": "https://autonovad.ua/"
+      },
+      "address": {
+       "streetAddress": "Україна, 01011, місто Київ, ВУЛИЦЯ ПАНАСА МИРНОГО , будинок 16/13 ЛІТЕРА А",
+       "locality": "Київ",
+       "region": "Київська область",
+       "postalCode": "01011",
+       "countryName": "Україна"
+      },
+      "contactPoint": {
+       "name": "Contact e1afbe",
+       "email": "contact-f4532e@example.org",
+       "telephone": "+380003091760"
+      },
+      "scale": "large"
+     }
+    ],
+    "status": "active",
+    "id": "469a5ecb1c2b4841813a141bfb020f94",
+    "date": "2026-11-19T16:38:51.126456+02:00",
+    "financialDocuments": [
+     {
+      "confidentiality": "public",
+      "documentType": "commercialProposal",
+      "id": "5246e07088474f5c9d51289a2f5ee0e7",
+      "datePublished": "2026-11-19T14:53:56.254432+02:00",
+      "hash": "md5:fe7b2748141f744cab0719ecce2af134",
+      "title": "АВТОНОВА КОМЕРЦІЙНА 41528,88_9-й.xlsx",
+      "format": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "url": "https://public-docs.prozorro.gov.ua/get/8b559a9ca1034c2bae8310c1902eceb8?Signature=QcoGhiYgU%2BTSWbhMMY5wkJMwR3IU5l%2BQ6c9tvIFB9fU8eox12jzFfHv4efNGO4hgEhswo2nWLb7h1ydCW0I2DQ%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "dateModified": "2026-11-19T14:53:56.254432+02:00",
+      "language": "uk"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "commercialProposal",
+      "relatedItem": "70082942ed13454087e29553a3ecf812",
+      "hash": "md5:0178c5ce89bec265eaf759a54f3186dc",
+      "title": "Цінова пропозиція.docx",
+      "format": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "url": "https://public-docs.prozorro.gov.ua/get/88556d5ed08c4484a8e2515c4b1557be?Signature=uEzHj%2FDNLOON0fVgMNQHv%2Brpo3TvWDu%2FxeSvLpavXe3aIo%2Bn2EyQyYedKLznEnJ8mNU3qWzINo8rlYjsa9a%2BCA%3D%3D&KeyID=52462340",
+      "documentOf": "lot",
+      "language": "uk",
+      "id": "e7103fb14a4e455896ee4f6e84a39342",
+      "datePublished": "2026-11-25T14:00:16.800515+02:00",
+      "dateModified": "2026-11-25T14:00:16.800515+02:00"
+     }
+    ],
+    "eligibilityDocuments": [
+     {
+      "confidentiality": "public",
+      "documentType": "eligibilityDocuments",
+      "id": "e5b0bf4b790849e790a50a8313a1d8ed",
+      "datePublished": "2026-11-19T14:53:56.254432+02:00",
+      "hash": "md5:e8e1bab46fa800d5ab9b625e6ffa7f51",
+      "title": "Витяг Автонова-Д Плюс від 02.03.2026 року.pdf",
+      "format": "application/pdf",
+      "url": "https://public-docs.prozorro.gov.ua/get/0de661e94b564f299d17bd5685b049c2?Signature=hr%2Fyigv9EGytwlhCSC2soJM4GdqVshxYt7DL6yBQbFJH5LafdKdXCbXWb6sqhVhf2S15HUogI1Q6r2FSJUhWAw%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "dateModified": "2026-11-19T14:53:56.254432+02:00",
+      "language": "uk"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "eligibilityDocuments",
+      "id": "4f405d1c929749968addcb8156fcc2a0",
+      "datePublished": "2026-11-19T14:53:56.254432+02:00",
+      "hash": "md5:0893c23974f0a3aa2dadd2f4b1b86c72",
+      "title": "Довідка 2026 р. (1).pdf",
+      "format": "application/pdf",
+      "url": "https://public-docs.prozorro.gov.ua/get/d3a5bdaca2c94f8eb286c190b4aeeace?Signature=aWD3NjuD9u3j3Hwqlv8AWERXN2Vd5C%2FXElr3dIOW9f9VC2Usea1UYT13i7nSM0WZOpQe4uTuiNB4pR69vqQICA%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "dateModified": "2026-11-19T14:53:56.254432+02:00",
+      "language": "uk"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "eligibilityDocuments",
+      "id": "404bacfedca34af2b9166ec288f33801",
+      "datePublished": "2026-11-19T14:53:56.254432+02:00",
+      "hash": "md5:ff35eeecfd8bed5709e9dafed78c0e28",
+      "title": "наказ на Наумова.pdf",
+      "format": "application/pdf",
+      "url": "https://public-docs.prozorro.gov.ua/get/426df560b2fb4e869d86d8759fe8730f?Signature=RRlCzPyhReAVKo%2Bav1fb%2FXQ5cceoV9OcOC3t%2FZ7eB7IcOwg%2FYSAAVUJFx35AMavngXmuRPysODrxKjgh%2B%2FKqCg%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "dateModified": "2026-11-19T14:53:56.254432+02:00",
+      "language": "uk"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "eligibilityDocuments",
+      "id": "e38f30a02e244d4485c39ac1a52eaec9",
+      "datePublished": "2026-11-19T14:53:56.254432+02:00",
+      "hash": "md5:bf401b211ad2612b8e0fb1c087d8e194",
+      "title": "Протокол директор Наумов.pdf",
+      "format": "application/pdf",
+      "url": "https://public-docs.prozorro.gov.ua/get/fa5bf8c83432488fb83ce7a746a3bbff?Signature=Wdy8JQIgIy7fZ0VMPguG3mwHT88O9DVJxtV%2FITR0KRIru4qiRA0UR8NY6FjC4cuzqC%2BuEbisgS1SvJtqvZx1AA%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "dateModified": "2026-11-19T14:53:56.254432+02:00",
+      "language": "uk"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "eligibilityDocuments",
+      "id": "5cd3c05e367743d9b93bcef009cf376d",
+      "datePublished": "2026-11-19T14:53:56.254432+02:00",
+      "hash": "md5:19d604f79f75d017561b63fa57079495",
+      "title": "Свідоцтво платника ПДВ Плюс.PDF",
+      "format": "application/pdf",
+      "url": "https://public-docs.prozorro.gov.ua/get/a95287c321d34c0fbe2af5519f34aefd?Signature=%2Bzyfo3rbtYlVUfFS24a0dkNrv3zOCGdwUuhPEUxHHwiCkkOJ9s4BcxSmlY7%2B61dMm7i7BY3IGlS%2BprW7ICNJCQ%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "dateModified": "2026-11-19T14:53:56.254432+02:00",
+      "language": "uk"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "eligibilityDocuments",
+      "id": "4c958a3707f14918979cde9ca838ee0f",
+      "datePublished": "2026-11-19T14:53:56.254432+02:00",
+      "hash": "md5:f507fea21a5ce994577138fa02d4043b",
+      "title": "Статут 2023 року нова редакція.pdf",
+      "format": "application/pdf",
+      "url": "https://public-docs.prozorro.gov.ua/get/d35d77398b734b8a85e4a69407ca43aa?Signature=4k0Y%2FjQl8prGXfERjP74GBAndaMePzFcMQw5EmmLU%2BRiZkomh1j9qxJbubZMPPV38PD82b3xB4b3rtdswl0DBg%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "dateModified": "2026-11-19T14:53:56.254432+02:00",
+      "language": "uk"
+     }
+    ],
+    "submissionDate": "2026-11-19T16:38:51.126456+02:00"
+   },
+   {
+    "items": [
+     {
+      "id": "cf51b305b4da44babeb75b469b7372de",
+      "description": "Фільтр повітряний Toyota Hilux VIII 2.4D/2.8D (15-), (з металевою сіткою), (кожен фільтр в індивідуа",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "58167bc306794e51b8cc56086fcb0709",
+      "description": "Фільтр масляний Kia, Mazda, Honda, Subaru D=68mm, H=87mm, M20x1.5",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "e5d5a03ab09146efa8972c3706b8f7a5",
+      "description": "Фільтр паливний Ford Transit 2.0D-2.4D (00-06)",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "eb6ae42ae64e484f870f75acd6542191",
+      "description": "Комплект ремня ГРМ",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "394f44788c6142fba444c8f64f180b54",
+      "description": "Втулка стабілізатора",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "ad1e5e3e01f44c86ba1aaf486f700d46",
+      "description": "Тяга стабілізатора / стійка стабілізатора",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "9ba6eb34ada244d088bd912f9fcd9e11",
+      "description": "Осьовий шарнір, кермова тяга",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "4a76b9c9465a431c87e8a3ef4c9114a8",
+      "description": "Опора кульова",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "fb1c25ffd9fe48dc9332dff4dd4249bb",
+      "description": "Колодки гальмівні бар. зад. Transit (FWD) 00-",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "724db98fdcbc491bace7e9aa038a841a",
+      "description": "Осьовий шарнір, рульова тяга",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "426793d99a1140d099a15bd412044243",
+      "description": "Накінечник кермової тяги",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "b1d1a2ad5bca480f80460c740e5d6b4c",
+      "description": "Комплект гальмівних колодок",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "f9f0826c828c48da8ffa6ed74db6170e",
+      "description": "LANDROVER Шарова опора нижн.лів./прав.Freelander",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "5987f31406ca44d48d22e952f9c81384",
+      "description": "Сайлентблок тяги задньої підвіски пд ричага",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 4.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "809252d70f8d469c8ac1105e1bfda298",
+      "description": "Колодки барабанні",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "01e1a7d1680c46c29badd309e23ab99f",
+      "description": "Болт",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "853288f7de1d4a16847e0f4b69a6a8b8",
+      "description": "Тяга кермова",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "013d163e4cc24e13a5197c9b1b7064c2",
+      "description": "Наконечник рульової тяги",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "d7a057a0fc984999b6aa7191373c60b9",
+      "description": "Сайлентблок",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "63c4790adc8e406fac2d11bf4209b95f",
+      "description": "Накінечник кермової тяги",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "b3b3697f53254ac693be7a22e094860d",
+      "description": "Кермова тяга",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "3078ef66a9f6401f9a863837295b548a",
+      "description": "Сайлентблок тяги задньої підвіски під важеля",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 4.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "66f3b0a2d37e40ed960bdaae8cec91ce",
+      "description": "Сайлентблок тяги",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "cdff206dd5e8449eab5db25fccb33881",
+      "description": "Колодки гальмівні HONDA CIVIC передн.",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "7d5dddf277b34198be14d84bef746914",
+      "description": "Гальмівний барабан",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "708f4a54a3334d639c6f54ec2d34d539",
+      "description": "Диск гальмівний",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "65a4e964e4ff42bcbfa576fdd446ef51",
+      "description": "Фільтр масляний Kia, Mazda, Honda, Subaru D=68mm, H=87mm, M20x1.5",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "c320c97180844a238d89f355c9afa779",
+      "description": "Фільтр повітряний",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "b1623ffb76db4f019f50a07237d1ca34",
+      "description": "Паливний фільтр",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "ca5901f340324f9e9cac15edc18ada5f",
+      "description": "Фільтр салону",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "227ad3c9f4d242f283602fb5e03dad0f",
+      "description": "Фільтр паливний MB 405D, 408D, 709D, 809",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "74b14bb8995342c3a8c74b1eac0bb46e",
+      "description": "Фільтр повітря",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "7e4cf04538804bee8c6ab8a94ad0bafb",
+      "description": "Масляний фільтр",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "64b97f6923374a26951068034801f914",
+      "description": "Фільтр осушувача повітря",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "05b074db1bc24b67a9ecde8206d6ea1a",
+      "description": "Оливний фільтр",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "4bb89e0f1b5d43e1aaaccb5f2a9d2fb2",
+      "description": "Фільтр паливний",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "4eef70ba9e0b4c0b974e8e664190e9ae",
+      "description": "Фільтр повітряний",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "9688142963564f08b4bd0e230948a1a7",
+      "description": "Ущільнювальне кільце",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 4.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "49b949c6832d4f3085cfd0376a6f2797",
+      "description": "Ущільнююче кільце",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 4.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "3967c149c50844ef986d26cd2d11930e",
+      "description": "Кульова опора, нижня",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "46c82111de7045b1a9b9d236c75c306c",
+      "description": "Регулятор пічки",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "6829b8b8cf3f456fa463128c3a2820bb",
+      "description": "Рокер клапана ГБЦ",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 4.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "2b3ea6ba056447e082e5a7af20c827ef",
+      "description": "Рокер клапана ГБЦ (впуск)",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 4.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "6768aabf2ecc4f69b095990beb06b2a4",
+      "description": "Прокладка клапанної кришки",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     },
+     {
+      "id": "a8e1229bc5b34a3591281d791de859dc",
+      "description": "Реле",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0,
+      "relatedLot": "70082942ed13454087e29553a3ecf812"
+     }
+    ],
+    "lotValues": [
+     {
+      "value": {
+       "amount": 52440.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": false
+      },
+      "relatedLot": "70082942ed13454087e29553a3ecf812",
+      "status": "active",
+      "date": "2026-11-19T15:58:24.942534+02:00",
+      "initialValue": {
+       "amount": 52440.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": false
+      }
+     }
+    ],
+    "tenderers": [
+     {
+      "name": "ФОП 3a3612",
+      "identifier": {
+       "scheme": "UA-EDR",
+       "id": "0000074867",
+       "legalName": "ФОП 3a3612"
+      },
+      "address": {
+       "countryName": "Україна"
+      },
+      "contactPoint": {
+       "name": "Contact bee8e6",
+       "email": "contact-2d41dc@example.org",
+       "telephone": "+380009018767"
+      },
+      "scale": "sme"
+     }
+    ],
+    "status": "active",
+    "id": "f1bec6072809490f862b68a01469d782",
+    "date": "2026-11-19T15:58:24.942534+02:00",
+    "submissionDate": "2026-11-19T15:58:24.942534+02:00"
+   },
+   {
+    "items": [
+     {
+      "id": "cf51b305b4da44babeb75b469b7372de",
+      "description": "Фільтр повітряний Toyota Hilux VIII 2.4D/2.8D (15-), (з металевою сіткою), (кожен фільтр в індивідуа",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "58167bc306794e51b8cc56086fcb0709",
+      "description": "Фільтр масляний Kia, Mazda, Honda, Subaru D=68mm, H=87mm, M20x1.5",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "e5d5a03ab09146efa8972c3706b8f7a5",
+      "description": "Фільтр паливний Ford Transit 2.0D-2.4D (00-06)",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "eb6ae42ae64e484f870f75acd6542191",
+      "description": "Комплект ремня ГРМ",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "394f44788c6142fba444c8f64f180b54",
+      "description": "Втулка стабілізатора",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0
+     },
+     {
+      "id": "ad1e5e3e01f44c86ba1aaf486f700d46",
+      "description": "Тяга стабілізатора / стійка стабілізатора",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0
+     },
+     {
+      "id": "9ba6eb34ada244d088bd912f9fcd9e11",
+      "description": "Осьовий шарнір, кермова тяга",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "4a76b9c9465a431c87e8a3ef4c9114a8",
+      "description": "Опора кульова",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0
+     },
+     {
+      "id": "fb1c25ffd9fe48dc9332dff4dd4249bb",
+      "description": "Колодки гальмівні бар. зад. Transit (FWD) 00-",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "724db98fdcbc491bace7e9aa038a841a",
+      "description": "Осьовий шарнір, рульова тяга",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "426793d99a1140d099a15bd412044243",
+      "description": "Накінечник кермової тяги",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0
+     },
+     {
+      "id": "b1d1a2ad5bca480f80460c740e5d6b4c",
+      "description": "Комплект гальмівних колодок",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "f9f0826c828c48da8ffa6ed74db6170e",
+      "description": "LANDROVER Шарова опора нижн.лів./прав.Freelander",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0
+     },
+     {
+      "id": "5987f31406ca44d48d22e952f9c81384",
+      "description": "Сайлентблок тяги задньої підвіски пд ричага",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 4.0
+     },
+     {
+      "id": "809252d70f8d469c8ac1105e1bfda298",
+      "description": "Колодки барабанні",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "01e1a7d1680c46c29badd309e23ab99f",
+      "description": "Болт",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0
+     },
+     {
+      "id": "853288f7de1d4a16847e0f4b69a6a8b8",
+      "description": "Тяга кермова",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "013d163e4cc24e13a5197c9b1b7064c2",
+      "description": "Наконечник рульової тяги",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "d7a057a0fc984999b6aa7191373c60b9",
+      "description": "Сайлентблок",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0
+     },
+     {
+      "id": "63c4790adc8e406fac2d11bf4209b95f",
+      "description": "Накінечник кермової тяги",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "b3b3697f53254ac693be7a22e094860d",
+      "description": "Кермова тяга",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "3078ef66a9f6401f9a863837295b548a",
+      "description": "Сайлентблок тяги задньої підвіски під важеля",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 4.0
+     },
+     {
+      "id": "66f3b0a2d37e40ed960bdaae8cec91ce",
+      "description": "Сайлентблок тяги",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0
+     },
+     {
+      "id": "cdff206dd5e8449eab5db25fccb33881",
+      "description": "Колодки гальмівні HONDA CIVIC передн.",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "7d5dddf277b34198be14d84bef746914",
+      "description": "Гальмівний барабан",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0
+     },
+     {
+      "id": "708f4a54a3334d639c6f54ec2d34d539",
+      "description": "Диск гальмівний",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0
+     },
+     {
+      "id": "65a4e964e4ff42bcbfa576fdd446ef51",
+      "description": "Фільтр масляний Kia, Mazda, Honda, Subaru D=68mm, H=87mm, M20x1.5",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "c320c97180844a238d89f355c9afa779",
+      "description": "Фільтр повітряний",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "b1623ffb76db4f019f50a07237d1ca34",
+      "description": "Паливний фільтр",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "ca5901f340324f9e9cac15edc18ada5f",
+      "description": "Фільтр салону",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "227ad3c9f4d242f283602fb5e03dad0f",
+      "description": "Фільтр паливний MB 405D, 408D, 709D, 809",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0
+     },
+     {
+      "id": "74b14bb8995342c3a8c74b1eac0bb46e",
+      "description": "Фільтр повітря",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "7e4cf04538804bee8c6ab8a94ad0bafb",
+      "description": "Масляний фільтр",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "64b97f6923374a26951068034801f914",
+      "description": "Фільтр осушувача повітря",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "05b074db1bc24b67a9ecde8206d6ea1a",
+      "description": "Оливний фільтр",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "4bb89e0f1b5d43e1aaaccb5f2a9d2fb2",
+      "description": "Фільтр паливний",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0
+     },
+     {
+      "id": "4eef70ba9e0b4c0b974e8e664190e9ae",
+      "description": "Фільтр повітряний",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "9688142963564f08b4bd0e230948a1a7",
+      "description": "Ущільнювальне кільце",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 4.0
+     },
+     {
+      "id": "49b949c6832d4f3085cfd0376a6f2797",
+      "description": "Ущільнююче кільце",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 4.0
+     },
+     {
+      "id": "3967c149c50844ef986d26cd2d11930e",
+      "description": "Кульова опора, нижня",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0
+     },
+     {
+      "id": "46c82111de7045b1a9b9d236c75c306c",
+      "description": "Регулятор пічки",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "6829b8b8cf3f456fa463128c3a2820bb",
+      "description": "Рокер клапана ГБЦ",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 4.0
+     },
+     {
+      "id": "2b3ea6ba056447e082e5a7af20c827ef",
+      "description": "Рокер клапана ГБЦ (впуск)",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 4.0
+     },
+     {
+      "id": "6768aabf2ecc4f69b095990beb06b2a4",
+      "description": "Прокладка клапанної кришки",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "a8e1229bc5b34a3591281d791de859dc",
+      "description": "Реле",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     }
+    ],
+    "lotValues": [
+     {
+      "value": {
+       "amount": 41520.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": false
+      },
+      "relatedLot": "70082942ed13454087e29553a3ecf812",
+      "status": "active",
+      "date": "2026-11-20T14:09:56.760700+02:00",
+      "initialValue": {
+       "amount": 49500.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": false
+      }
+     }
+    ],
+    "tenderers": [
+     {
+      "name": "ТОВАРИСТВО З ОБМЕЖЕНОЮ ВІДПОВІДАЛЬНІСТЮ \"АВТОШИНИ-ПРОЗОРО\"",
+      "identifier": {
+       "scheme": "UA-EDR",
+       "id": "45504596",
+       "legalName": "ТОВАРИСТВО З ОБМЕЖЕНОЮ ВІДПОВІДАЛЬНІСТЮ \"АВТОШИНИ-ПРОЗОРО\""
+      },
+      "address": {
+       "streetAddress": "вул.Оболонська, будинок 25",
+       "locality": "",
+       "region": "м. Київ",
+       "postalCode": "04071",
+       "countryName": "Україна"
+      },
+      "contactPoint": {
+       "name": "Contact 47ad3f",
+       "email": "contact-783089@example.org",
+       "telephone": "+380005505719"
+      },
+      "scale": "micro"
+     }
+    ],
+    "status": "active",
+    "id": "420cba6e41864027a17220d39c1b49a1",
+    "date": "2026-11-19T18:36:45.723732+02:00",
+    "submissionDate": "2026-11-19T18:36:45.723732+02:00"
+   }
+  ],
+  "awardPeriod": {
+   "startDate": "2026-11-20T14:23:41.294865+02:00",
+   "endDate": "2026-11-25T20:02:35.740435+02:00"
+  },
+  "awards": [
+   {
+    "id": "4f9118f1bf694a1580d7c9c48d2148da",
+    "status": "unsuccessful",
+    "date": "2026-11-23T18:46:21.688537+02:00",
+    "value": {
+     "amount": 41520.0,
+     "currency": "UAH",
+     "valueAddedTaxIncluded": false
+    },
+    "suppliers": [
+     {
+      "name": "ТОВАРИСТВО З ОБМЕЖЕНОЮ ВІДПОВІДАЛЬНІСТЮ \"АВТОШИНИ-ПРОЗОРО\"",
+      "identifier": {
+       "scheme": "UA-EDR",
+       "id": "45504596",
+       "legalName": "ТОВАРИСТВО З ОБМЕЖЕНОЮ ВІДПОВІДАЛЬНІСТЮ \"АВТОШИНИ-ПРОЗОРО\""
+      },
+      "address": {
+       "streetAddress": "вул.Оболонська, будинок 25",
+       "locality": "",
+       "region": "м. Київ",
+       "postalCode": "04071",
+       "countryName": "Україна"
+      },
+      "contactPoint": {
+       "name": "Contact 47ad3f",
+       "email": "contact-783089@example.org",
+       "telephone": "+380005505719"
+      },
+      "scale": "micro"
+     }
+    ],
+    "bid_id": "420cba6e41864027a17220d39c1b49a1",
+    "lotID": "70082942ed13454087e29553a3ecf812",
+    "period": {
+     "startDate": "2026-11-20T14:23:41.294865+02:00",
+     "endDate": "2026-11-28T00:00:00+02:00"
+    },
+    "qualified": false,
+    "title": "Пропозиція учасника не відповідає умовам, визначеним в оголошенні про проведення спрощеної закупівлі, та вимогам до предмета закупівлі",
+    "description": "Пропозиція учасника не відповідає умовам, визначеним в оголошенні про проведення спрощеної закупівлі, та вимогам до предмета закупівлі",
+    "complaintPeriod": {
+     "startDate": "2026-11-23T18:46:21.688537+02:00",
+     "endDate": "2026-11-26T00:00:00+02:00"
+    }
+   },
+   {
+    "milestones": [
+     {
+      "id": "e9a29b1330da43c2a90c17d8141478e2",
+      "dueDate": "2026-11-25T17:51:25.469461+02:00",
+      "description": "За результатами розгляду пропозиції було встановлено, що пропозиція вказаного учасника не відповідає кваліфікаційним вимогам (12 пункт Оголошення), визначеним в оголошенні про проведення спрощеної закупівлі (далі – Оголошення), а саме:\r\n-\tу складі пропозиції  відсутня заповнена анкета для проведення перевірки інформації про контрагентів (додаток №3  до Оголошення); Для виправлення невідповідності потрібно завантажити файл з документом.\r\n-\tу складі пропозиції  відсутня цінова пропозиція (додаток № 1 до Оголошення). Для виправлення невідповідності потрібно завантажити файл з документом.\r\n",
+      "date": "2026-11-24T17:51:25.469461+02:00",
+      "code": "24h"
+     }
+    ],
+    "id": "07dbe1ee97e6437bbcb5493aaf77081c",
+    "status": "active",
+    "date": "2026-11-25T20:02:35.740435+02:00",
+    "value": {
+     "amount": 41528.88,
+     "currency": "UAH",
+     "valueAddedTaxIncluded": false
+    },
+    "suppliers": [
+     {
+      "name": "ТОВАРИСТВО З ОБМЕЖЕНОЮ ВІДПОВІДАЛЬНІСТЮ \"АВТОНОВА-Д ПЛЮС\"",
+      "identifier": {
+       "scheme": "UA-EDR",
+       "id": "42055235",
+       "legalName": "ТОВАРИСТВО З ОБМЕЖЕНОЮ ВІДПОВІДАЛЬНІСТЮ \"АВТОНОВА-Д ПЛЮС\"",
+       "uri": "https://autonovad.ua/"
+      },
+      "address": {
+       "streetAddress": "Україна, 01011, місто Київ, ВУЛИЦЯ ПАНАСА МИРНОГО , будинок 16/13 ЛІТЕРА А",
+       "locality": "Київ",
+       "region": "Київська область",
+       "postalCode": "01011",
+       "countryName": "Україна"
+      },
+      "contactPoint": {
+       "name": "Contact e1afbe",
+       "email": "contact-f4532e@example.org",
+       "telephone": "+380003091760"
+      },
+      "scale": "large"
+     }
+    ],
+    "bid_id": "469a5ecb1c2b4841813a141bfb020f94",
+    "lotID": "70082942ed13454087e29553a3ecf812",
+    "period": {
+     "startDate": "2026-11-23T18:46:21.688537+02:00",
+     "endDate": "2026-12-01T00:00:00+02:00"
+    },
+    "qualified": true,
+    "complaintPeriod": {
+     "startDate": "2026-11-25T20:02:35.740435+02:00",
+     "endDate": "2026-11-28T00:00:00+02:00"
+    }
+   }
+  ],
+  "contracts": [
+   {
+    "id": "f34af2ba7e874fe298713462bf26659d",
+    "status": "cancelled",
+    "awardID": "07dbe1ee97e6437bbcb5493aaf77081c",
+    "date": "2026-12-06T16:00:41.702571+02:00",
+    "contractID": "UA-2026-11-12-017599-a-a1",
+    "title": "Запасні частини 9 тендер",
+    "description": "",
+    "value": {
+     "amount": 41528.88,
+     "currency": "UAH",
+     "valueAddedTaxIncluded": false,
+     "amountNet": 41528.88
+    }
+   }
+  ],
+  "cancellations": [
+   {
+    "id": "5c10a6993f894b0e84d66421a0a017bf",
+    "status": "active",
+    "date": "2026-12-06T15:59:11.536844+02:00",
+    "reasonType": "unFixable",
+    "reason": "Під час детального аналізу доводів, викладених у вимозі, та повторної перевірки умов Оголошення про проведення спрощеної закупівлі (далі — Оголошення) встановлено наявність внутрішньої суперечності у вимогах до предмета закупівлі:\n1.\tПід час планування закупівлі та визначення очікуваної вартості (57 930,15 грн без ПДВ) розрахунок здійснювався на підставі моніторингу ринкових цін виключно на оригінальні запасні частини конкретних торговельних марок та виробників (SHAFER, SKF, TEDGUM, APPLUS, A.B.S., Brembo, LEMFORDER, WIX, FEBI, DELPHI, VICTOR REINZ тощо) за визначеними каталожними номерами, зазначеними у Додатку № 2 до Оголошення, виходячи з експлуатаційних вимог до військової/службової техніки.\n2.\tВодночас у пункті 12 Оголошення було передбачено можливість подання учасниками у складі пропозиції еквівалентного товару («або еквівалент») без встановлення у Додатку № 2 вичерпних, вимірюваних технічних та якісних параметрів еквівалентності.\nНаявність в Оголошенні одночасно вимоги щодо конкретних виробників (під які сформовано очікувану вартість) та декларативного допуску еквівалентів без чітких критеріїв їх оцінки створює подвійне трактування умов закупівлі. Це унеможливлює об’єктивну та неупереджену оцінку пропозицій учасників, порушує принцип рівного ставлення до учасників, які пропонують оригінальну продукцію та її замінники, та суперечить вимогам статті 5 Закону України «Про публічні закупівлі» та принципам здійснення закупівель, визначеним Законом України «Про оборонні закупівлі» № 2958-IX.\n",
+    "cancellationOf": "tender"
+   }
+  ],
+  "id": "f51a6c46b1694c858233d323371436da"
+ }
+}

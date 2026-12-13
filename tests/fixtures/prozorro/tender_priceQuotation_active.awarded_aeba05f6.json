@@ -1,0 +1,2577 @@
+{
+ "data": {
+  "description": "",
+  "date": "2026-12-06T16:18:11.212475+02:00",
+  "dateModified": "2026-12-06T16:18:11.212475+02:00",
+  "dateCreated": "2026-12-02T18:19:28.095511+02:00",
+  "tenderID": "UA-2026-12-02-018949-a",
+  "status": "active.awarded",
+  "owner": "prom.ua",
+  "title": "Комп'ютери настільні",
+  "mainProcurementCategory": "goods",
+  "procurementMethod": "selective",
+  "plans": [
+   {
+    "id": "92f3b369904e48b5be673b462fe0969b"
+   }
+  ],
+  "contractChangeRationaleTypes": {
+   "durationExtension": {
+    "description_en": "Еxtension of the period of the procurement contract duration and the term of obligations fulfilment regarding the transfer of goods, implementation of works and provision of services in case of documented objective circumstances that led to such extension, including circumstances of force majeure, delays in funding of procuring entitys expenditures, provided that such changes will not increase the sum of money specified in the procurement contract",
+    "title_en": "Subparagraph 4 of paragraph 19",
+    "description_uk": "Продовження строку дії договору про закупівлю та/або строку виконання зобов’язань щодо передачі товару, виконання робіт, надання послуг у разі виникнення документально підтверджених об’єктивних обставин, що спричинили таке продовження, у тому числі обставин непереборної сили, затримки фінансування витрат замовника, за умови, що такі зміни не призведуть до збільшення суми, визначеної в договорі про закупівлю",
+    "title_uk": "Підпункт 4 пункту 19",
+    "uri": "https://zakon.rada.gov.ua/laws/show/1178-2022-%D0%BF/conv#n426",
+    "scheme": "DECREE1178"
+   },
+   "fiscalYearExtension": {
+    "description_en": "The validity of the procurement contract may be extended for a period sufficient to conduct the procurement/simplified procurement procedure at the beginning of the following year in an amount not exceeding 20 percent of the amount specified in the initial procurement contract concluded in the previous year, if the expenditures to achieve this goal have been approved in accordance with the established procedure",
+    "title_en": "Subparagraph 8 of paragraph 19",
+    "description_uk": "Дія договору про закупівлю може бути продовжена на строк, достатній для проведення процедури закупівлі/спрощеної закупівлі на початку наступного року в обсязі, що не перевищує 20 відсотків суми, визначеної в початковому договорі про закупівлю, укладеному в попередньому році, якщо видатки на досягнення цієї цілі затверджено в установленому порядку",
+    "title_uk": "Підпункт 8 пункту 19",
+    "uri": "https://zakon.rada.gov.ua/laws/show/1178-2022-%D0%BF/conv#n426",
+    "scheme": "DECREE1178"
+   },
+   "itemPriceChange": {
+    "description_en": "An increase in the price per unit of goods agreed by the parties by no more than 10 percent in proportion to the fluctuation in the price of such goods on the market that occurred from the date of conclusion of the procurement contract (in the event of an increase in the price per unit of goods under this subparagraph for the first time) or from the date of the last amendment to the procurement contract in terms of price changes (in the event of an increase in the price per unit of goods under this subparagraph for the second and subsequent times), subject to documentary confirmation of such fluctuations. Such amendments to the procurement contract may be made no earlier than 90 days from the date of signing the procurement contract or making amendments to it regarding an increase in the unit price of the goods, provided that such amendments do not lead to an increase in the amount specified in the procurement contract. The restriction on the timing of amendments to the procurement contract regarding an increase in the unit price of goods shall not apply in the event of a change in the terms of the procurement contract for gasoline and diesel fuel, natural gas, and electricity. The restriction on increasing the unit price by no more than 10 percent applies to each individual case of increasing the unit price (without limiting the number of changes). The changed unit price shall not exceed 50 percent of the unit price specified in the initial procurement contract",
+    "title_en": "Subparagraph 2 of paragraph 19",
+    "description_uk": "Узгодженого сторонами збільшення ціни за одиницю товару не більше ніж на 10 відсотків пропорційно коливанню ціни такого товару на ринку, що відбулося з дня укладення договору про закупівлю (у разі збільшення ціни за одиницю товару за цим підпунктом вперше) або з дня останнього внесення змін до договору про закупівлю в частині зміни ціни (у разі збільшення ціни за одиницю товару за цим підпунктом вдруге і далі), за умови документального підтвердження такого коливання. Такі зміни до договору про закупівлю можуть бути внесені не раніше 90 днів з дня підписання договору про закупівлю або внесення до нього змін щодо збільшення ціни за одиницю товару за умови, що такі зміни не призведуть до збільшення суми, визначеної в договорі про закупівлю. Обмеження стосовно строків внесення змін до договору про закупівлю щодо збільшення ціни за одиницю товару не застосовується у разі зміни умов договору про закупівлю бензину та дизельного пального, природного газу та електричної енергії. Обмеження щодо збільшення ціни за одиницю товару не більше ніж на 10 відсотків застосовується щодо кожного окремого випадку збільшення ціни за одиницю товару (без обмеження кількості змін). Змінена ціна за одиницю товару не повинна перевищувати 50 відсотків ціни за одиницю товару, що передбачена в початковому договорі про закупівлю",
+    "title_uk": "Підпункт 2 пункту 19",
+    "uri": "https://zakon.rada.gov.ua/laws/show/1178-2022-%D0%BF/conv#n426",
+    "scheme": "DECREE1178"
+   },
+   "priceReductionWithoutQuantity": {
+    "description_en": "Approval of a price change in a procurement contract in a downward direction (without changing the quantity (volume) and quality of goods, works and services), including in the event of fluctuations in the price of goods on the market",
+    "title_en": "Subparagraph 5 of paragraph 19",
+    "description_uk": "Погодження зміни ціни в договорі про закупівлю в бік зменшення (без зміни кількості (обсягу) та якості товарів, робіт і послуг), у тому числі у разі коливання ціни товару на ринку",
+    "title_uk": "Підпункт 5 пункту 19",
+    "uri": "https://zakon.rada.gov.ua/laws/show/1178-2022-%D0%BF/conv#n426",
+    "scheme": "DECREE1178"
+   },
+   "qualityImprovement": {
+    "description_en": "Іmprovement of the item's quality, provided that such improvement will not increase the sum of money specified in the procurement contract",
+    "title_en": "Subparagraph 3 of paragraph 19",
+    "description_uk": "Покращення якості предмета закупівлі за умови, що таке покращення не призведе до збільшення суми, визначеної в договорі про закупівлю",
+    "title_uk": "Підпункт 3 пункту 19",
+    "uri": "https://zakon.rada.gov.ua/laws/show/1178-2022-%D0%BF/conv#n426",
+    "scheme": "DECREE1178"
+   },
+   "taxationSystem": {
+    "description_en": "Changes in the price in the purchase contract due to changes in tax and duty rates and/or changes in the conditions for granting tax benefits - in proportion to the change in such rates and/or tax benefits, as well as in connection with changes in the taxation system in proportion to the change in the tax burden as a result of changes in the taxation system",
+    "title_en": "Subparagraph 6 of paragraph 19",
+    "description_uk": "Зміни ціни в договорі про закупівлю у зв’язку з зміною ставок податків і зборів та/або зміною умов щодо надання пільг з оподаткування - пропорційно до зміни таких ставок та/або пільг з оподаткування, а також у зв’язку із зміною системи оподаткування пропорційно до зміни податкового навантаження внаслідок зміни системи оподаткування",
+    "title_uk": "Підпункт 6 пункту 19",
+    "uri": "https://zakon.rada.gov.ua/laws/show/1178-2022-%D0%BF/conv#n426",
+    "scheme": "DECREE1178"
+   },
+   "externalIndicators": {
+    "description_en": "Changes in the consumer price index established by state statistics agencies in accordance with the law; changes in foreign exchange rates; changes in stock market quotations or indicators from international price agencies, the list of which is determined by the Cabinet of Ministers of Ukraine; regulated prices (tariffs), standards, and weighted average prices for electricity on the \"day-ahead\" market, as applied in the procurement contract, if the procurement contract establishes a procedure for price adjustments",
+    "title_en": "Subparagraph 7 of paragraph 19",
+    "description_uk": "Зміни встановленого згідно із законодавством органами державної статистики індексу споживчих цін, зміни курсу іноземної валюти, зміни біржових котирувань або показників міжнародних цінових агентств, перелік яких визначається Кабінетом Міністрів України, регульованих цін (тарифів), нормативів, середньозважених цін на електроенергію на ринку \"на добу наперед\", що застосовуються в договорі про закупівлю, у разі встановлення в договорі про закупівлю порядку зміни ціни",
+    "title_uk": "Підпункт 7 пункту 19",
+    "uri": "https://zakon.rada.gov.ua/laws/show/1178-2022-%D0%BF/conv#n426",
+    "scheme": "DECREE1178"
+   },
+   "volumeCuts": {
+    "description_en": "Reduction of the procurement's volume, particularly taking into account the actual expenditures of the procuring entity",
+    "title_en": "Subparagraph 1 of paragraph 19",
+    "description_uk": "Зменшення обсягів закупівлі, зокрема з урахуванням фактичного обсягу видатків замовника",
+    "title_uk": "Підпункт 1 пункту 19",
+    "uri": "https://zakon.rada.gov.ua/laws/show/1178-2022-%D0%BF/conv#n426",
+    "scheme": "DECREE1178"
+   },
+   "restoration": {
+    "description_en": "Reduction in the volume of procurement and/or price under contracts for construction works of real estate objects in accordance with the Resolution of the Cabinet of Ministers of Ukraine dated April 25, 2023, No. 382 \"On the implementation of an experimental project for the restoration of settlements affected by the armed aggression of the Russian Federation\" (Official Bulletin of Ukraine, 2023, No. 46, Article 2466), if the development of project documentation is entrusted to the contractor, after the expert review and approval of the project documentation in accordance with the procedure established by law",
+    "title_en": "Subparagraph 9 of paragraph 19",
+    "description_uk": "Зменшення обсягів закупівлі та/або ціни згідно з договорами про закупівлю робіт з будівництва об’єктів нерухомого майна відповідно до постанови Кабінету Міністрів України від 25 квітня 2023 р. № 382 \"Про реалізацію експериментального проекту щодо відновлення населених пунктів, які постраждали внаслідок збройної агресії Російської Федерації\" (Офіційний вісник України, 2023 р., № 46, ст. 2466), якщо розроблення проектної документації покладено на підрядника, після проведення експертизи та затвердження проектної документації в установленому законодавством порядку",
+    "title_uk": "Підпункт 9 пункту 19",
+    "uri": "https://zakon.rada.gov.ua/laws/show/1178-2022-%D0%BF/conv#n426",
+    "scheme": "DECREE1178"
+   },
+   "projectDocumentation": {
+    "description_en": "Calculation of the contract price, specified (agreed) in accordance with the approved project documentation to the procurement contract specified in the third paragraph of part one of Article 41 of the Law. Such notification shall be accompanied by the specified contract price (including documents containing information on prices for material resources) in machine-readable format",
+    "title_en": "Paragraph 16 of Clause 20",
+    "description_uk": "Складення договірної ціни, уточненої (узгодженої) відповідно до затвердженої проектної документації до договору про закупівлю, зазначеного в абзаці третьому частини першої статті 41 Закону. До такого повідомлення додається уточнена договірна ціна (у тому числі документи, що містять інформацію про ціни на матеріальні ресурси) у машинозчитувальному форматі",
+    "title_uk": "Абзац 16 пункту 20",
+    "uri": "https://zakon.rada.gov.ua/laws/show/1178-2022-%D0%BF/conv#n426",
+    "scheme": "DECREE1178"
+   },
+   "emergencyReconstruction": {
+    "description_en": "The procurement of goods, works, and services for/from construction, repair, and other engineering and technical measures to protect facilities is carried out: critical infrastructure of the fuel and energy sector critical infrastructure; the life support systems sector of critical infrastructure as part of the implementation of a pilot project in accordance with Resolution No. 142 of the Cabinet of Ministers of Ukraine dated February 7, 2025, \"On the implementation of a pilot project for new construction, reconstruction, major repairs, repair, and other engineering and technical measures to protect critical infrastructure facilities in the fuel and energy sector of critical infrastructure\" (Official Gazette of Ukraine, 2025, No. 20, p. 1335) under procurement contracts concluded before March 1, 2026",
+    "title_en": "Subparagraph 13 of paragraph 13",
+    "description_uk": "Здійснюється закупівля товарів, робіт та послуг для/з будівництва, ремонту та інших інженерно-технічних заходів із захисту об’єктів: критичної інфраструктури паливно-енергетичного сектору критичної інфраструктури; сектору систем життєзабезпечення критичної інфраструктури в рамках реалізації експериментального проекту відповідно до постанови Кабінету Міністрів України від 7 лютого 2025 р. № 142 \"Про реалізацію експериментального проекту щодо нового будівництва, реконструкції, капітального ремонту, ремонту та інших інженерно-технічних заходів із захисту об’єктів критичної інфраструктури паливно-енергетичного сектору критичної інфраструктури\" (Офіційний вісник України, 2025 р., № 20, ст. 1335) за договорами про закупівлю, які укладаються до 1 березня 2026 року",
+    "title_uk": "Підпункт 13 пункту 13",
+    "uri": "https://zakon.rada.gov.ua/laws/show/1178-2022-%D0%BF/conv#n426",
+    "scheme": "DECREE1178"
+   },
+   "infrastructureProtection": {
+    "description_en": "The procurement of goods, works, and services for measures aimed at ensuring the protection of facilities belonging to enterprises, institutions, and organizations in the electric power, nuclear, coal, oil and gas industries, as well as critical infrastructure facilities in the railway transport subsector of the transport and postal sector, including for the organization of protection of their employees in terms of construction, creation, and arrangement of civil defense structures, for the restoration of such facilities destroyed or damaged as a result of the armed aggression of the Russian Federation, as well as for the implementation of priority emergency repair work on railway infrastructure facilities and the repair of traction and rolling stock",
+    "title_en": "Subparagraph 15 of paragraph 13",
+    "description_uk": "Здійснюється закупівля товарів, робіт і послуг для проведення заходів, спрямованих на забезпечення захисту об’єктів підприємств, установ та організацій електроенергетичного, ядерно-промислового, вугільно-промислового, нафтогазового комплексів та об’єктів критичної інфраструктури підсектору залізничного транспорту сектору транспорту і пошти, у тому числі для організації захисту їх працівників у частині будівництва, створення та облаштування об’єктів фонду захисних споруд цивільного захисту, для відновлення зруйнованих або пошкоджених внаслідок збройної агресії Російської Федерації таких об’єктів, а також для проведення першочергових аварійно-відбудовних робіт на об’єктах залізничної інфраструктури та ремонту тягового і рухомого складу",
+    "title_uk": "Підпункт 15 пункту 13",
+    "uri": "https://zakon.rada.gov.ua/laws/show/1178-2022-%D0%BF/conv#n426",
+    "scheme": "DECREE1178"
+   },
+   "externalCofinancing": {
+    "description_en": "Co-financing in the amount of not less than 75 percent of the price of the procurement contract concluded by the electricity transmission system operator, using funds from loans, credits, and grants provided in accordance with Ukraine's international agreements by the organizations specified in the second part of Article 6 of the Law, with the subsequent application of the rules and procedures established by the organization providing such co-financing",
+    "title_en": "Subparagraph 10 of paragraph 19",
+    "description_uk": "Співфінансування в обсязі не менш як 75 відсотків ціни договору про закупівлю, укладеного оператором системи передачі електричної енергії, за кошти кредитів, позик, грантів, що надаються відповідно до міжнародних договорів України організаціями, зазначеними у другій частині статті 6 Закону, із подальшим застосуванням правил і процедур, встановлених організацією, що здійснює таке співфінансування",
+    "title_uk": "Підпункт 10 пункту 19",
+    "uri": "https://zakon.rada.gov.ua/laws/show/1178-2022-%D0%BF/conv#n426",
+    "scheme": "DECREE1178"
+   },
+   "emergencyElectricitySupply": {
+    "description_en": "Changes in purchase volumes, prices, and other terms of the contract for the supply of electricity, effective as of the date of entry into force of Resolution of the Cabinet of Ministers of Ukraine No. 44 dated January 17, 2026, \"On Amendments to Clause 19 of the Specifics of Public Procurement of Goods, Works, and Services for Customers Provided for by the Law of Ukraine \"On Public Procurement,\" for the period of the legal regime of martial law in Ukraine and for 90 days from the date of its termination or cancellation,\" in order to comply with the requirements set forth in paragraph 6 of Resolution of the Cabinet of Ministers of Ukraine No. 39 dated January 15, 2026, \"Certain Issues of Overcoming the Consequences of a State-Level Emergency in Electric Power Systems,\" as amended by Resolution of the Cabinet of Ministers of Ukraine No. 43 dated January 17, 2026",
+    "title_en": "Subparagraph 11 of paragraph 19",
+    "description_uk": "Зміни обсягів закупівлі, ціни та інших умов договору про закупівлю на постачання електричної енергії, чинного на дату набрання чинності постановою Кабінету Міністрів України від 17 січня 2026 р. № 44 \"Про внесення зміни до пункту 19 особливостей здійснення публічних закупівель товарів, робіт і послуг для замовників, передбачених Законом України \"Про публічні закупівлі\", на період дії правового режиму воєнного стану в Україні та протягом 90 днів з дня його припинення або скасування\", для виконання вимог, визначених пунктом 6 постанови Кабінету Міністрів України від 15 січня 2026 р. № 39 \"Деякі питання подолання наслідків надзвичайної ситуації державного рівня в електроенергетичних системах\", - із змінами, внесеними постановою Кабінету Міністрів України від 17 січня 2026 р. № 43",
+    "title_uk": "Підпункт 11 пункту 19",
+    "uri": "https://zakon.rada.gov.ua/laws/show/1178-2022-%D0%BF/conv#n426",
+    "scheme": "DECREE1178"
+   },
+   "culturalProjectAmendments": {
+    "description_en": "Amendments to the terms of the contract for the procurement of services related to the production (creation) cultural and artistic projects or works, concluded based on the results of artistic competitions in accordance with Resolution No. 404 of the Cabinet of Ministers of Ukraine dated March 25, 2026, \"Certain Issues Regarding the Organization and Conduct of Artistic Competitions for the Selection of Cultural and Artistic Projects Aimed at Implementing the Initiative of the President of Ukraine to Create a Ukrainian Cultural Product\" (Official Gazette of Ukraine, 2026, No. 32, Art. 2187), regarding the reallocation of expenditures among individual budget line items within the total amount of budgetary funding, the increase in the artistic competition winner’s own contribution under co-financing terms without changing the scope of the procurement, as well as regarding changes to the amount and structure of the budget line items provided for in the cost estimate, and the adjustment of the total estimated cost of a cultural and artistic project or work by changing such co-financing, provided that the amount of budgetary funding under the contract does not increase",
+    "title_en": "Subparagraph 13 of paragraph 19",
+    "description_uk": "Зміни умов договору про закупівлю послуг з виробництва (створення) культурно-мистецьких проектів або творів, укладеного за результатами проведення мистецьких конкурсів відповідно до постанови Кабінету Міністрів України від 25 березня 2026 р. № 404 \"Деякі питання організації та проведення мистецьких конкурсів з відбору культурномистецьких проектів, спрямованих на реалізацію ініціативи Президента України із створення українського культурного продукту\" (Офіційний вісник України, 2026 р., № 32, ст. 2187), в частині перерозподілу витрат між окремими статтями (позиціями) кошторису в межах загальної суми бюджетного фінансування, збільшення власної частки переможця мистецького конкурсу на умовах співфінансування без зміни обсягу предмета закупівлі, а також в частині зміни розміру, структури статей витрат, передбачених кошторисом, і коригування загальної кошторисної вартості культурно-мистецького проекту або твору за рахунок зміни такого співфінансування за умови, що сума бюджетного фінансування за договором не збільшується",
+    "title_uk": "Підпункт 13 пункту 19",
+    "uri": "https://zakon.rada.gov.ua/laws/show/1178-2022-%D0%BF/conv#n426",
+    "scheme": "DECREE1178"
+   }
+  },
+  "milestones": [
+   {
+    "id": "65fca2cf041a4a589039aa7390753064",
+    "title": "submissionDateOfApplications",
+    "description": "протягом 5 робочих днів від дати відправлення заявки Постачальнику на поставку Товару, але не пізніше 25.12.2026 року.",
+    "type": "delivery",
+    "code": "standard",
+    "percentage": 100.0,
+    "duration": {
+     "days": 5,
+     "type": "working"
+    },
+    "sequenceNumber": 1
+   },
+   {
+    "id": "2a138d1986c34cac9403ec5fae0c5ad0",
+    "title": "deliveryOfGoods",
+    "description": "Розрахунки за Товар (партію Товару) Замовник здійснює згідно накладної/ видаткової накладної, протягом 7 робочих днів",
+    "type": "financing",
+    "code": "postpayment",
+    "percentage": 100.0,
+    "duration": {
+     "days": 7,
+     "type": "working"
+    },
+    "sequenceNumber": 2
+   }
+  ],
+  "items": [
+   {
+    "id": "da5517d7502c486e90bc9a0adb39516b",
+    "description": "Комп'ютери настільні",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 4.0,
+    "classification": {
+     "description": "Машини для обробки даних (апаратна частина)",
+     "scheme": "ДК021",
+     "id": "30210000-4"
+    },
+    "deliveryDate": {
+     "endDate": "2026-12-25T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "streetAddress": "вул. Героїв Майдану,27",
+     "locality": "с. Михайлівка",
+     "region": "Черкаська область",
+     "postalCode": "20825",
+     "countryName": "Україна"
+    },
+    "category": "30210000-114810-32348248"
+   }
+  ],
+  "tenderPeriod": {
+   "startDate": "2026-12-02T18:23:10.589003+02:00",
+   "endDate": "2026-12-05T00:00:00+02:00"
+  },
+  "procurementMethodType": "priceQuotation",
+  "awardCriteria": "lowestCost",
+  "agreement": {
+   "id": "7573085075c547c9be2fc9d567d8a51e"
+  },
+  "value": {
+   "amount": 111108.0,
+   "currency": "UAH",
+   "valueAddedTaxIncluded": false
+  },
+  "procuringEntity": {
+   "name": "ВИКОНАВЧИЙ КОМІТЕТ МИХАЙЛІВСЬКОЇ СІЛЬСЬКОЇ РАДИ",
+   "identifier": {
+    "scheme": "UA-EDR",
+    "id": "04410723",
+    "legalName": "ВИКОНАВЧИЙ КОМІТЕТ МИХАЙЛІВСЬКОЇ СІЛЬСЬКОЇ РАДИ"
+   },
+   "address": {
+    "streetAddress": "ВУЛИЦЯ ГЕРОЇВ МАЙДАНУ, будинок 27",
+    "locality": "село Михайлівка",
+    "region": "Черкаська область",
+    "postalCode": "20825",
+    "countryName": "Україна"
+   },
+   "contactPoint": {
+    "name": "Contact a9b586",
+    "email": "contact-985e4e@example.org",
+    "telephone": "+380000667832"
+   },
+   "kind": "authority"
+  },
+  "criteria": [
+   {
+    "id": "66545bd066424165a3da45825e6b5058",
+    "description": "Учасник або кінцевий бенефіціарний власник учасника, член або учасник (акціонер) юридичної особи - учасника є особою, до якої застосовано санкцію у вигляді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\", або учасник є громадянином Російської Федерації/Республіки Білорусь/Ісламської Республіки Іран (крім того, що проживає на території України на законних підставах); юридичною особою, створеною та зареєстрованою відповідно до законодавства Російської Федерації/Республіки Білорусь/Ісламської Республіки Іран; юридичною особою, створеною та зареєстрованою відповідно до законодавства України, кінцевим бенефіціарним власником, членом або учасником (акціонером), що має частку в статутному капіталі 10 і більше відсотків (далі - активи), якої є Російська Федерація/Республіка Білорусь/Ісламська Республіка Іран, громадянин Російської Федерації/Республіки Білорусь/Ісламської Республіки Іран (крім того, що проживає на території України на законних підставах), або юридичною особою, утвореною та зареєстрованою відповідно до законодавства Російської Федерації/Республіки Білорусь/Ісламської Республіки Іран, крім випадків, коли активи в установленому законодавством порядку передані в управління АРМА або пропонує товар походженням з Російської Федерації/Республіки Білорусь/Ісламської Республіки Іран",
+    "source": "tenderer",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "DECREE822",
+     "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
+    },
+    "title": "Вчинення правопорушень, повʼязаних із застосуванням санкцій",
+    "legislation": [
+     {
+      "version": "2026-01-26",
+      "identifier": {
+       "id": "822",
+       "legalName": "Постанова про затвердження Порядку формування та використання електронного каталогу",
+       "uri": "https://zakon.rada.gov.ua/laws/show/822-2020-%D0%BF#n130"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "40.6"
+     },
+     {
+      "version": "2026-01-26",
+      "identifier": {
+       "id": "822",
+       "legalName": "Постанова про затвердження Порядку формування та використання електронного каталогу",
+       "uri": "https://zakon.rada.gov.ua/laws/show/822-2020-%D0%BF#n130"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "40.13"
+     },
+     {
+      "version": "2026-01-26",
+      "identifier": {
+       "id": "822",
+       "legalName": "Постанова про затвердження Порядку формування та використання електронного каталогу",
+       "uri": "https://zakon.rada.gov.ua/laws/show/822-2020-%D0%BF#n165"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "57"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "930153f599ec4f71bd88495759778825",
+      "description": "Підтверджується, що",
+      "requirements": [
+       {
+        "id": "28cdd35b3266446d943c46789e726117",
+        "title": "Учасник або кінцевий бенефіціарний власник учасника, член або учасник (акціонер) юридичної особи - учасника не є особою, до якої застосовано санкцію у вигляді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\"",
+        "dataType": "boolean",
+        "status": "active",
+        "expectedValue": true,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "524173b939b84d0184d5871888f9f3fc",
+        "title": "Учасник процедури закупівлі не є юридичною особою, утвореною та зареєстрованою відповідно до законодавства України, кінцевим бенефіціарним власником, членом або учасником (акціонером), що має частку в статутному капіталі 10 і більше відсотків (далі - активи), якої є Російська Федерація/Республіка Білорусь/Ісламська Республіка Іран, громадянин Російської Федерації/Республіки Білорусь/Ісламської Республіки Іран (крім того, що проживає на території України на законних підставах), або юридичною особою, утвореною та зареєстрованою відповідно до законодавства Російської Федерації/Республіки Білорусь/Ісламської Республіки Іран, крім випадків, коли активи в установленому законодавством порядку передані в управління АРМА",
+        "dataType": "boolean",
+        "status": "active",
+        "expectedValue": true,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "98627b9d48e74ab68a901fa875977ce0",
+        "title": "Країною-походження товару не є Російська Федерація/Республіка Білорусь/Ісламська Республіка Іран",
+        "dataType": "boolean",
+        "status": "active",
+        "expectedValue": true,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "7d9f3e0069c94b78943412e2b2211b40",
+    "description": "Замовник має право відхилити пропозицію постачальника, що за результатами оцінки визначена економічно вигідною, якщо постачальник не виконав свої зобов’язання за раніше укладеним договором із цим самим замовником, що призвело до його дострокового розірвання, і було застосовано санкції у вигляді штрафів та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору, що підтверджується рішенням суду",
+    "source": "winner",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "DECREE822",
+     "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
+    },
+    "title": "Наявність не виконаних зобов'язань за раніше укладеним договором",
+    "legislation": [
+     {
+      "version": "2026-01-26",
+      "identifier": {
+       "id": "822",
+       "legalName": "Постанова про затвердження Порядку формування та використання електронного каталогу",
+       "uri": "https://zakon.rada.gov.ua/laws/show/822-2020-%D0%BF#n180"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "62"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "e7f2a14075c44b61912cbdb31324f2f6",
+      "description": "При відсутності не виконаних зобов'язань за раніше укладеним договором підтверджується, що",
+      "requirements": [
+       {
+        "id": "b12c99e5638241ba8bf1fe09df288076",
+        "title": "Учасник процедури закупівлі не мав з цим самим замовником договорів достроково розірваних через невиконання (учасником) своїх зобов'язань через що було застосовано санкції у вигляді штрафів та/або відшкодування збитків",
+        "dataType": "boolean",
+        "status": "active",
+        "expectedValue": true,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       }
+      ]
+     },
+     {
+      "id": "5583af2d5e384e3ca14927db8e466fd1",
+      "description": "При наявності не виконаних зобов'язань за раніше укладеним договором підтверджується, що",
+      "requirements": [
+       {
+        "id": "8f09b5152f8f4f7ea82d4cb35ce4fc73",
+        "title": "Учасник процедури закупівлі вжив заходів для доведення своєї надійності, а саме: сплатив або зобовʼязався сплатити відповідні зобовʼязання та відшкодування завданих збитків",
+        "dataType": "boolean",
+        "status": "active",
+        "expectedValue": true,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "440068acb6764e1da5797724d1db744c",
+    "description": "Технічна специфікація повинна містити опис усіх необхідних характеристик товарів, робіт або послуг, що закуповуються, у тому числі їх технічні, функціональні та якісні характеристики. Характеристики товарів, робіт або послуг можуть містити опис конкретного технологічного процесу або технології виробництва чи порядку постачання товару (товарів), виконання необхідних робіт, надання послуги (послуг)",
+    "source": "tenderer",
+    "relatesTo": "item",
+    "relatedItem": "da5517d7502c486e90bc9a0adb39516b",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+    },
+    "title": "Технічні, якісні та кількісні характеристики предмета закупівлі",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1398"
+      },
+      "type": "NATIONAL_LEGISLATION"
+     },
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1426"
+      },
+      "type": "NATIONAL_LEGISLATION"
+     },
+     {
+      "version": "2023-10-31",
+      "identifier": {
+       "id": "1135-2023-п",
+       "legalName": "Про внесення змін до постанов Кабінету Міністрів України від 14 вересня 2020 р. № 822 і від 12 жовтня 2022 р. № 1178",
+       "uri": "https://zakon.rada.gov.ua/laws/show/1135-2023-%D0%BF#n24"
+      },
+      "type": "NATIONAL_LEGISLATION"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "69db047fcb4b4a8ea6843a993f21aae3",
+      "description": "Підтверджується, що",
+      "requirements": [
+       {
+        "id": "c3f210554a29473785940ac050c46b92",
+        "title": "Бренд",
+        "dataType": "string",
+        "status": "active",
+        "expectedValues": [
+         "ARTLINE"
+        ],
+        "expectedMinItems": 1,
+        "expectedMaxItems": 1,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "74508def06064a268459fe07cd386582",
+        "title": "Форм-фактор",
+        "dataType": "string",
+        "status": "active",
+        "expectedValues": [
+         "вежа (Tower)"
+        ],
+        "expectedMinItems": 1,
+        "expectedMaxItems": 1,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "4dcaf1a150b4403bb369d1685c616101",
+        "title": "Серія процесору",
+        "dataType": "string",
+        "status": "active",
+        "expectedValues": [
+         "AMD Ryzen 5 5000"
+        ],
+        "expectedMinItems": 1,
+        "expectedMaxItems": 1,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "513ecc43358a4a22891ced6f6d5bff2f",
+        "title": "Процесор",
+        "dataType": "string",
+        "status": "active",
+        "expectedValues": [
+         "AMD Ryzen 5 5600X"
+        ],
+        "expectedMinItems": 1,
+        "expectedMaxItems": 1,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "3ec7a96f437748478a0e5af11a15f243",
+        "title": "Об'єм оперативної пам'яті",
+        "dataType": "integer",
+        "status": "active",
+        "unit": {
+         "code": "E34",
+         "name": "гігабайт"
+        },
+        "minValue": 16,
+        "maxValue": 16,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "992c2f8e905b40419d7f97871519c7e0",
+        "title": "Тип оперативної пам'яті",
+        "dataType": "string",
+        "status": "active",
+        "expectedValues": [
+         "DDR4"
+        ],
+        "expectedMinItems": 1,
+        "expectedMaxItems": 1,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "214d1d3a10d04be585ba8c85f177d593",
+        "title": "Пропускна здатність шини пам'яті",
+        "dataType": "string",
+        "status": "active",
+        "expectedValues": [
+         "2666 MT/s"
+        ],
+        "expectedMinItems": 1,
+        "expectedMaxItems": 1,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "e7e9e07f28b34656b696cff80f335d49",
+        "title": "Об'єм накопичувача SSD",
+        "dataType": "integer",
+        "status": "active",
+        "unit": {
+         "code": "E34",
+         "name": "гігабайт"
+        },
+        "minValue": 480,
+        "maxValue": 480,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "e537928b69274ca989447895ca33a3b3",
+        "title": "Об'єм накопичувача HDD",
+        "dataType": "integer",
+        "status": "active",
+        "unit": {
+         "code": "E34",
+         "name": "гігабайт"
+        },
+        "minValue": 0,
+        "maxValue": 0,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "b439342103ad45ba8945e2e2c7f36b4e",
+        "title": "Графічний адаптер",
+        "dataType": "string",
+        "status": "active",
+        "expectedValues": [
+         "GeForce GT 710"
+        ],
+        "expectedMinItems": 1,
+        "expectedMaxItems": 1,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "5b95392be9da4d2ba338f9e9626476b8",
+        "title": "Оптичний привод",
+        "dataType": "string",
+        "status": "active",
+        "expectedValues": [
+         "немає"
+        ],
+        "expectedMinItems": 1,
+        "expectedMaxItems": 1,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "cd6e15bef9ff4cc29a48841742cc4013",
+        "title": "Стандарт Wi-Fi",
+        "dataType": "string",
+        "status": "active",
+        "expectedValues": [
+         "немає"
+        ],
+        "expectedMinItems": 1,
+        "expectedMaxItems": 1,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "5a709145814f437ea7020639a619a2fd",
+        "title": "Стандарт Bluetooth",
+        "dataType": "string",
+        "status": "active",
+        "expectedValues": [
+         "немає"
+        ],
+        "expectedMinItems": 1,
+        "expectedMaxItems": 1,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "9be0752879fb4d12b5926258241e8ede",
+        "title": "USB 2.0 Type-A",
+        "dataType": "integer",
+        "status": "active",
+        "unit": {
+         "code": "H87",
+         "name": "штука"
+        },
+        "minValue": 2,
+        "maxValue": 2,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "b96691ef9ba44f3bbc1ee878d2578ef5",
+        "title": "USB 3.2 Gen 1 Type-A",
+        "dataType": "integer",
+        "status": "active",
+        "unit": {
+         "code": "H87",
+         "name": "штука"
+        },
+        "minValue": 5,
+        "maxValue": 5,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "3d391e6d94bc417da3805913d05d7eea",
+        "title": "USB 3.2 Gen 2 Type-A",
+        "dataType": "integer",
+        "status": "active",
+        "unit": {
+         "code": "H87",
+         "name": "штука"
+        },
+        "minValue": 2,
+        "maxValue": 2,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "6e64179b707a45bbbd919ba89706d469",
+        "title": "USB 3.2 Gen 1 Type-C",
+        "dataType": "integer",
+        "status": "active",
+        "unit": {
+         "code": "H87",
+         "name": "штука"
+        },
+        "minValue": 0,
+        "maxValue": 0,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "8cc9c4629529416a9939cf56557d0090",
+        "title": "USB 3.2 Gen 2 Type-C",
+        "dataType": "integer",
+        "status": "active",
+        "unit": {
+         "code": "H87",
+         "name": "штука"
+        },
+        "minValue": 0,
+        "maxValue": 0,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "ae2fc392a2034e24be0ff0b5d29737a6",
+        "title": "Мережевий адаптер (RJ45)",
+        "dataType": "boolean",
+        "status": "active",
+        "expectedValue": true,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "36af3531b7684832af2635c84e7f951c",
+        "title": "Слот для карт пам'яті",
+        "dataType": "boolean",
+        "status": "active",
+        "expectedValue": false,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "09adfaae7b464b1f8cc8698f807bb745",
+        "title": "DisplayPort",
+        "dataType": "integer",
+        "status": "active",
+        "unit": {
+         "code": "H87",
+         "name": "штука"
+        },
+        "minValue": 0,
+        "maxValue": 0,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "96d0423501d147df96972e828ec6ec7f",
+        "title": "HDMI",
+        "dataType": "integer",
+        "status": "active",
+        "unit": {
+         "code": "H87",
+         "name": "штука"
+        },
+        "minValue": 1,
+        "maxValue": 1,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "1ba078bda8414851b6427e6da6e7325e",
+        "title": "VGA (D-Sub)",
+        "dataType": "boolean",
+        "status": "active",
+        "expectedValue": true,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "fe15db46ed5d44ef81fc07a1867c5210",
+        "title": "COM-port",
+        "dataType": "boolean",
+        "status": "active",
+        "expectedValue": false,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "c66067b7dd754f538f7fca5d49375976",
+        "title": "Роз'єм для замку безпеки",
+        "dataType": "boolean",
+        "status": "active",
+        "expectedValue": false,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "6a9433e11f44449c897480565bfc0cd0",
+        "title": "Потужність блока живлення",
+        "dataType": "integer",
+        "status": "active",
+        "unit": {
+         "code": "WTT",
+         "name": "ват"
+        },
+        "minValue": 400,
+        "maxValue": 400,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "f2d1d3870a10475e98979508a0d38863",
+        "title": "Операційна система",
+        "dataType": "string",
+        "status": "active",
+        "expectedValues": [
+         "Windows 11 Pro"
+        ],
+        "expectedMinItems": 1,
+        "expectedMaxItems": 1,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "40e4b5983fe64a4f8fdf132edc5b53c0",
+        "title": "В комплекті",
+        "dataType": "string",
+        "status": "active",
+        "expectedValues": [
+         "-"
+        ],
+        "expectedMinItems": 1,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "f35a61be8ade4d4d89cb1f137f52e812",
+        "title": "Гарантійний термін",
+        "dataType": "integer",
+        "status": "active",
+        "unit": {
+         "code": "MON",
+         "name": "місяць"
+        },
+        "minValue": 38,
+        "maxValue": 38,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "7a631cf6415d4f3ab33f258e9bb0ab5f",
+        "title": "Чіпсет",
+        "dataType": "string",
+        "status": "active",
+        "expectedValues": [
+         "AMD B450"
+        ],
+        "expectedMinItems": 1,
+        "expectedMaxItems": 1,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "8566ea6f131b4d5e8730057e053ebb59",
+        "title": "Thunderbolt 4.0",
+        "dataType": "integer",
+        "status": "active",
+        "unit": {
+         "code": "H87",
+         "name": "штука"
+        },
+        "minValue": 0,
+        "maxValue": 0,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       },
+       {
+        "id": "b862cb734db04b879d38c2b5609f7054",
+        "title": "USB4",
+        "dataType": "integer",
+        "status": "active",
+        "unit": {
+         "code": "H87",
+         "name": "штука"
+        },
+        "minValue": 0,
+        "maxValue": 0,
+        "datePublished": "2026-12-02T18:19:30.553918+02:00"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "noticePublicationDate": "2026-12-02T18:23:10.589003+02:00",
+  "bids": [
+   {
+    "requirementResponses": [
+     {
+      "requirement": {
+       "id": "28cdd35b3266446d943c46789e726117",
+       "title": "Учасник або кінцевий бенефіціарний власник учасника, член або учасник (акціонер) юридичної особи - учасника не є особою, до якої застосовано санкцію у вигляді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\""
+      },
+      "value": true,
+      "id": "55f18698e13b46b088a14744d308f897",
+      "classification": {
+       "scheme": "DECREE822",
+       "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "524173b939b84d0184d5871888f9f3fc",
+       "title": "Учасник процедури закупівлі не є юридичною особою, утвореною та зареєстрованою відповідно до законодавства України, кінцевим бенефіціарним власником, членом або учасником (акціонером), що має частку в статутному капіталі 10 і більше відсотків (далі - активи), якої є Російська Федерація/Республіка Білорусь/Ісламська Республіка Іран, громадянин Російської Федерації/Республіки Білорусь/Ісламської Республіки Іран (крім того, що проживає на території України на законних підставах), або юридичною особою, утвореною та зареєстрованою відповідно до законодавства Російської Федерації/Республіки Білорусь/Ісламської Республіки Іран, крім випадків, коли активи в установленому законодавством порядку передані в управління АРМА"
+      },
+      "value": true,
+      "id": "a9031f26913149a58e5a5ccc7a96b8bf",
+      "classification": {
+       "scheme": "DECREE822",
+       "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "98627b9d48e74ab68a901fa875977ce0",
+       "title": "Країною-походження товару не є Російська Федерація/Республіка Білорусь/Ісламська Республіка Іран"
+      },
+      "value": true,
+      "id": "25eea352ed1a4976b46b02f599ede208",
+      "classification": {
+       "scheme": "DECREE822",
+       "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "b12c99e5638241ba8bf1fe09df288076",
+       "title": "Учасник процедури закупівлі не мав з цим самим замовником договорів достроково розірваних через невиконання (учасником) своїх зобов'язань через що було застосовано санкції у вигляді штрафів та/або відшкодування збитків"
+      },
+      "value": true,
+      "id": "ab6c435375f84f29896efdb460a010a6",
+      "classification": {
+       "scheme": "DECREE822",
+       "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
+      }
+     },
+     {
+      "requirement": {
+       "id": "c3f210554a29473785940ac050c46b92",
+       "title": "Бренд"
+      },
+      "values": [
+       "ARTLINE"
+      ],
+      "id": "33740c81a5994d52bd224c1d11957844",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "74508def06064a268459fe07cd386582",
+       "title": "Форм-фактор"
+      },
+      "values": [
+       "вежа (Tower)"
+      ],
+      "id": "5517e73e00fd45f19b004d5641200e95",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "4dcaf1a150b4403bb369d1685c616101",
+       "title": "Серія процесору"
+      },
+      "values": [
+       "AMD Ryzen 5 5000"
+      ],
+      "id": "7b263fbd4d0d485392c2b3404107e9fc",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "513ecc43358a4a22891ced6f6d5bff2f",
+       "title": "Процесор"
+      },
+      "values": [
+       "AMD Ryzen 5 5600X"
+      ],
+      "id": "49e0e2dc597941b8b3790682c38cf15a",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "3ec7a96f437748478a0e5af11a15f243",
+       "title": "Об'єм оперативної пам'яті"
+      },
+      "value": 16,
+      "id": "d2f7c92eaa3d4b86863ffef272a2a1db",
+      "unit": {
+       "code": "E34",
+       "name": "гігабайт"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "992c2f8e905b40419d7f97871519c7e0",
+       "title": "Тип оперативної пам'яті"
+      },
+      "values": [
+       "DDR4"
+      ],
+      "id": "cb4daad3b7f54caf951b256cdb08dee3",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "214d1d3a10d04be585ba8c85f177d593",
+       "title": "Пропускна здатність шини пам'яті"
+      },
+      "values": [
+       "2666 MT/s"
+      ],
+      "id": "5931cd12a0c4408b8de6c4afb52f0fea",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "e7e9e07f28b34656b696cff80f335d49",
+       "title": "Об'єм накопичувача SSD"
+      },
+      "value": 480,
+      "id": "e45e6e57466b4f4e8e0dd907a72bca81",
+      "unit": {
+       "code": "E34",
+       "name": "гігабайт"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "e537928b69274ca989447895ca33a3b3",
+       "title": "Об'єм накопичувача HDD"
+      },
+      "value": 0,
+      "id": "d1775e8230cf4c0492c3e4faa7754b9b",
+      "unit": {
+       "code": "E34",
+       "name": "гігабайт"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "b439342103ad45ba8945e2e2c7f36b4e",
+       "title": "Графічний адаптер"
+      },
+      "values": [
+       "GeForce GT 710"
+      ],
+      "id": "8dd51131c30a42748e146f21ae1a717b",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "5b95392be9da4d2ba338f9e9626476b8",
+       "title": "Оптичний привод"
+      },
+      "values": [
+       "немає"
+      ],
+      "id": "5257c5745a554a52b8ebf9a228a72e48",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "cd6e15bef9ff4cc29a48841742cc4013",
+       "title": "Стандарт Wi-Fi"
+      },
+      "values": [
+       "немає"
+      ],
+      "id": "394cf1e8ca8248289a5d4482d44b7ba8",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "5a709145814f437ea7020639a619a2fd",
+       "title": "Стандарт Bluetooth"
+      },
+      "values": [
+       "немає"
+      ],
+      "id": "d7c5152dfbb0465b81ecef4323288494",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "9be0752879fb4d12b5926258241e8ede",
+       "title": "USB 2.0 Type-A"
+      },
+      "value": 2,
+      "id": "bd79cc0d9fc44750b5a159c56ecff656",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "b96691ef9ba44f3bbc1ee878d2578ef5",
+       "title": "USB 3.2 Gen 1 Type-A"
+      },
+      "value": 5,
+      "id": "6c7b7f4d60f544c89b4b379e79b63316",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "3d391e6d94bc417da3805913d05d7eea",
+       "title": "USB 3.2 Gen 2 Type-A"
+      },
+      "value": 2,
+      "id": "d5221b4f694b427a96b9a054aed4d6fa",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "6e64179b707a45bbbd919ba89706d469",
+       "title": "USB 3.2 Gen 1 Type-C"
+      },
+      "value": 0,
+      "id": "79f60a223c924851a4ac8249de49daec",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "8cc9c4629529416a9939cf56557d0090",
+       "title": "USB 3.2 Gen 2 Type-C"
+      },
+      "value": 0,
+      "id": "bf90d9fccddf467f8a793713d8afb104",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "ae2fc392a2034e24be0ff0b5d29737a6",
+       "title": "Мережевий адаптер (RJ45)"
+      },
+      "value": true,
+      "id": "4b2bee2c8efd4048acfbd4a557ca30ba",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "36af3531b7684832af2635c84e7f951c",
+       "title": "Слот для карт пам'яті"
+      },
+      "value": false,
+      "id": "5f3ce971a03248dfb69131405bd71774",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "09adfaae7b464b1f8cc8698f807bb745",
+       "title": "DisplayPort"
+      },
+      "value": 0,
+      "id": "57bf4569a0994ea08ed40878ab6bc6d7",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "96d0423501d147df96972e828ec6ec7f",
+       "title": "HDMI"
+      },
+      "value": 1,
+      "id": "f59d6f216920440d82271c2999b9b763",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "1ba078bda8414851b6427e6da6e7325e",
+       "title": "VGA (D-Sub)"
+      },
+      "value": true,
+      "id": "54cafc7245a34f32bcdc8a5b08f83b4a",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "fe15db46ed5d44ef81fc07a1867c5210",
+       "title": "COM-port"
+      },
+      "value": false,
+      "id": "30939b264ab146d6841bc8cd180d1b6f",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "c66067b7dd754f538f7fca5d49375976",
+       "title": "Роз'єм для замку безпеки"
+      },
+      "value": false,
+      "id": "c7ca8325ebbf4f75b4ce3dae85e52f64",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "6a9433e11f44449c897480565bfc0cd0",
+       "title": "Потужність блока живлення"
+      },
+      "value": 400,
+      "id": "6c8fdfd49f7643129b16117a8fa38de7",
+      "unit": {
+       "code": "WTT",
+       "name": "ват"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "f2d1d3870a10475e98979508a0d38863",
+       "title": "Операційна система"
+      },
+      "values": [
+       "Windows 11 Pro"
+      ],
+      "id": "3f7fb0eb07f14d88b0e5b1da7820f4c1",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "40e4b5983fe64a4f8fdf132edc5b53c0",
+       "title": "В комплекті"
+      },
+      "values": [
+       "-"
+      ],
+      "id": "c1cf0c1c7ffa427cbaf504c6045579f6",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "f35a61be8ade4d4d89cb1f137f52e812",
+       "title": "Гарантійний термін"
+      },
+      "value": 38,
+      "id": "8a3eec9f382a41dc987dbd9b3c52b024",
+      "unit": {
+       "code": "MON",
+       "name": "місяць"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "7a631cf6415d4f3ab33f258e9bb0ab5f",
+       "title": "Чіпсет"
+      },
+      "values": [
+       "AMD B450"
+      ],
+      "id": "b8370ec1cba04afe8a1f5bb762b22eda",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "8566ea6f131b4d5e8730057e053ebb59",
+       "title": "Thunderbolt 4.0"
+      },
+      "value": 0,
+      "id": "2351ade92fdf49a698d31ef1809f0803",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "b862cb734db04b879d38c2b5609f7054",
+       "title": "USB4"
+      },
+      "value": 0,
+      "id": "4413d4ae1abc4d999c9c094520926d50",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "da5517d7502c486e90bc9a0adb39516b",
+      "description": "Комп'ютер настільний ARTLINE Business B46v04Win",
+      "unit": {
+       "name": "штука",
+       "value": {
+        "amount": 27772.0,
+        "currency": "UAH",
+        "valueAddedTaxIncluded": false
+       },
+       "code": "H87"
+      },
+      "quantity": 4.0,
+      "product": "e15a0c9653114516901e73ee73d5d6f6"
+     }
+    ],
+    "value": {
+     "amount": 111088.0,
+     "currency": "UAH",
+     "valueAddedTaxIncluded": false
+    },
+    "tenderers": [
+     {
+      "name": "ТОВ \"КОМПАКОМ\"",
+      "identifier": {
+       "scheme": "UA-EDR",
+       "id": "45596933",
+       "legalName": "Товариство з обмеженою відповідальністю \"КОМПАКОМ\""
+      },
+      "address": {
+       "streetAddress": "проспект Миру, 49, приміщення 3",
+       "locality": "м. Дніпро",
+       "region": "Дніпропетровська область",
+       "postalCode": "49000",
+       "countryName": "Україна"
+      },
+      "contactPoint": {
+       "name": "Contact 1a67eb",
+       "email": "contact-327c22@example.org",
+       "telephone": "+380001595305"
+      },
+      "scale": "sme",
+      "signerInfo": {
+       "name": "Contact 0be640",
+       "email": "contact-651f24@example.org",
+       "telephone": "+380000472538",
+       "iban": "UA00TEST180990f9d4",
+       "position": "Contact be331d",
+       "authorizedBy": "Contact 8c3812"
+      }
+     }
+    ],
+    "status": "active",
+    "id": "97a2896ccd694834b7d3f3b065f4591a",
+    "date": "2026-12-02T20:56:05.035388+02:00",
+    "submissionDate": "2026-12-02T20:56:05.035388+02:00",
+    "initialValue": {
+     "amount": 111088.0,
+     "currency": "UAH",
+     "valueAddedTaxIncluded": false
+    }
+   },
+   {
+    "requirementResponses": [
+     {
+      "requirement": {
+       "id": "28cdd35b3266446d943c46789e726117",
+       "title": "Учасник або кінцевий бенефіціарний власник учасника, член або учасник (акціонер) юридичної особи - учасника не є особою, до якої застосовано санкцію у вигляді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\""
+      },
+      "value": true,
+      "id": "5b5fcbb24ae943e5974fe87819730a5f",
+      "classification": {
+       "scheme": "DECREE822",
+       "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "524173b939b84d0184d5871888f9f3fc",
+       "title": "Учасник процедури закупівлі не є юридичною особою, утвореною та зареєстрованою відповідно до законодавства України, кінцевим бенефіціарним власником, членом або учасником (акціонером), що має частку в статутному капіталі 10 і більше відсотків (далі - активи), якої є Російська Федерація/Республіка Білорусь/Ісламська Республіка Іран, громадянин Російської Федерації/Республіки Білорусь/Ісламської Республіки Іран (крім того, що проживає на території України на законних підставах), або юридичною особою, утвореною та зареєстрованою відповідно до законодавства Російської Федерації/Республіки Білорусь/Ісламської Республіки Іран, крім випадків, коли активи в установленому законодавством порядку передані в управління АРМА"
+      },
+      "value": true,
+      "id": "91f590c4361140cdadc0b53eb01deb98",
+      "classification": {
+       "scheme": "DECREE822",
+       "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "98627b9d48e74ab68a901fa875977ce0",
+       "title": "Країною-походження товару не є Російська Федерація/Республіка Білорусь/Ісламська Республіка Іран"
+      },
+      "value": true,
+      "id": "b3326c244f2b4761bca177a456dfc5de",
+      "classification": {
+       "scheme": "DECREE822",
+       "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "b12c99e5638241ba8bf1fe09df288076",
+       "title": "Учасник процедури закупівлі не мав з цим самим замовником договорів достроково розірваних через невиконання (учасником) своїх зобов'язань через що було застосовано санкції у вигляді штрафів та/або відшкодування збитків"
+      },
+      "value": true,
+      "id": "1db01304acb34d9183d13432fc87a5ce",
+      "classification": {
+       "scheme": "DECREE822",
+       "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
+      }
+     },
+     {
+      "requirement": {
+       "id": "c3f210554a29473785940ac050c46b92",
+       "title": "Бренд"
+      },
+      "values": [
+       "ARTLINE"
+      ],
+      "id": "526c6304b4374bbab444c41882ac954d",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "74508def06064a268459fe07cd386582",
+       "title": "Форм-фактор"
+      },
+      "values": [
+       "вежа (Tower)"
+      ],
+      "id": "20161f66e73946268fc6a7811de3689a",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "4dcaf1a150b4403bb369d1685c616101",
+       "title": "Серія процесору"
+      },
+      "values": [
+       "AMD Ryzen 5 5000"
+      ],
+      "id": "b00906bb9b6e4297b74f52892a26aae8",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "513ecc43358a4a22891ced6f6d5bff2f",
+       "title": "Процесор"
+      },
+      "values": [
+       "AMD Ryzen 5 5600X"
+      ],
+      "id": "f9945886e9ae43bcaeb36a5fddd4fded",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "3ec7a96f437748478a0e5af11a15f243",
+       "title": "Об'єм оперативної пам'яті"
+      },
+      "value": 16,
+      "id": "a9fbc350d1e7425a89d828d9b0c02233",
+      "unit": {
+       "code": "E34",
+       "name": "гігабайт"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "992c2f8e905b40419d7f97871519c7e0",
+       "title": "Тип оперативної пам'яті"
+      },
+      "values": [
+       "DDR4"
+      ],
+      "id": "81dc6a85ae3d4780932943893fece077",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "214d1d3a10d04be585ba8c85f177d593",
+       "title": "Пропускна здатність шини пам'яті"
+      },
+      "values": [
+       "2666 MT/s"
+      ],
+      "id": "0d9d74378a4d41569e08d65422ecde99",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "e7e9e07f28b34656b696cff80f335d49",
+       "title": "Об'єм накопичувача SSD"
+      },
+      "value": 480,
+      "id": "5829d30f17a540d09fb7b9aec9b76c4f",
+      "unit": {
+       "code": "E34",
+       "name": "гігабайт"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "e537928b69274ca989447895ca33a3b3",
+       "title": "Об'єм накопичувача HDD"
+      },
+      "value": 0,
+      "id": "9a9f6193f6f64008b64079ac091632c2",
+      "unit": {
+       "code": "E34",
+       "name": "гігабайт"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "b439342103ad45ba8945e2e2c7f36b4e",
+       "title": "Графічний адаптер"
+      },
+      "values": [
+       "GeForce GT 710"
+      ],
+      "id": "95727dd6282c4322b353262da2950027",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "5b95392be9da4d2ba338f9e9626476b8",
+       "title": "Оптичний привод"
+      },
+      "values": [
+       "немає"
+      ],
+      "id": "a33cd530efbf4045bb3b0f81d425071f",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "cd6e15bef9ff4cc29a48841742cc4013",
+       "title": "Стандарт Wi-Fi"
+      },
+      "values": [
+       "немає"
+      ],
+      "id": "ecde6e89ae934c3faecceaa0680292d7",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "5a709145814f437ea7020639a619a2fd",
+       "title": "Стандарт Bluetooth"
+      },
+      "values": [
+       "немає"
+      ],
+      "id": "65dcead4cde540f3901ca3305e6cca64",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "9be0752879fb4d12b5926258241e8ede",
+       "title": "USB 2.0 Type-A"
+      },
+      "value": 2,
+      "id": "adb647763b8f4a8bbe1110234e73a996",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "b96691ef9ba44f3bbc1ee878d2578ef5",
+       "title": "USB 3.2 Gen 1 Type-A"
+      },
+      "value": 5,
+      "id": "3e18df39352d4ceebff326ce69d924c4",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "3d391e6d94bc417da3805913d05d7eea",
+       "title": "USB 3.2 Gen 2 Type-A"
+      },
+      "value": 2,
+      "id": "152c5426aba64d71bfeabd0499676e92",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "6e64179b707a45bbbd919ba89706d469",
+       "title": "USB 3.2 Gen 1 Type-C"
+      },
+      "value": 0,
+      "id": "5a05010b87c94491a344c895f02cbf1d",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "8cc9c4629529416a9939cf56557d0090",
+       "title": "USB 3.2 Gen 2 Type-C"
+      },
+      "value": 0,
+      "id": "11513c9ea9d546ec893f6a0d5e62a8a6",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "ae2fc392a2034e24be0ff0b5d29737a6",
+       "title": "Мережевий адаптер (RJ45)"
+      },
+      "value": true,
+      "id": "5f0bc0ade6cd42eaa69355ce590d0f0a",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "36af3531b7684832af2635c84e7f951c",
+       "title": "Слот для карт пам'яті"
+      },
+      "value": false,
+      "id": "8324977ccdc54ca8b263f77fcc16c949",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "09adfaae7b464b1f8cc8698f807bb745",
+       "title": "DisplayPort"
+      },
+      "value": 0,
+      "id": "e2467af255224735a89b375d00ce0320",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "96d0423501d147df96972e828ec6ec7f",
+       "title": "HDMI"
+      },
+      "value": 1,
+      "id": "729b5459c66d474c99dbe09d7d4dbe8b",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "1ba078bda8414851b6427e6da6e7325e",
+       "title": "VGA (D-Sub)"
+      },
+      "value": true,
+      "id": "b24a5d807a8541cfa8acb5648c0170e9",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "fe15db46ed5d44ef81fc07a1867c5210",
+       "title": "COM-port"
+      },
+      "value": false,
+      "id": "d19f35be5bf2472e9c7cfcb289006516",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "c66067b7dd754f538f7fca5d49375976",
+       "title": "Роз'єм для замку безпеки"
+      },
+      "value": false,
+      "id": "b3234bff2ca94b12a3146ff672b04a67",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "6a9433e11f44449c897480565bfc0cd0",
+       "title": "Потужність блока живлення"
+      },
+      "value": 400,
+      "id": "5f8b4cea0faa4f50b10650254d6f528c",
+      "unit": {
+       "code": "WTT",
+       "name": "ват"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "f2d1d3870a10475e98979508a0d38863",
+       "title": "Операційна система"
+      },
+      "values": [
+       "Windows 11 Pro"
+      ],
+      "id": "81b38b5fe9a04d60a61ae4b8e3026c4a",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "40e4b5983fe64a4f8fdf132edc5b53c0",
+       "title": "В комплекті"
+      },
+      "values": [
+       "-"
+      ],
+      "id": "fa9977345302467ab03adbeaf03bd743",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "f35a61be8ade4d4d89cb1f137f52e812",
+       "title": "Гарантійний термін"
+      },
+      "value": 38,
+      "id": "910af55cdb2247479b328bd8bbc4a4ac",
+      "unit": {
+       "code": "MON",
+       "name": "місяць"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "7a631cf6415d4f3ab33f258e9bb0ab5f",
+       "title": "Чіпсет"
+      },
+      "values": [
+       "AMD B450"
+      ],
+      "id": "3f91743d20f4457197d66e8ba9d524d2",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "8566ea6f131b4d5e8730057e053ebb59",
+       "title": "Thunderbolt 4.0"
+      },
+      "value": 0,
+      "id": "1ad67e507ff6498fb7f049a1a378654f",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "b862cb734db04b879d38c2b5609f7054",
+       "title": "USB4"
+      },
+      "value": 0,
+      "id": "eab67f6fce964e07852c3e35462e8a77",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "da5517d7502c486e90bc9a0adb39516b",
+      "description": "Комп'ютер настільний ARTLINE Business B46v04Win",
+      "unit": {
+       "name": "штука",
+       "value": {
+        "amount": 26899.0,
+        "currency": "UAH",
+        "valueAddedTaxIncluded": false
+       },
+       "code": "H87"
+      },
+      "quantity": 4.0,
+      "product": "e15a0c9653114516901e73ee73d5d6f6"
+     }
+    ],
+    "value": {
+     "amount": 107596.0,
+     "currency": "UAH",
+     "valueAddedTaxIncluded": false
+    },
+    "tenderers": [
+     {
+      "name": "ФОП 470c1f",
+      "identifier": {
+       "scheme": "UA-EDR",
+       "id": "0000049958",
+       "legalName": "ФОП 470c1f"
+      },
+      "address": {
+       "streetAddress": "ВУЛИЦЯ ХОЛОДНОГІРСЬКА, будинок 16, квартира 262",
+       "locality": "Харків",
+       "region": "Харківська область",
+       "postalCode": "61098",
+       "countryName": "Україна"
+      },
+      "contactPoint": {
+       "name": "Contact b8f327",
+       "email": "contact-daa7d2@example.org",
+       "telephone": "+380002079235"
+      },
+      "scale": "micro"
+     }
+    ],
+    "status": "active",
+    "id": "35a4c4eb156444ea9041f58bba0af6f5",
+    "date": "2026-12-03T15:58:44.689696+02:00",
+    "submissionDate": "2026-12-03T15:58:44.689696+02:00",
+    "initialValue": {
+     "amount": 107596.0,
+     "currency": "UAH",
+     "valueAddedTaxIncluded": false
+    }
+   },
+   {
+    "requirementResponses": [
+     {
+      "requirement": {
+       "id": "b12c99e5638241ba8bf1fe09df288076",
+       "title": "Учасник процедури закупівлі не мав з цим самим замовником договорів достроково розірваних через невиконання (учасником) своїх зобов'язань через що було застосовано санкції у вигляді штрафів та/або відшкодування збитків"
+      },
+      "value": true,
+      "id": "2e2afe6d61f54eb692308cd1599b33a4",
+      "classification": {
+       "scheme": "DECREE822",
+       "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
+      }
+     },
+     {
+      "requirement": {
+       "id": "28cdd35b3266446d943c46789e726117",
+       "title": "Учасник або кінцевий бенефіціарний власник учасника, член або учасник (акціонер) юридичної особи - учасника не є особою, до якої застосовано санкцію у вигляді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\""
+      },
+      "value": true,
+      "id": "3100ed3db3c44131b5dd09b088168626",
+      "classification": {
+       "scheme": "DECREE822",
+       "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "524173b939b84d0184d5871888f9f3fc",
+       "title": "Учасник процедури закупівлі не є юридичною особою, утвореною та зареєстрованою відповідно до законодавства України, кінцевим бенефіціарним власником, членом або учасником (акціонером), що має частку в статутному капіталі 10 і більше відсотків (далі - активи), якої є Російська Федерація/Республіка Білорусь/Ісламська Республіка Іран, громадянин Російської Федерації/Республіки Білорусь/Ісламської Республіки Іран (крім того, що проживає на території України на законних підставах), або юридичною особою, утвореною та зареєстрованою відповідно до законодавства Російської Федерації/Республіки Білорусь/Ісламської Республіки Іран, крім випадків, коли активи в установленому законодавством порядку передані в управління АРМА"
+      },
+      "value": true,
+      "id": "9760c615794d4d85b8609ec5d7f387a2",
+      "classification": {
+       "scheme": "DECREE822",
+       "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "98627b9d48e74ab68a901fa875977ce0",
+       "title": "Країною-походження товару не є Російська Федерація/Республіка Білорусь/Ісламська Республіка Іран"
+      },
+      "value": true,
+      "id": "5e2cf5d2e95c432bba7d49520c8e25c2",
+      "classification": {
+       "scheme": "DECREE822",
+       "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "c3f210554a29473785940ac050c46b92",
+       "title": "Бренд"
+      },
+      "values": [
+       "ARTLINE"
+      ],
+      "id": "d8ad55d775c64f77af75796dc968de10",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "74508def06064a268459fe07cd386582",
+       "title": "Форм-фактор"
+      },
+      "values": [
+       "вежа (Tower)"
+      ],
+      "id": "4a3aa55b9a424389bd981c2798093148",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "4dcaf1a150b4403bb369d1685c616101",
+       "title": "Серія процесору"
+      },
+      "values": [
+       "AMD Ryzen 5 5000"
+      ],
+      "id": "0a28a50e7dc64c87a6d3949bfe551fdc",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "513ecc43358a4a22891ced6f6d5bff2f",
+       "title": "Процесор"
+      },
+      "values": [
+       "AMD Ryzen 5 5600X"
+      ],
+      "id": "47a9480c52e94edaac052d9677e66c4c",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "7a631cf6415d4f3ab33f258e9bb0ab5f",
+       "title": "Чіпсет"
+      },
+      "values": [
+       "AMD B450"
+      ],
+      "id": "cbe3edc80737449ca6e4d20a0eff1720",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "3ec7a96f437748478a0e5af11a15f243",
+       "title": "Об'єм оперативної пам'яті"
+      },
+      "value": 16,
+      "id": "9b9d7e521e09490ab42ba385a6dd4fed",
+      "unit": {
+       "code": "E34",
+       "name": "гігабайт"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "992c2f8e905b40419d7f97871519c7e0",
+       "title": "Тип оперативної пам'яті"
+      },
+      "values": [
+       "DDR4"
+      ],
+      "id": "48aa96e2956c4415b25a7b6ec129bce1",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "214d1d3a10d04be585ba8c85f177d593",
+       "title": "Пропускна здатність шини пам'яті"
+      },
+      "values": [
+       "2666 MT/s"
+      ],
+      "id": "de825c3a9d484433bcaa47082466fb03",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "e7e9e07f28b34656b696cff80f335d49",
+       "title": "Об'єм накопичувача SSD"
+      },
+      "value": 480,
+      "id": "b3632c1ad5fc4544a5bb50f68a8c8a62",
+      "unit": {
+       "code": "E34",
+       "name": "гігабайт"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "e537928b69274ca989447895ca33a3b3",
+       "title": "Об'єм накопичувача HDD"
+      },
+      "value": 0,
+      "id": "2ee853eac6c949ab9ff5bb21f501ae85",
+      "unit": {
+       "code": "E34",
+       "name": "гігабайт"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "b439342103ad45ba8945e2e2c7f36b4e",
+       "title": "Графічний адаптер"
+      },
+      "values": [
+       "GeForce GT 710"
+      ],
+      "id": "3c552ef826a04b43aca115fb38bfa390",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "5b95392be9da4d2ba338f9e9626476b8",
+       "title": "Оптичний привод"
+      },
+      "values": [
+       "немає"
+      ],
+      "id": "ee518c850ecd43c1a4ef117f91ee82f0",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "cd6e15bef9ff4cc29a48841742cc4013",
+       "title": "Стандарт Wi-Fi"
+      },
+      "values": [
+       "немає"
+      ],
+      "id": "aa958bcbdc094e20b1ce6744b103d689",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "5a709145814f437ea7020639a619a2fd",
+       "title": "Стандарт Bluetooth"
+      },
+      "values": [
+       "немає"
+      ],
+      "id": "b7ba567108894a46a7f48413e92b8e76",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "9be0752879fb4d12b5926258241e8ede",
+       "title": "USB 2.0 Type-A"
+      },
+      "value": 2,
+      "id": "29a2bcf2f0fe4bdc999fb5e335decae5",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "b96691ef9ba44f3bbc1ee878d2578ef5",
+       "title": "USB 3.2 Gen 1 Type-A"
+      },
+      "value": 5,
+      "id": "2da5d046aaae4f668a2cb6f007122750",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "3d391e6d94bc417da3805913d05d7eea",
+       "title": "USB 3.2 Gen 2 Type-A"
+      },
+      "value": 2,
+      "id": "4faa2ab8db1c49068ac148bc78e9aa29",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "6e64179b707a45bbbd919ba89706d469",
+       "title": "USB 3.2 Gen 1 Type-C"
+      },
+      "value": 0,
+      "id": "a0c5aff5a11a4f2295707ab537bd3a77",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "8cc9c4629529416a9939cf56557d0090",
+       "title": "USB 3.2 Gen 2 Type-C"
+      },
+      "value": 0,
+      "id": "c7890432e45b415799663fd51fe0a43a",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "8566ea6f131b4d5e8730057e053ebb59",
+       "title": "Thunderbolt 4.0"
+      },
+      "value": 0,
+      "id": "1dbae80adb45441f8bf7c765e3573d0a",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "b862cb734db04b879d38c2b5609f7054",
+       "title": "USB4"
+      },
+      "value": 0,
+      "id": "f9ecd628864e4acaa615de4bc7bc7992",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "ae2fc392a2034e24be0ff0b5d29737a6",
+       "title": "Мережевий адаптер (RJ45)"
+      },
+      "value": true,
+      "id": "adc47e469c5d4a98b3b9e40d205bfdea",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "36af3531b7684832af2635c84e7f951c",
+       "title": "Слот для карт пам'яті"
+      },
+      "value": false,
+      "id": "403a0d2f49c644fc93916836bee2a246",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "09adfaae7b464b1f8cc8698f807bb745",
+       "title": "DisplayPort"
+      },
+      "value": 0,
+      "id": "a6a4a7edf0c74ef38ffded9bfd8132c9",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "96d0423501d147df96972e828ec6ec7f",
+       "title": "HDMI"
+      },
+      "value": 1,
+      "id": "458a086b4732442ca761153c388eca27",
+      "unit": {
+       "code": "H87",
+       "name": "штука"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "1ba078bda8414851b6427e6da6e7325e",
+       "title": "VGA (D-Sub)"
+      },
+      "value": true,
+      "id": "e3928f238bcc46e68f8417c7f6502bea",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "fe15db46ed5d44ef81fc07a1867c5210",
+       "title": "COM-port"
+      },
+      "value": false,
+      "id": "acc6fc2c72c348d9bf0a7112d4cdaff9",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "c66067b7dd754f538f7fca5d49375976",
+       "title": "Роз'єм для замку безпеки"
+      },
+      "value": false,
+      "id": "8635d3421dbf4d1690fcde4bf2d6ba02",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "6a9433e11f44449c897480565bfc0cd0",
+       "title": "Потужність блока живлення"
+      },
+      "value": 400,
+      "id": "4551ed670c554b6cb68c9b33fd15776a",
+      "unit": {
+       "code": "WTT",
+       "name": "ват"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "f2d1d3870a10475e98979508a0d38863",
+       "title": "Операційна система"
+      },
+      "values": [
+       "Windows 11 Pro"
+      ],
+      "id": "ebd7c593cfae488ebdffcb392f0f86b8",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "40e4b5983fe64a4f8fdf132edc5b53c0",
+       "title": "В комплекті"
+      },
+      "values": [
+       "-"
+      ],
+      "id": "3a1ea3e0500748efa4c0521daae48a99",
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     },
+     {
+      "requirement": {
+       "id": "f35a61be8ade4d4d89cb1f137f52e812",
+       "title": "Гарантійний термін"
+      },
+      "value": 38,
+      "id": "3be7064dfcc342b286ea1d33960124da",
+      "unit": {
+       "code": "MON",
+       "name": "місяць"
+      },
+      "classification": {
+       "scheme": "LAW922",
+       "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "da5517d7502c486e90bc9a0adb39516b",
+      "description": "Комп'ютер настільний ARTLINE Business B46v04Win",
+      "unit": {
+       "name": "штука",
+       "value": {
+        "amount": 24250.0,
+        "currency": "UAH",
+        "valueAddedTaxIncluded": false
+       },
+       "code": "H87"
+      },
+      "quantity": 4.0,
+      "product": "e15a0c9653114516901e73ee73d5d6f6"
+     }
+    ],
+    "value": {
+     "amount": 97000.0,
+     "currency": "UAH",
+     "valueAddedTaxIncluded": false
+    },
+    "tenderers": [
+     {
+      "name": "ТОВ \"ТІНОС-Д\"",
+      "identifier": {
+       "scheme": "UA-EDR",
+       "id": "42289645",
+       "legalName": "ТОВ \"ТІНОС-Д\""
+      },
+      "address": {
+       "streetAddress": "ВУЛИЦЯ ВАСИЛЯ МАКУХА, будинок 1",
+       "locality": "місто Дніпро",
+       "region": "Дніпропетровська область",
+       "postalCode": "49087",
+       "countryName": "Україна"
+      },
+      "contactPoint": {
+       "name": "Contact 243814",
+       "email": "contact-d9f2c6@example.org",
+       "telephone": "+380003255072"
+      },
+      "scale": "mid"
+     }
+    ],
+    "status": "active",
+    "id": "a381806a747a42f5b5a374dfef512dab",
+    "date": "2026-12-04T17:01:26.375538+02:00",
+    "submissionDate": "2026-12-04T17:01:26.375538+02:00",
+    "initialValue": {
+     "amount": 97000.0,
+     "currency": "UAH",
+     "valueAddedTaxIncluded": false
+    }
+   }
+  ],
+  "awardPeriod": {
+   "startDate": "2026-12-05T00:00:49.978797+02:00",
+   "endDate": "2026-12-06T16:18:11.212475+02:00"
+  },
+  "awards": [
+   {
+    "id": "a19e6f946866454caad695577c6b39f3",
+    "status": "active",
+    "date": "2026-12-06T16:18:11.212475+02:00",
+    "value": {
+     "amount": 97000.0,
+     "currency": "UAH",
+     "valueAddedTaxIncluded": false
+    },
+    "suppliers": [
+     {
+      "name": "ТОВ \"ТІНОС-Д\"",
+      "identifier": {
+       "scheme": "UA-EDR",
+       "id": "42289645",
+       "legalName": "ТОВ \"ТІНОС-Д\""
+      },
+      "address": {
+       "streetAddress": "ВУЛИЦЯ ВАСИЛЯ МАКУХА, будинок 1",
+       "locality": "місто Дніпро",
+       "region": "Дніпропетровська область",
+       "postalCode": "49087",
+       "countryName": "Україна"
+      },
+      "contactPoint": {
+       "name": "Contact 243814",
+       "email": "contact-d9f2c6@example.org",
+       "telephone": "+380003255072"
+      },
+      "scale": "mid"
+     }
+    ],
+    "bid_id": "a381806a747a42f5b5a374dfef512dab",
+    "period": {
+     "startDate": "2026-12-05T00:00:49.978797+02:00",
+     "endDate": "2026-12-09T00:00:00+02:00"
+    },
+    "qualified": true
+   }
+  ],
+  "contracts": [
+   {
+    "id": "e1b05a5e9a6c4f268383be4c9acba9a3",
+    "status": "pending",
+    "awardID": "a19e6f946866454caad695577c6b39f3",
+    "date": "2026-12-06T16:18:11.212475+02:00",
+    "contractID": "UA-2026-12-02-018949-a-a1",
+    "title": "Комп'ютери настільні",
+    "description": "",
+    "value": {
+     "amount": 97000.0,
+     "currency": "UAH",
+     "valueAddedTaxIncluded": false,
+     "amountNet": 97000.0
+    }
+   }
+  ],
+  "id": "aeba05f6b2164524bfa0687d52e53bb4"
+ }
+}

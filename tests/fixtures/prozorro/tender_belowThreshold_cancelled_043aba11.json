@@ -1,0 +1,1417 @@
+{
+ "data": {
+  "description": "",
+  "criteria": [
+   {
+    "id": "4ab5083f5b064d73880b4c2d04126a37",
+    "description": "Замовник має незаперечні докази того, що учасник процедури закупівлі пропонує, дає або погоджується дати прямо чи опосередковано будь-якій службовій (посадовій) особі замовника, іншого державного органу винагороду в будь-якій формі (пропозиція щодо найму на роботу, цінна річ, послуга тощо) з метою вплинути на прийняття рішення щодо визначення переможця процедури закупівлі або застосування замовником певної процедури закупівлі",
+    "source": "procuringEntity",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.MISINTERPRETATION"
+    },
+    "title": "Наявність впливу на прийняття рішення замовника",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.1"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "abcde6c09b264259aa4c543bb852af22",
+      "description": "Підтверджується, що",
+      "requirements": [
+       {
+        "id": "a1ab7e6652394674aa650b45e708b4d2",
+        "title": "Учасник процедури закупівлі пропонує, дає або погоджується дати прямо чи опосередковано будь-якій службовій (посадовій) особі замовника, іншого державного органу винагороду в будь-якій формі (пропозиція щодо найму на роботу, цінна річ, послуга тощо) з метою вплинути на прийняття рішення щодо визначення переможця процедури закупівлі або застосування замовником певної процедури закупівлі",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "810de7f1c05541a38fec057f3ed820df"
+         }
+        ],
+        "status": "cancelled",
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "52858f08446c4f2798f46be04b76f4dc",
+    "description": "Відомості про юридичну особу, яка є учасником процедури закупівлі, внесено до Єдиного державного реєстру осіб, які вчинили корупційні або пов’язані з корупцією правопорушення; Службову (посадову) особу учасника процедури закупівлі, яку уповноважено учасником представляти його інтереси під час проведення процедури закупівлі, фізичну особу, яка є учасником, було притягнуто згідно із законом до відповідальності за вчинення корупційного правопорушення або правопорушення, пов’язаного з корупцією",
+    "source": "winner",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.CONVICTIONS.CORRUPTION"
+    },
+    "title": "Вчинення корупційних правопорушень",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.2"
+     },
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.3"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "97711927b4c0495c9a6f7fdeb6ee1624",
+      "description": "Юридичною особою підтверджується, що",
+      "requirements": [
+       {
+        "id": "4174a524ead948c994ad63ad97aa2cda",
+        "title": "Відомості про учасника процедури закупівлі не внесено до Єдиного державного реєстру осіб, які вчинили корупційні або пов'язані з корупцією правопорушення",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "ed095e463dc84301ad1fd0755dd76a7f"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       },
+       {
+        "id": "20dedb567c8e4c48a80cb84293ae438e",
+        "title": "Службову (посадову) особу учасника процедури закупівлі, яку уповноважено учасником представляти його інтереси під час проведення процедури закупівлі, не було притягнуто згідно із законом до відповідальності за вчинення корупційного правопорушення або правопорушення, пов'язаного з корупцією",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "0731a54c556d448bb92749de7b3a6739"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       }
+      ]
+     },
+     {
+      "id": "e817b6ca512549f5afb620883aae7194",
+      "description": "Фізичною особою підтверджується, що",
+      "requirements": [
+       {
+        "id": "3bf68ef6ec384e6ea6c2f991245b79d4",
+        "title": "Учасника процедури закупівлі не було притягнуто згідно із законом до відповідальності за вчинення корупційного правопорушення або правопорушення, пов'язаного з корупцією",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "ddf75a141cb94fa49c225353328b75af"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "1dd109cc01284d38921cef0046a87772",
+    "description": "Cуб’єкт господарювання (учасник) протягом останніх трьох років притягувався до відповідальності за порушення, передбачене пунктом 4 частини другої статті 6, пунктом 1 статті 50 Закону України \"Про захист економічної конкуренції\", у вигляді вчинення антиконкурентних узгоджених дій, що стосуються спотворення результатів тендерів",
+    "source": "tenderer",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.CONVICTIONS.FRAUD"
+    },
+    "title": "Вчинення економічних правопорушень",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.4"
+     },
+     {
+      "version": "2024-05-16",
+      "identifier": {
+       "id": "2210-III",
+       "legalName": "Закон України \"Про захист економічної конкуренції\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/2210-14#n46"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "6.2.4"
+     },
+     {
+      "version": "2024-05-16",
+      "identifier": {
+       "id": "2210-III",
+       "legalName": "Закон України \"Про захист економічної конкуренції\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/2210-14#n456"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "50.1"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "9f95fcdbb05d46b4b3d4bf6a69d3656a",
+      "description": "Підтверджується, що",
+      "requirements": [
+       {
+        "id": "05124baa60194786ad28385949acc82f",
+        "title": "Учасник процедури закупівлі протягом останніх трьох років не притягувався до відповідальності за порушення у вигляді вчинення антиконкурентних узгоджених дій, що стосуються спотворення результатів торгів, аукціонів, конкурсів, тендерів",
+        "dataType": "boolean",
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "afbee5e18d5747c6a2fe7be641e0ef6c",
+    "description": "Службова (посадова) особа учасника процедури закупівлі, яка підписала тендерну пропозицію (або уповноважена на підписання договору в разі переговорної процедури закупівлі) або фізична особа, яка є учасником процедури закупівлі, була засуджена за кримінальне правопорушення, вчинене з корисливих мотивів (зокрема, пов’язане з хабарництвом, шахрайством та відмиванням коштів), судимість з якої не знято або не погашено у встановленому законом порядку",
+    "source": "winner",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.CONVICTIONS.PARTICIPATION_IN_CRIMINAL_ORGANISATION"
+    },
+    "title": "Вчинення кримінальних правопорушень",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.5"
+     },
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.6"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "b4dcdf135f1a47e19ed6d1805d508ad4",
+      "description": "Фізичною особою підтверджується, що",
+      "requirements": [
+       {
+        "id": "b5309a63e7fc4cf683c5e8cacc20eeb3",
+        "title": "Учасник процедури закупівлі не був засуджений за кримінальне правопорушення, вчинене з корисливих мотивів (зокрема, пов’язане з хабарництвом та відмиванням коштів), судимість з якої знято або погашено у встановленому законом порядку",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "2f8632af0d5047ac9c1a8498022316c0"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       }
+      ]
+     },
+     {
+      "id": "1ae32f686e0b4575a8390ab893e2345a",
+      "description": "Юридичною особою підтверджується, що",
+      "requirements": [
+       {
+        "id": "543f40ce54434944beb68c1b61904d46",
+        "title": "Службова (посадова) особа учасника процедури закупівлі, яка підписала тендерну пропозицію (або уповноважена на підписання договору в разі переговорної процедури закупівлі), не була засуджена за кримінальне правопорушення, вчинене з корисливих мотивів (зокрема, пов’язане з хабарництвом, шахрайством та відмиванням коштів), судимість з якої знято або погашено у встановленому законом порядку",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "715b762763134e29aa449cd05cb2c477"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "29289f56a9e1421299a02ce595d45e02",
+    "description": "Тендерна пропозиція подана учасником конкурентної процедури закупівлі або участь у переговорній процедурі бере учасник, який є пов’язаною особою з іншими учасниками процедури закупівлі та/або з уповноваженою особою (особами), та/або з керівником замовника",
+    "source": "procuringEntity",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.MISCONDUCT.MARKET_DISTORTION"
+    },
+    "title": "Наявність зв'язку учасника з іншими учасниками процедури або замовником",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.7"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "eb8610d5f9ee467681cc61e2646fba3e",
+      "description": "Підтверджується, що",
+      "requirements": [
+       {
+        "id": "ace07aba788d48f58287e1f7937065d7",
+        "title": "Учасник процедури закупівлі є пов'язаною особою з іншими учасниками та/або з уповноваженою особою (особами), та/або з керівником замовника",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "d1b9f40a8fd5419aba8062a46ae73720"
+         }
+        ],
+        "status": "cancelled",
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "0dabf176835944f7b7b3c649d05b831b",
+    "description": "Учасник процедури закупівлі визнаний у встановленому законом порядку банкрутом та стосовно нього відкрита ліквідаційна процедура",
+    "source": "winner",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.BUSINESS.BANKRUPTCY"
+    },
+    "title": "Порушення справи про банкрутство",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.8"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "d6c2cc64b7544459b1f22c8ed7131d79",
+      "description": "Підтверджується, що",
+      "requirements": [
+       {
+        "id": "3022b9a10fd24506ada6ee998c950841",
+        "title": "Учасник процедури закупівлі не визнаний у встановленому законом порядку банкрутом та стосовно нього не відкрита ліквідаційна процедура",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "9ebd5c2f7d13411f9c43e8735ccf260d"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "043a50fa16904b35bb56633d908dfef6",
+    "description": "Учасник процедури закупівлі є особою, до якої застосовано санкцію у виді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\"",
+    "source": "tenderer",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
+    },
+    "title": "Вчинення правопорушень, повʼязаних із застосуванням санкцій",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.11"
+     },
+     {
+      "version": "2024-04-08",
+      "identifier": {
+       "id": "1644-VII",
+       "legalName": "Закон України \"Про санкції\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/1644-18"
+      },
+      "type": "NATIONAL_LEGISLATION"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "779f8c1d87e14c0194a7843f14c63ca9",
+      "description": "Підтверджується, що",
+      "requirements": [
+       {
+        "id": "2e58a8cddb6d4cba89f525aeb9767394",
+        "title": "Учасник процедури закупівлі не є особою, до якої застосовано санкцію у вигляді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\"",
+        "dataType": "boolean",
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "9fe9ebbb275d453d8cd85d0b2fffc620",
+    "description": "Cлужбова (посадова) особа учасника процедури закупівлі, яку уповноважено учасником представляти його інтереси під час проведення процедури закупівлі, фізичну особу, яка є учасником, було притягнуто згідно із законом до відповідальності за вчинення правопорушення, пов’язаного з використанням дитячої праці чи будь-якими формами торгівлі людьми",
+    "source": "winner",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.CONVICTIONS.CHILD_LABOUR-HUMAN_TRAFFICKING"
+    },
+    "title": "Вчинення правопорушень, пов'язаних з використанням дитячої праці чи будь-якими формами торгівлі людьми",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.12"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "ededb079ead949e4ba6d959eea5302da",
+      "description": "Фізичною особою підтверджується, що",
+      "requirements": [
+       {
+        "id": "f3816d443f4c4f06a3dfceb067a103c5",
+        "title": "Учасника процедури закупівлі не було притягнуто згідно із законом до відповідальності за вчинення правопорушення, пов'язаного з використанням дитячої праці чи будь-якими формами торгівлі людьми",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "b333d04b8c9b4d8a938c3700c63d78ce"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       }
+      ]
+     },
+     {
+      "id": "5f47f15a10a046c289e76f946fd1b1ce",
+      "description": "Юридичною особою підтверджується, що",
+      "requirements": [
+       {
+        "id": "1d4d0563c8cb4f558055af4f7945b475",
+        "title": "Службова (посадова) особа учасника процедури закупівлі, яку уповноважено учасником представляти його інтереси під час проведення процедури закупівлі не було притягнуто згідно із законом до відповідальності за вчинення правопорушення, пов'язаного з використанням дитячої праці чи будь-якими формами торгівлі людьми",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "2259f4a679c5488eb62a433975da6e0c"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "5a0cf4ae2e5342f38390e86d371394b8",
+    "description": "Учасник процедури закупівлі має заборгованість із сплати податків і зборів (обов’язкових платежів), крім випадку, якщо такий учасник здійснив заходи щодо розстрочення і відстрочення такої заборгованості у порядку та на умовах, визначених законодавством країни реєстрації такого учасника",
+    "source": "winner",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.CONTRIBUTIONS.PAYMENT_OF_TAXES"
+    },
+    "title": "Наявність заборгованості зі сплати податків і зборів",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.13"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "7f8f3e7dbe5042749b22161039036ddc",
+      "description": "При відсутності заборгованості підтверджується, що",
+      "requirements": [
+       {
+        "id": "c59d0bf1e07b4dafacd607fedd0b9f92",
+        "title": "Учасник процедури закупівлі не має заборгованості зі сплати податків і зборів (обов'язкових платежів)",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "f724e9eb1c6b4714b897c5c915c8d234"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       }
+      ]
+     },
+     {
+      "id": "79e0b9efeef74d0bb5d4e4a78d301bc9",
+      "description": "При наявності заборгованності підтверджується, що",
+      "requirements": [
+       {
+        "id": "7e52a9916e3c45e7af89f136b9b915af",
+        "title": "Учасник процедури закупівлі здійснив заходи щодо розстрочення і відстрочення такої заборгованості у порядку та на умовах, визначених законодавством країни реєстрації такого учасника",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "a6cde179bb2c441993c486933f99f6f5"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       },
+       {
+        "id": "6cc405fa4f4b4ab9b9a162021e5d42f5",
+        "title": "Характер та причина існуючої заборгованості",
+        "dataType": "string",
+        "status": "cancelled",
+        "expectedValues": [
+         "Відсутність коштів",
+         "Бухгалтерська помилка",
+         "Адміністративні та технічні причини",
+         "Особливості діяльності під час воєнного стану"
+        ],
+        "expectedMinItems": 1,
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       },
+       {
+        "id": "018d4ce42a1740a6a8766284234a1347",
+        "title": "Сума існуючої заборгованості, грн.",
+        "dataType": "number",
+        "status": "cancelled",
+        "unit": {
+         "code": "E50",
+         "name": "одиниця"
+        },
+        "minValue": 0.0,
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "b1961dd73bfe42f7ac4cc83aa8583853",
+    "description": "Замовник може прийняти рішення про відмову учаснику в участі у процедурі закупівлі та може відхилити тендерну пропозицію учасника в разі, якщо учасник процедури закупівлі не виконав свої зобов’язання за раніше укладеним договором про закупівлю з цим самим замовником, що призвело до його дострокового розірвання, і було застосовано санкції у вигляді штрафів та/або відшкодування збитків - протягом трьох років з дати дострокового розірвання такого договору. Учасник процедури закупівлі, що перебуває в обставинах, зазначених у частині другій цієї статті, може надати підтвердження вжиття заходів для доведення своєї надійності, незважаючи на наявність відповідної підстави для відмови в участі у процедурі закупівлі. Для цього учасник (суб’єкт господарювання) повинен довести, що він сплатив або зобов’язався сплатити відповідні зобов’язання та відшкодування завданих збитків. Якщо замовник вважає таке підтвердження достатнім, учаснику не може бути відмовлено в участі в процедурі закупівлі",
+    "source": "winner",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
+    },
+    "title": "Наявність не виконаних зобов'язань за раніше укладеним договором",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1273"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.2"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "07a697b4a7fd420fae6b5e9756c150ec",
+      "description": "При відсутності не виконаних зобов'язань за раніше укладеним договором підтверджується, що",
+      "requirements": [
+       {
+        "id": "a9401dd2d0aa4791981cf73ac5f9f456",
+        "title": "Учасник процедури закупівлі не мав з цим самим замовником договору про закупівлю, який було достроково розірвано через невиконання учасником своїх зобов’язань із застосуванням санкцій у вигляді штрафів та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору",
+        "dataType": "boolean",
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       }
+      ]
+     },
+     {
+      "id": "d80ae434226642b599fe2506180711b8",
+      "description": "При наявності не виконаних зобов'язань за раніше укладеним договором підтверджується, що",
+      "requirements": [
+       {
+        "id": "50d019a902cb46d2b9d28a7ed8b2ff8c",
+        "title": "Учасник процедури закупівлі вжив заходів для доведення своєї надійності, а саме: сплатив або зобовʼязався сплатити відповідні зобовʼязання та відшкодування завданих збитків",
+        "dataType": "boolean",
+        "eligibleEvidences": [
+         {
+          "type": "document",
+          "id": "07fd497e00fd4c83a1691e418fd83be1"
+         }
+        ],
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "e3419017fb60463dafd33474a3280c97",
+    "description": "У Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань відсутня інформація, передбачена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\" (крім нерезидентів)",
+    "source": "tenderer",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.EXCLUSION.NATIONAL.OTHER"
+    },
+    "title": "Наявність інших підстав для відмови в участі у процедурі закупівлі",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "17.1.9"
+     },
+     {
+      "version": "2024-09-23",
+      "identifier": {
+       "id": "755-IV",
+       "legalName": "Закон України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/755-15#n160"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "9.2.9"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "981827b3b7234c85adcb33af5db18fef",
+      "description": "Резидентом підтверджується, що",
+      "requirements": [
+       {
+        "id": "8689efa0080748dea01a9cfa9297331c",
+        "title": "У Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань присутня інформація, передбачена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\"",
+        "dataType": "boolean",
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       }
+      ]
+     },
+     {
+      "id": "817e26bf749c4d75b05e6ae74cef0a5c",
+      "description": "Нерезидентом підтверджується, що",
+      "requirements": [
+       {
+        "id": "155db9b9956c423daa8c9f94489d8f25",
+        "title": "Учасник процедури закупівлі є нерезидентом",
+        "dataType": "boolean",
+        "status": "cancelled",
+        "expectedValue": true,
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "d4a41d79036c4db3b8c9cceebb43e27d",
+    "description": "Строк, протягом якого тендерні пропозиції вважаються дійсними, але не менше 90 днів із дати кінцевого строку подання тендерних пропозицій",
+    "source": "tenderer",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.OTHER.BID.VALIDITY_PERIOD"
+    },
+    "title": "Строк дії тендерної пропозиції",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1398"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "22.2.11"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "5745278bc0c2437ba8b88d808a3a2b47",
+      "description": "Підтверджується, що",
+      "requirements": [
+       {
+        "id": "a8cc7cc99da445f189e1bdaf0d7f0dca",
+        "title": "Строк дії тендерної пропозиції із дати кінцевого строку подання тендерних пропозицій",
+        "dataType": "integer",
+        "status": "cancelled",
+        "unit": {
+         "code": "DAY",
+         "name": "день"
+        },
+        "expectedValue": 90,
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ffe56ae0c0fe442aa81283ddcfe5efb8",
+    "description": "Тендерна пропозиція та усі документи, які передбачені вимогами тендерної документації і додатками до неї, складаються українською мовою.\nЯкщо в складі тендерної пропозиції надається документ на іншій мові, ніж українська, учасник надає автентичний переклад цього документа українською мовою. Відповідальність за якість та достовірність перекладу несе учасник. Тексти повинні бути автентичними, визначальним є текст викладений українською мовою.\nДана вимога не відноситься до власних назв та/або загальноприйнятих визначень, термінів, малюнків, креслень тощо",
+    "source": "tenderer",
+    "relatesTo": "tender",
+    "classification": {
+     "scheme": "LAW922",
+     "id": "CRITERION.OTHER.BID.LANGUAGE"
+    },
+    "title": "Мова (мови) тендерної пропозиції",
+    "legislation": [
+     {
+      "version": "2025-10-31",
+      "identifier": {
+       "id": "922-VIII",
+       "legalName": "Закон України \"Про публічні закупівлі\"",
+       "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1398"
+      },
+      "type": "NATIONAL_LEGISLATION",
+      "article": "21.2.8"
+     }
+    ],
+    "requirementGroups": [
+     {
+      "id": "0fc9e411d6374152b03d5a59a1c1ec30",
+      "description": "Підтверджується, що",
+      "requirements": [
+       {
+        "id": "4aa71acea3544a4eb625c91eb4a06b9b",
+        "title": "Мова тендерної пропозиції",
+        "dataType": "string",
+        "status": "cancelled",
+        "dataSchema": "ISO 639-3",
+        "expectedValues": [
+         "ukr"
+        ],
+        "expectedMinItems": 1,
+        "datePublished": "2026-11-02T21:47:34.532031+02:00"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "date": "2026-12-06T15:52:13.904436+02:00",
+  "dateModified": "2026-12-06T15:52:13.904436+02:00",
+  "dateCreated": "2026-11-02T21:47:34.073625+02:00",
+  "tenderID": "UA-2026-11-02-014229-a",
+  "status": "cancelled",
+  "owner": "prom.ua",
+  "title": "Система автономної каналізації",
+  "mainProcurementCategory": "goods",
+  "procurementMethod": "open",
+  "contractChangeRationaleTypes": {
+   "durationExtension": {
+    "description_en": "Extension of the period of the procurement contract duration and the term of obligations fulfilment regarding the transfer of goods, implementation of works and provision of services in case of documented objective circumstances that led to such extension, including circumstances of force majeure, delays in funding of procuring entitys expenditures, provided that such changes will not increase the sum of money specified in the procurement contract",
+    "title_en": "Clause 4, Part 5, Article 41",
+    "description_uk": "Продовження строку дії договору про закупівлю та строку виконання зобов’язань щодо передачі товару, виконання робіт, надання послуг у разі виникнення документально підтверджених об’єктивних обставин, що спричинили таке продовження, у тому числі обставин непереборної сили, затримки фінансування витрат замовника, за умови що такі зміни не призведуть до збільшення суми, визначеної в договорі про закупівлю",
+    "title_uk": "Пункт 4 частини 5 статті 41",
+    "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
+    "scheme": "LAW922"
+   },
+   "fiscalYearExtension": {
+    "description_en": "Еffect of the procurement contract may be extended for a period sufficient for conduction of the procurement procedure/simplified procurement at the beginning of the next year in volume that does not exceed 20% of the sum specified in the initial procurement contract concluded in the previous year, if expenditures for achieving this goal are approved in the prescribed manner",
+    "title_en": "Part 6 of Article 41",
+    "description_uk": "Дія договору про закупівлю може бути продовжена на строк, достатній для проведення процедури закупівлі/спрощеної закупівлі на початку наступного року в обсязі, що не перевищує 20 відсотків суми, визначеної в початковому договорі про закупівлю, укладеному в попередньому році, якщо видатки на досягнення цієї цілі затверджено в установленому порядку",
+    "title_uk": "Частина 6 статті 41",
+    "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
+    "scheme": "LAW922"
+   },
+   "priceClarification": {
+    "description_en": "Drawing up a contract price, specified in accordance with the approved project documentation for the purchase contract, specified in paragraph three of part one of this article",
+    "title_en": "Clause 2, Part 7, Article 41",
+    "description_uk": "Складання договірної ціни, уточненої відповідно до затвердженої проектної документації до договору про закупівлю, зазначеного в абзаці третьому частини першої цієї статті",
+    "title_uk": "Пункт 2 частини 7 статті 41",
+    "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
+    "scheme": "LAW922"
+   },
+   "itemPriceVariation": {
+    "description_en": "An increase in the price per unit of goods by up to 10 percent in proportion to the increase in the market price of such goods in the event of fluctuations in the market price of such goods, provided that such a change does not lead to an increase in the amount specified in the procurement contract; - no more than once every 90 days from the date of signing the procurement contract/making changes to such a contract regarding an increase in the price per unit of goods. The restriction on the timing of changes in the price per unit of goods does not apply in cases of changes in the terms of the contract for the procurement of gasoline and diesel fuel, natural gas, and electricity",
+    "title_en": "Clause 2, Part 5, Article 41",
+    "description_uk": "Збільшення ціни за одиницю товару до 10 відсотків пропорційно збільшенню ціни такого товару на ринку у разі коливання ціни такого товару на ринку за умови, що така зміна не призведе до збільшення суми, визначеної в договорі про закупівлю, - не частіше ніж один раз на 90 днів з моменту підписання договору про закупівлю/внесення змін до такого договору щодо збільшення ціни за одиницю товару. Обмеження щодо строків зміни ціни за одиницю товару не застосовується у випадках зміни умов договору про закупівлю бензину та дизельного пального, природного газу та електричної енергії",
+    "title_uk": "Пункт 2 частини 5 статті 41",
+    "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
+    "scheme": "LAW922"
+   },
+   "priceReduction": {
+    "description_en": "Аpproval of price changes in the procurement contract in the direction of reduction (without changing the quantity (volume) and quality of goods, works and services), including in case of fluctuations in the price of goods on the market",
+    "title_en": "Clause 5, Part 5, Article 41",
+    "description_uk": "Погодження зміни ціни в договорі про закупівлю в бік зменшення (без зміни кількості (обсягу) та якості товарів, робіт і послуг), у тому числі у разі коливання ціни товару на ринку",
+    "title_uk": "Пункт 5 частини 5 статті 41",
+    "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
+    "scheme": "LAW922"
+   },
+   "qualityImprovement": {
+    "description_en": "Іmprovement of the item's quality, provided that such improvement will not increase the sum of money specified in the procurement contract",
+    "title_en": "Clause 3, Part 5, Article 41",
+    "description_uk": "Покращення якості предмета закупівлі, за умови що таке покращення не призведе до збільшення суми, визначеної в договорі про закупівлю",
+    "title_uk": "Пункт 3 частини 5 статті 41",
+    "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
+    "scheme": "LAW922"
+   },
+   "taxRate": {
+    "description_en": "Changes in the price in the purchase contract due to changes in tax and duty rates and/or changes in the conditions for granting tax benefits - in proportion to the change in such rates and/or tax benefits",
+    "title_en": "Clause 6, Part 5, Article 41",
+    "description_uk": "Зміни ціни в договорі про закупівлю у зв’язку зі зміною ставок податків і зборів та/або зміною умов щодо надання пільг з оподаткування - пропорційно до зміни таких ставок та/або пільг з оподаткування",
+    "title_uk": "Пункт 6 частини 5 статті 41",
+    "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
+    "scheme": "LAW922"
+   },
+   "thirdParty": {
+    "description_en": "Changes in the consumer price index established in accordance with the legislation by state statistics bodies, changes in foreign currency exchange rates, changes in stock market quotes or Platts, ARGUS indicators of regulated prices (tariffs) and standards applied in the procurement contract, if the procurement contract establishes the procedure for changing the price",
+    "title_en": "Clause 7, Part 5, Article 41",
+    "description_uk": "Зміни встановленого згідно із законодавством органами державної статистики індексу споживчих цін, зміни курсу іноземної валюти, зміни біржових котирувань або показників Platts, ARGUS регульованих цін (тарифів) і нормативів, що застосовуються в договорі про закупівлю, у разі встановлення в договорі про закупівлю порядку зміни ціни",
+    "title_uk": "Пункт 7 частини 5 статті 41",
+    "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
+    "scheme": "LAW922"
+   },
+   "volumeCuts": {
+    "description_en": "Reduction of the procurement's volume, particularly taking into account the actual expenditures of the procuring entity",
+    "title_en": "Clause 1, Part 5, Article 41",
+    "description_uk": "Зменшення обсягів закупівлі, зокрема з урахуванням фактичного обсягу видатків замовника",
+    "title_uk": "Пункт 1 частини 5 статті 41",
+    "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
+    "scheme": "LAW922"
+   }
+  },
+  "milestones": [
+   {
+    "id": "2ccc3174e7494ed7858ef4f70f54f3b2",
+    "title": "signingTheContract",
+    "description": "",
+    "type": "delivery",
+    "code": "standard",
+    "percentage": 100.0,
+    "duration": {
+     "days": 20,
+     "type": "calendar"
+    },
+    "sequenceNumber": 1,
+    "relatedLot": "94564d15a6ad4d4db66ed6444e5979ff"
+   },
+   {
+    "id": "5d662eef18eb4c0abb1e1f57524a0bd3",
+    "title": "deliveryOfGoods",
+    "description": "",
+    "type": "financing",
+    "code": "postpayment",
+    "percentage": 100.0,
+    "duration": {
+     "days": 20,
+     "type": "working"
+    },
+    "sequenceNumber": 2,
+    "relatedLot": "94564d15a6ad4d4db66ed6444e5979ff"
+   }
+  ],
+  "submissionMethod": "electronicAuction",
+  "guarantee": {
+   "amount": 0.0,
+   "currency": "UAH"
+  },
+  "enquiryPeriod": {
+   "startDate": "2026-11-02T21:47:34.073625+02:00",
+   "endDate": "2026-11-06T00:00:00+02:00",
+   "clarificationsUntil": "2026-11-07T00:00:00+02:00"
+  },
+  "tenderPeriod": {
+   "startDate": "2026-11-06T00:00:00+02:00",
+   "endDate": "2026-11-10T00:00:00+02:00"
+  },
+  "items": [
+   {
+    "id": "bfd13838934a4d04a5975899cbd5a0fe",
+    "description": "Система автономної каналізації продуктивністю 1,5 м³/добу",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Каналізаційне обладнання",
+     "scheme": "ДК021",
+     "id": "39350000-0"
+    },
+    "deliveryDate": {
+     "endDate": "2026-11-30T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "region": "Харківська область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "94564d15a6ad4d4db66ed6444e5979ff"
+   },
+   {
+    "id": "216b76c5d1bb4d9589a0e82da9e5e8a0",
+    "description": "Система автономної каналізації продуктивністю 0,6 м³/добу",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 1.0,
+    "classification": {
+     "description": "Каналізаційне обладнання",
+     "scheme": "ДК021",
+     "id": "39350000-0"
+    },
+    "deliveryDate": {
+     "endDate": "2026-11-30T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "region": "Харківська область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "94564d15a6ad4d4db66ed6444e5979ff"
+   },
+   {
+    "id": "566694ba19824c518dd033300edc4ca5",
+    "description": "Каналізаційна насосна станція об'ємом 0,3 м³",
+    "unit": {
+     "name": "штука",
+     "code": "H87"
+    },
+    "quantity": 2.0,
+    "classification": {
+     "description": "Каналізаційне обладнання",
+     "scheme": "ДК021",
+     "id": "39350000-0"
+    },
+    "deliveryDate": {
+     "endDate": "2026-11-30T00:00:00+02:00"
+    },
+    "deliveryAddress": {
+     "region": "Харківська область",
+     "countryName": "Україна"
+    },
+    "relatedLot": "94564d15a6ad4d4db66ed6444e5979ff"
+   }
+  ],
+  "procurementMethodType": "belowThreshold",
+  "awardCriteria": "lowestCost",
+  "procuringEntity": {
+   "name": "Військова частина А5175",
+   "identifier": {
+    "scheme": "UA-EDR",
+    "id": "26643497",
+    "legalName": "Військова частина А5175"
+   },
+   "address": {
+    "streetAddress": "-",
+    "locality": "м. Рівне",
+    "region": "Рівненська область",
+    "postalCode": "33000",
+    "countryName": "Україна"
+   },
+   "contactPoint": {
+    "name": "Contact 14e9cb",
+    "email": "contact-a95e45@example.org",
+    "telephone": "+380005360198"
+   },
+   "kind": "defense"
+  },
+  "value": {
+   "currency": "UAH",
+   "valueAddedTaxIncluded": true,
+   "amount": 400000.0
+  },
+  "lots": [
+   {
+    "title": "Системи автономної каналізації 1,5 та 0,6 м³/доба з насосними станціями 0,3 м³",
+    "description": "",
+    "status": "active",
+    "id": "94564d15a6ad4d4db66ed6444e5979ff",
+    "date": "2026-11-02T21:47:34.073625+02:00",
+    "value": {
+     "currency": "UAH",
+     "valueAddedTaxIncluded": true,
+     "amount": 400000.0
+    },
+    "minimalStep": {
+     "currency": "UAH",
+     "valueAddedTaxIncluded": true,
+     "amount": 2000.0
+    },
+    "guarantee": {
+     "amount": 0.0,
+     "currency": "UAH"
+    }
+   }
+  ],
+  "noticePublicationDate": "2026-11-02T21:48:23.328944+02:00",
+  "bids": [
+   {
+    "items": [
+     {
+      "id": "bfd13838934a4d04a5975899cbd5a0fe",
+      "description": "Система автономної каналізації продуктивністю 1,5 м³/добу",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "216b76c5d1bb4d9589a0e82da9e5e8a0",
+      "description": "Система автономної каналізації продуктивністю 0,6 м³/добу",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 1.0
+     },
+     {
+      "id": "566694ba19824c518dd033300edc4ca5",
+      "description": "Каналізаційна насосна станція об'ємом 0,3 м³",
+      "unit": {
+       "name": "штука",
+       "code": "H87"
+      },
+      "quantity": 2.0
+     }
+    ],
+    "lotValues": [
+     {
+      "value": {
+       "amount": 400000.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": true
+      },
+      "relatedLot": "94564d15a6ad4d4db66ed6444e5979ff",
+      "status": "active",
+      "date": "2026-11-09T13:39:49.009112+02:00",
+      "initialValue": {
+       "amount": 400000.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": true
+      }
+     }
+    ],
+    "tenderers": [
+     {
+      "name": "Приватне Підприємство \"Екобіл\"",
+      "name_en": "Privatne Pidpriyemstvo \"Ekobil\"",
+      "identifier": {
+       "scheme": "UA-EDR",
+       "id": "35816972",
+       "legalName": "ПРИВАТНЕ ПІДПРИЄМСТВО \"ЕКОБІЛ\""
+      },
+      "address": {
+       "streetAddress": "вулиця Княгині Ольги, будинок 122А, квартира 147",
+       "locality": "Львів",
+       "region": "Львівська область",
+       "postalCode": "79060",
+       "countryName": "Україна"
+      },
+      "contactPoint": {
+       "name": "Contact a1a57c",
+       "email": "contact-196dd6@example.org",
+       "telephone": "+380001518665"
+      },
+      "scale": "mid"
+     }
+    ],
+    "status": "active",
+    "id": "aae5bd1bba4e418c89812bf38ebd8cee",
+    "date": "2026-11-09T13:39:49.009112+02:00",
+    "financialDocuments": [
+     {
+      "confidentiality": "public",
+      "documentType": "commercialProposal",
+      "id": "62daf354ce8d4e6c93a6e5e4c6803dbd",
+      "datePublished": "2026-11-06T16:05:34.413384+02:00",
+      "hash": "md5:bce90d5ad80e3581e97864ed7fa9d4a3",
+      "title": "Додаток 2.pdf",
+      "format": "application/pdf",
+      "url": "https://public-docs.prozorro.gov.ua/get/5616c8ebb4fd49a0b14d1d93141c76c1?Signature=oOqa5jFsO8Rdo%2FP4Hix53wOBHRYQgCqKHmrnpCebP5IqSrzn4GhCTwb3OR%2FFjTzcSA647XotDiOFaV1LiRHJCQ%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "dateModified": "2026-11-06T16:05:34.413384+02:00",
+      "language": "uk"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "commercialProposal",
+      "id": "62daf354ce8d4e6c93a6e5e4c6803dbd",
+      "datePublished": "2026-11-09T12:21:57.111809+02:00",
+      "hash": "md5:7d2293eae0772c981e65f5a1f29f0b74",
+      "title": "Цінова пропозиція додаток 2.pdf",
+      "format": "application/pdf",
+      "url": "https://public-docs.prozorro.gov.ua/get/81cfaf8c95264e1f9692a6e35d6df19b?Signature=7wnu%2B2Yx2Y5vKhPuanywnTjuqHEvQGh6GSt9%2BMygyqNg3OS2CRRoxd9MOJOKG%2FU1dn3Hp1yx1jV7qY9Zgt%2FpDA%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "dateModified": "2026-11-09T12:21:57.111809+02:00",
+      "language": "uk"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "commercialProposal",
+      "id": "62daf354ce8d4e6c93a6e5e4c6803dbd",
+      "datePublished": "2026-11-09T12:31:40.978168+02:00",
+      "hash": "md5:bd0c22d8ef97c4dde8a8a908b645d584",
+      "title": "Цінова пропозиція додаток 2.pdf",
+      "format": "application/pdf",
+      "url": "https://public-docs.prozorro.gov.ua/get/aad1269360964fd092be0d480aa15fd6?Signature=p6SM04tc57aNLT4vePpLibFI7bao0NPaXo%2F0mG%2FHEij98goaAUyO0DovWQ5e0l2mF8uFoRDDi5jgsxb%2BrHehDA%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "dateModified": "2026-11-09T12:31:40.978168+02:00",
+      "language": "uk"
+     }
+    ],
+    "eligibilityDocuments": [
+     {
+      "confidentiality": "public",
+      "documentType": "eligibilityDocuments",
+      "id": "d570785cb45a441db785c1612b53cb02",
+      "datePublished": "2026-11-06T16:04:34.607768+02:00",
+      "hash": "md5:63da57eb5c0d8bc4df82ccab6035c4bc",
+      "title": "Додаток 3.pdf",
+      "format": "application/pdf",
+      "url": "https://public-docs.prozorro.gov.ua/get/b952f5e941b84dca8a4cb8034822ce8a?Signature=Sg3pYoohKn82DuCph0wfI67lxQGU939QHJkcMAo7RqPV4aELgDv3bEa6SlUM0mF1AR%2FScMRs7v6GDurIizjSBA%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "dateModified": "2026-11-06T16:04:34.607768+02:00",
+      "language": "uk"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "eligibilityDocuments",
+      "id": "c4f32c4f120d4713b9681057350d5ddc",
+      "datePublished": "2026-11-06T16:04:34.607768+02:00",
+      "hash": "md5:1267efd34e5ce18755efb292e536f5f6",
+      "title": "Довідка з Статистики.pdf",
+      "format": "application/pdf",
+      "url": "https://public-docs.prozorro.gov.ua/get/3bd7d8a55df24a44ba6dfb60076d765d?Signature=Vi0z4AOiEt5218lvs7izlkcb4pNl5T%2BbGEsjSnuOV6Ao6wdv1JzRmHCKZWjm64XLM48hNBGmfQzQNvtWgDFvAA%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "dateModified": "2026-11-06T16:04:34.607768+02:00",
+      "language": "uk"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "eligibilityDocuments",
+      "id": "dd0e4e9e1fb14fa9a73004b1a6ff7d54",
+      "datePublished": "2026-11-06T16:04:34.607768+02:00",
+      "hash": "md5:44769ff94aebe02acf197f615a453091",
+      "title": "Виписка ЄДРПОУ 16.08.2023.pdf",
+      "format": "application/pdf",
+      "url": "https://public-docs.prozorro.gov.ua/get/fa22cbef97da460dae35f5a7701a08bc?Signature=dNvY3fM9iVDFTIWLHrr0sXcWpxhh2jcMMKyMQBZ9jJ5uXzJQ7Ld9rJjO%2Fu%2BzIyKz%2ByY3dyV5QKxgGCvTjc1vDQ%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "dateModified": "2026-11-06T16:04:34.607768+02:00",
+      "language": "uk"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "eligibilityDocuments",
+      "id": "e9892249fbba4b3a8b3467ebd6bee13f",
+      "datePublished": "2026-11-06T16:04:34.607768+02:00",
+      "hash": "md5:45ff56157ae3af4e5f77df12628de5e2",
+      "title": "Витяг на запит ПДВ 05.04.2019.pdf",
+      "format": "application/pdf",
+      "url": "https://public-docs.prozorro.gov.ua/get/a5bcffe0ce734da0aa1d3a916233e123?Signature=ISvagUjU2bBrUb0nmtYHwTOVsGZ8dzM5NP5ba4KCg0TyW3zs0UmD7FuIXneZYmLgX2sTQBCDObczNmYPQ0IlDQ%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "dateModified": "2026-11-06T16:04:34.607768+02:00",
+      "language": "uk"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "eligibilityDocuments",
+      "id": "e9892249fbba4b3a8b3467ebd6bee13f",
+      "datePublished": "2026-11-09T12:21:39.510534+02:00",
+      "hash": "md5:1e66c52bb6ee1f4ebd4f2a59ce8edbd4",
+      "title": "Витяг з Реєстру ПДВ 2025.pdf",
+      "format": "application/pdf",
+      "url": "https://public-docs.prozorro.gov.ua/get/bb46c0e7dedf48ea9b3984a734b3b3cd?Signature=u0fUG4maoZNDCxN703AwWbZVgoA166d3w6p%2BcF2q32%2B0uTd1o%2B47F%2BvJVc5NDyLsTEvMJNXpqxOD%2B38V2dwrDg%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "dateModified": "2026-11-09T12:21:39.510534+02:00",
+      "language": "uk"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "eligibilityDocuments",
+      "id": "6a1fcb9c3d234839a456237aecceec26",
+      "datePublished": "2026-11-09T13:37:44.764196+02:00",
+      "hash": "md5:9dcfc78937ff941b64ae93fe0ad7b6e5",
+      "title": "2035 Проєкт договору.pdf",
+      "format": "application/pdf",
+      "url": "https://public-docs.prozorro.gov.ua/get/2be0f64cf5ef4e21a26f3cf73817847e?Signature=vBXhbKptN%2BjummseiAYvG2DXsAv0A5L3NcYE4R5oTaQwvCqLg1X8q2FfbW5BVKsyrcTiBVv7aQogubgkFdAfBw%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "dateModified": "2026-11-09T13:37:44.764196+02:00",
+      "language": "uk"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "eligibilityDocuments",
+      "id": "d7e866918b0f4c6192b5416c4853371d",
+      "datePublished": "2026-11-09T13:37:44.764196+02:00",
+      "hash": "md5:b67057416afd2729c8052d98b8a1b672",
+      "title": "Відомості про учасника.pdf",
+      "format": "application/pdf",
+      "url": "https://public-docs.prozorro.gov.ua/get/ed78db394ab347e39a11f935aefb5114?Signature=z2n%2FO7wvNLrY95J6B1DB1jBs6jMyydG3flhQoiCSn8wOj8K5C%2FjTVBE2T2BXqQ230QGDnqhQaKSaDBo20CFbBA%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "dateModified": "2026-11-09T13:37:44.764196+02:00",
+      "language": "uk"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "eligibilityDocuments",
+      "id": "29e47cbd84404aa4bd90c7d4fcec8f9c",
+      "datePublished": "2026-11-09T13:38:55.876965+02:00",
+      "hash": "md5:cb2a2384289272ac1015cd2160fb1bbc",
+      "title": "Витяг з Реєстру ПДВ 2025.pdf.p7s",
+      "format": "application/pkcs7-signature",
+      "url": "https://public-docs.prozorro.gov.ua/get/b4232a1d024a4be7b38b757fa95f27cf?Signature=yJWsBplouxznwTG6wm0dZbqn1TgQk4Pt6GaC0U6bKy2zV5nQmldlAfor6IgRfl5n2KKRcwcDST4ONMylFvfaBg%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "dateModified": "2026-11-09T13:38:55.876965+02:00",
+      "language": "uk"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "eligibilityDocuments",
+      "id": "9a0b4fd1cd5e454c9f8ac7d8db926f43",
+      "datePublished": "2026-11-09T13:38:56.502005+02:00",
+      "hash": "md5:6ae35f89872a13d298135339dfca8c9c",
+      "title": "2035 Проєкт договору.pdf.p7s",
+      "format": "application/pkcs7-signature",
+      "url": "https://public-docs.prozorro.gov.ua/get/9721abae6728402e80062c1e29affaac?Signature=5pe7Xz%2FkQeYHsxwR2waayqhPW43vzgWoW7QO2iJ4jXPvHGl8J1i8RwzSEYywJZuj45Bcz%2FZjOd6sfpUeww%2FfBQ%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "dateModified": "2026-11-09T13:38:56.502005+02:00",
+      "language": "uk"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "eligibilityDocuments",
+      "id": "ff778998f04c47dbb3a281b637086a94",
+      "datePublished": "2026-11-09T13:38:56.502005+02:00",
+      "hash": "md5:e8e99b9de52f6ca9b6fef6a7b1c6d28d",
+      "title": "Відомості про учасника.pdf.p7s",
+      "format": "application/pkcs7-signature",
+      "url": "https://public-docs.prozorro.gov.ua/get/b12b92648d3647d1923f3d498fee150d?Signature=wAZTa5gHQF9s%2BHp4e7lEnomb1OtDk0U2sLPzGmeT1bFfi08TyZ1v8wJB5FNld%2F6xMOfMzSmRUIyC3yjTLh0DBw%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "dateModified": "2026-11-09T13:38:56.502005+02:00",
+      "language": "uk"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "eligibilityDocuments",
+      "id": "71d9ea0a9e124021ae85730262dded76",
+      "datePublished": "2026-11-09T13:38:56.882710+02:00",
+      "hash": "md5:1eb0ca0c6003617ace00e086f16b1277",
+      "title": "Виписка ЄДРПОУ 16.08.2023.pdf.p7s",
+      "format": "application/pkcs7-signature",
+      "url": "https://public-docs.prozorro.gov.ua/get/2d074760d199498c98cd37653b6b0b61?Signature=sZzf7E92mC2JepXZDXCMkMSrXq7KW8V38MsGm9QAzg0HPEox4iPTvUx%2FpcZb503Zo1kE4Vm%2BEOJVZUtq%2FHp0BA%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "dateModified": "2026-11-09T13:38:56.882710+02:00",
+      "language": "uk"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "eligibilityDocuments",
+      "hash": "md5:94140af94d229160c7c9d24fbe917569",
+      "title": "Проєкт договору.docx",
+      "format": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "url": "https://public-docs.prozorro.gov.ua/get/4278241e8ce245a89bdb4c94cc03c30f?Signature=LOEJrnd36NLvNUNlQkiFyYCyo31TNKmFThvHzp0IZRsxht%2FC98TXKA7vEzJOi%2FzD%2B2QeDO63yFcIT%2FdrRcCODg%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "language": "uk",
+      "id": "05e66a3eff6e4dda9dd683a46c7f92e3",
+      "datePublished": "2026-11-16T12:52:23.088174+02:00",
+      "dateModified": "2026-11-16T12:52:23.088174+02:00"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "eligibilityDocuments",
+      "hash": "md5:4a62e64dc4248670c535a84a3df9c5d3",
+      "title": "Довідка про відсутність корупційної діяльності.pdf",
+      "format": "application/pdf",
+      "url": "https://public-docs.prozorro.gov.ua/get/725374efd68c43628a1c95d1e0cbc29d?Signature=4%2FIzKOfDrcoT7qsmuuMpMNjTRnxW%2BEHc5ZPlSuyLYGdk4KUZrsS4bEiTIcwGm0IjCJjM27irapOOdbYNaU%2FrCA%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "language": "uk",
+      "id": "db65d537b16544c0bca8e36aa191a459",
+      "datePublished": "2026-11-16T15:03:45.438769+02:00",
+      "dateModified": "2026-11-16T15:03:45.438769+02:00"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "eligibilityDocuments",
+      "hash": "md5:bcd522310288de485987ab9be857a7f9",
+      "title": "Проєкт договору.docx.p7s",
+      "format": "application/pkcs7-signature",
+      "url": "https://public-docs.prozorro.gov.ua/get/28a7eeefb5374e588538f0860dd4cf2c?Signature=S9Hx8fwG4rI2V1t8pHkRWRx5t8%2FdqQMPdQ%2B53FjLk4QdwLYhE65c9s0O0mJsb5bB90dRLmrMC6UXT6Y6goLrDA%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "language": "uk",
+      "id": "f8c18cfa76d24ef093d92136a53e5da0",
+      "datePublished": "2026-11-16T15:09:07.495199+02:00",
+      "dateModified": "2026-11-16T15:09:07.495199+02:00"
+     },
+     {
+      "confidentiality": "public",
+      "documentType": "eligibilityDocuments",
+      "hash": "md5:23a353d867b9e73a2dc6e0ea0e8a118c",
+      "title": "Довідка про відсутність корупційної діяльності.pdf.p7s",
+      "format": "application/pkcs7-signature",
+      "url": "https://public-docs.prozorro.gov.ua/get/c3e783a710fe48c7a9ab480b7ae60345?Signature=xdUeqC5dkdRVYvSHVka0%2BfpnwKAl21mJDCqHIG96sTa7itApWov7sNnl1%2Fp%2Fw%2BUKPXAz3lNwOr%2B5mv5fy3FDCw%3D%3D&KeyID=52462340",
+      "documentOf": "tender",
+      "language": "uk",
+      "id": "e5a470d91fee4146b037ade219c0f596",
+      "datePublished": "2026-11-16T15:09:15.910412+02:00",
+      "dateModified": "2026-11-16T15:09:15.910412+02:00"
+     }
+    ],
+    "submissionDate": "2026-11-09T13:39:49.009112+02:00"
+   }
+  ],
+  "awardPeriod": {
+   "startDate": "2026-11-10T00:00:56.821734+02:00",
+   "endDate": "2026-11-12T22:21:18.125656+02:00"
+  },
+  "awards": [
+   {
+    "id": "288f90e0057f4c1b85e4474c5fe3bc7e",
+    "status": "active",
+    "date": "2026-11-12T22:21:18.125656+02:00",
+    "value": {
+     "amount": 400000.0,
+     "currency": "UAH",
+     "valueAddedTaxIncluded": true
+    },
+    "suppliers": [
+     {
+      "name": "Приватне Підприємство \"Екобіл\"",
+      "name_en": "Privatne Pidpriyemstvo \"Ekobil\"",
+      "identifier": {
+       "scheme": "UA-EDR",
+       "id": "35816972",
+       "legalName": "ПРИВАТНЕ ПІДПРИЄМСТВО \"ЕКОБІЛ\""
+      },
+      "address": {
+       "streetAddress": "вулиця Княгині Ольги, будинок 122А, квартира 147",
+       "locality": "Львів",
+       "region": "Львівська область",
+       "postalCode": "79060",
+       "countryName": "Україна"
+      },
+      "contactPoint": {
+       "name": "Contact a1a57c",
+       "email": "contact-196dd6@example.org",
+       "telephone": "+380001518665"
+      },
+      "scale": "mid"
+     }
+    ],
+    "bid_id": "aae5bd1bba4e418c89812bf38ebd8cee",
+    "lotID": "94564d15a6ad4d4db66ed6444e5979ff",
+    "period": {
+     "startDate": "2026-11-10T00:00:56.821734+02:00",
+     "endDate": "2026-11-18T00:00:00+02:00"
+    },
+    "qualified": true,
+    "complaintPeriod": {
+     "startDate": "2026-11-12T22:21:18.125656+02:00",
+     "endDate": "2026-11-17T00:00:00+02:00"
+    }
+   }
+  ],
+  "contracts": [
+   {
+    "id": "241de28920154f1c9974364770f0391e",
+    "status": "cancelled",
+    "awardID": "288f90e0057f4c1b85e4474c5fe3bc7e",
+    "date": "2026-12-06T15:52:13.904436+02:00",
+    "contractID": "UA-2026-11-02-014229-a-a1",
+    "title": "Системи автономної каналізації 1,5 та 0,6 м³/доба з насосними станціями 0,3 м³",
+    "description": "",
+    "value": {
+     "amount": 400000.0,
+     "currency": "UAH",
+     "valueAddedTaxIncluded": true,
+     "amountNet": 400000.0
+    }
+   }
+  ],
+  "cancellations": [
+   {
+    "id": "97ba93b99e40461daaaca6bd3e7df163",
+    "status": "active",
+    "date": "2026-12-06T15:51:23.507096+02:00",
+    "reasonType": "unFixable",
+    "reason": "Згідно із п. 15 ст. 14 Закону про публічні закупівлі замовник може укласти договір про закупівлю з учасником, який визнаний переможцем спрощеної закупівлі, на наступний день після оприлюднення повідомлення про намір укласти договір про закупівлю, але не пізніше ніж через 20 днів. Оскільки за вказаний час з сторони не змогли укласти договір та інших учасників закупівлі немає, закупівля скасовується як така, що не може бути завершена в законний спосіб.",
+    "cancellationOf": "tender"
+   }
+  ],
+  "id": "043aba11826f48dbbdf06c025e932081"
+ }
+}
