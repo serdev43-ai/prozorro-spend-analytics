@@ -83,10 +83,34 @@ def ingest_nbu(
     _summary(run(get_settings(), start, end, run_id=run_id, refetch=refetch))
 
 
+OptStart = Annotated[
+    date | None, typer.Option("--start", formats=["%Y-%m-%d"], help="Inclusive; default all")
+]
+OptEnd = Annotated[
+    date | None, typer.Option("--end", formats=["%Y-%m-%d"], help="Exclusive; default all")
+]
+
+
 @load_app.command("duckdb")
-def load_duckdb(start: StartOpt, end: EndOpt) -> None:
-    """Replace raw partitions in the local DuckDB warehouse."""
-    raise NotImplementedError("phase 3")
+def load_duckdb(
+    start: OptStart = None,
+    end: OptEnd = None,
+    changed_only: Annotated[bool, typer.Option(help="Skip partitions already loaded")] = False,
+) -> None:
+    """Replace raw partitions in the local DuckDB warehouse (DELETE + INSERT per partition)."""
+    from psa.load.duckdb_loader import load_range
+
+    res = load_range(get_settings(), start, end, changed_only=changed_only)
+    loaded = [r for r in res if not r.skipped]
+    typer.echo(
+        json.dumps(
+            {
+                "partitions_loaded": len(loaded),
+                "partitions_skipped": len(res) - len(loaded),
+                "rows": sum(r.rows for r in loaded),
+            }
+        )
+    )
 
 
 @load_app.command("bigquery")
