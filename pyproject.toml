@@ -32,6 +32,8 @@ dev = [
   "respx==0.23.1",
   "pre-commit==4.7.0",
   "types-pyyaml",
+  "jsonschema>=4.26.0",
+  "types-jsonschema>=4.26.0.20261006",
 ]
 dbt = [
   "dbt-core==1.12.8",
@@ -60,6 +62,8 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "PLE", "PLW", "PLC"]
+# Lazy imports in the CLI keep `psa --help` fast.
+ignore = ["PLC0415"]
 
 [tool.mypy]
 python_version = "3.12"

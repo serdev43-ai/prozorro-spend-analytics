@@ -1,0 +1,60 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: nbu-fx-rate
+name: NBU official exchange rate (raw)
+version: 1.0.0
+status: active
+domain: fx
+dataProduct: prozorro-spend-analytics
+description:
+  purpose: Official UAH exchange rates from the National Bank of Ukraine
+    (GET https://bank.gov.ua/NBU_Exchange/exchange_site?start=&end=&json), one request per date range.
+  limitations: The range endpoint returns every calendar day, including weekends and holidays
+    (the last business-day rate is carried over; `calcdate` shows the date it was computed on).
+  usage: Converted to UAH-per-1-unit (`rate_per_unit`) for as-of joins in dbt.
+schema:
+- name: fx_rate
+  physicalName: nbu_fx_rates
+  physicalType: table
+  logicalType: object
+  dataGranularityDescription: One row per (exchangedate, cc)
+  properties:
+  - name: exchangedate
+    logicalType: string
+    required: true
+    primaryKey: true
+    primaryKeyPosition: 1
+    logicalTypeOptions:
+      pattern: ^\d{2}\.\d{2}\.\d{4}$
+  - name: cc
+    logicalType: string
+    required: true
+    primaryKey: true
+    primaryKeyPosition: 2
+    logicalTypeOptions:
+      pattern: ^[A-Z]{3}$
+  - name: r030
+    logicalType: integer
+    required: true
+  - name: txt
+    logicalType: string
+  - name: enname
+    logicalType: string
+  - name: rate
+    logicalType: number
+    required: true
+    logicalTypeOptions:
+      exclusiveMinimum: 0
+  - name: units
+    logicalType: integer
+  - name: rate_per_unit
+    logicalType: number
+    required: true
+    logicalTypeOptions:
+      exclusiveMinimum: 0
+  - name: group
+    logicalType: string
+  - name: calcdate
+    logicalType: string
+  - name: special
+    logicalType: string
