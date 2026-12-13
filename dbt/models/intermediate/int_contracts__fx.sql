@@ -73,7 +73,10 @@ select
     d.fx_date_source,
     d.currency,
     d.value_amount,
+    d.value_amount_net,
     fx.rate_date_used as fx_rate_date_used,
+    -- net of VAT: tender expected values are often net, contract amounts gross (ADR-0010)
+    {{ money('d.value_amount_net * fx.rate_uah') }} as value_net_uah,
     {{ money('d.value_amount * fx.rate_uah') }} as value_uah,
     {{ money(dbt_utils.safe_divide('d.value_amount * fx.rate_uah', 'usd.rate_uah')) }} as value_usd,
     {{ money(dbt_utils.safe_divide('d.value_amount * fx.rate_uah', 'eur.rate_uah')) }} as value_eur

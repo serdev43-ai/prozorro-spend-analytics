@@ -19,9 +19,19 @@ Contract details now live in the separate contracting API.
 - FX: NBU rate as of the event date (latest rate on or before it, forward-filled on a calendar spine,
   `int_fx__daily_asof`). Non-UAH values convert to UAH first, then to USD/EUR by division.
 - Savings compare the tender's expected value with active contracts' value, only for `complete`
-  tenders with expected value > 0. VAT flags may differ between expected and contract value; this
-  produces negative savings for some tenders and is documented as a limitation rather than
-  "corrected" by guessing.
+  tenders with expected value > 0, **on the same VAT basis**: when the tender's
+  `value.valueAddedTaxIncluded` is false, the contract's `value.amountNet` is used
+  (`fct_tenders.contracted_value_savings_basis_uah`); otherwise the gross `value.amount`. Spend metrics
+  (top buyers/suppliers, HHI) keep the gross contract amount, which is what is paid.
+
+### Evidence for the VAT basis (dev run, 2% sample of 2026-12-06..12, 2 650 contracts)
+
+The first build reported savings of -2.9 % for competitive and -4.5 % for non-competitive tenders.
+The worst cases were exactly -20 %: Ukrainian VAT. Every contract carries `amountNet` (2 650 / 2 650).
+Under tenders with `valueAddedTaxIncluded = false`, 215 of 1 982 contracts have
+`amount = 1.2 × amountNet` (24 + 42 more at the 7 % rate across all tenders), so comparing a net
+expected value with a gross contract value invents a 20 % overspend. After the change the same data
+gives +1.2 % (competitive) and +0.1 % (non-competitive); a dbt unit test covers the rule.
 
 ## Consequences
 

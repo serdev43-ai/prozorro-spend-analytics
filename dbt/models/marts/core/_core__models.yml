@@ -153,8 +153,12 @@ models:
           - dbt_utils.expression_is_true:
               arguments:
                 expression: ">= 0"
+      - name: contracted_value_savings_basis_uah
+        description: >
+          Active contracts' value on the tender's VAT basis: net (`amountNet`) when the expected value
+          excludes VAT, gross otherwise (ADR-0010). Used only for savings.
       - name: savings_pct
-        description: (expected - contracted) / expected; complete tenders only
+        description: (expected - contracted on the same VAT basis) / expected; complete tenders only
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -211,6 +215,7 @@ models:
                 to: ref('dim_buyer')
                 field: buyer_sk
       - name: value_uah
+        description: Gross contract amount (incl. VAT where applicable) in UAH at the as-of NBU rate
         data_tests:
           - not_null
           - dbt_utils.expression_is_true:

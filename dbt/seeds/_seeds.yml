@@ -55,6 +55,8 @@ seeds:
     description: >
       CPV 2008 divisions (first two digits of the code), English names from Commission Regulation (EC)
       No 213/2008, Annex I. Ukrainian ДК 021:2015 is a translation of CPV 2008 with the same codes.
+      Division 99 is not in CPV 2008: Prozorro uses the placeholder 99999999-9 ("Не відображене в інших
+      розділах") for items without a code (2 items in the 2026-12-06..12 sample).
     config:
       column_types:
         cpv_division: varchar
