@@ -1,6 +1,6 @@
 # Data contract
 
-- Tender: [`contracts/prozorro_tender.v1.yaml`](../contracts/prozorro_tender.v1.yaml) (ODCS v3.2.0)
+- Tender: [`contracts/prozorro_tender.v2.yaml`](../contracts/prozorro_tender.v2.yaml) (ODCS v3.2.0; v1 kept for history, see [ADR-0011](adr/0011-contract-v2-optional-value.md))
 - FX rate: [`contracts/nbu_fx_rate.v1.yaml`](../contracts/nbu_fx_rate.v1.yaml) (ODCS v3.2.0)
 - Decision and drift policy: [ADR-0004](adr/0004-raw-data-contract-and-schema-drift.md)
 

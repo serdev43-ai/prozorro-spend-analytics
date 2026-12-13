@@ -18,7 +18,7 @@ Batch ELT: Prozorro API + NBU FX → bronze Parquet (local) → raw (DuckDB dev/
 - `psa --help` — CLI (ingest, load, backfill, bq-rehydrate, export-marts)
 - `psa ingest prozorro --start D --end D+1 [--sample-pct 2] [--max-tenders N]` / `psa ingest nbu --start --end`
 - `psa backfill --start --end [--source prozorro|nbu|all]`
-- `uv run python scripts/gen_contract.py data/bronze/prozorro/tenders > contracts/prozorro_tender.v1.yaml` (contract regeneration, review diff)
+- `uv run python scripts/gen_contract.py data/bronze/prozorro/tenders > contracts/prozorro_tender.v2.yaml` (contract regeneration, review diff)
 - Fault drills: `FAULT_HTTP_429_RATE`, `FAULT_HTTP_500_RATE`, `FAULT_TIMEOUT_RATE`, `FAULT_DRIFT_RATE`, `FAULT_DUPLICATE_PAGES`, `FAULT_KILL_AFTER_N`
 
 ## Layout

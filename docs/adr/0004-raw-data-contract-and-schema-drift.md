@@ -17,7 +17,7 @@ know when it changes, stop on breaking changes and keep going on additive ones.
 
 ## Decision outcome
 
-Chosen: **ODCS v3.2.0 YAML** (`contracts/prozorro_tender.v1.yaml`, `contracts/nbu_fx_rate.v1.yaml`),
+Chosen: **ODCS v3.2.0 YAML** (`contracts/prozorro_tender.v2.yaml`, superseding v1 per ADR-0011, and `contracts/nbu_fx_rate.v1.yaml`),
 validated in CI against the vendored JSON Schema (`contracts/_schema/`), mirrored by Pydantic v2
 models (`extra="allow"`) for per-record validation. A unit test keeps the required fields of both
 in sync.

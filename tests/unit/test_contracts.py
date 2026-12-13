@@ -14,7 +14,7 @@ pytestmark = pytest.mark.unit
 ROOT = Path(__file__).resolve().parents[2]
 
 
-@pytest.mark.parametrize("name", ["prozorro_tender.v1", "nbu_fx_rate.v1"])
+@pytest.mark.parametrize("name", ["prozorro_tender.v1", "prozorro_tender.v2", "nbu_fx_rate.v1"])
 def test_contracts_are_valid_odcs(name: str) -> None:
     schema = json.loads((ROOT / "contracts/_schema/odcs-json-schema-v3.2.0.json").read_text())
     doc = yaml.safe_load((ROOT / f"contracts/{name}.yaml").read_text())
@@ -91,3 +91,29 @@ def test_drift_rows_shape() -> None:
             "count": 1,
         }
     ]
+
+
+def test_reporting_tender_without_value_is_valid() -> None:
+    """Regression for the 2026-12-08 backfill failure (ADR-0011)."""
+    doc = dict(load_tender_fixtures()[0])
+    doc.pop("value", None)
+    doc.pop("lots", None)
+    doc["procurementMethodType"] = "reporting"
+    assert not drift.detect([doc]).missing_required
+    assert not validate_records([doc]).quarantined
+
+
+def test_value_without_amount_is_still_quarantined() -> None:
+    doc = dict(load_tender_fixtures()[0])
+    doc["value"] = {"currency": "UAH"}
+    assert drift.detect([doc]).missing_required["value.amount"] == 1
+    assert validate_records([doc]).quarantined
+
+
+def test_signer_info_is_known_and_opaque() -> None:
+    doc = dict(load_tender_fixtures()[0])
+    doc["procuringEntity"] = dict(doc["procuringEntity"]) | {
+        "signerInfo": {"name": "x", "position": "y", "telephone": "+380000000000"}
+    }
+    doc["contractTemplateName"] = "00000000-0.0001.01"
+    assert not drift.detect([doc]).new_fields
