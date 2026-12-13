@@ -10,7 +10,9 @@ from typing import Any
 
 import httpx
 
-FIXTURES = Path(__file__).parent / "fixtures"
+# Recorded API responses live in the repo (tests/fixtures); the fake is reused by
+# tests, `scripts/build_fixture_bronze.py` and the offline demo.
+FIXTURES = Path(__file__).resolve().parents[2] / "tests" / "fixtures"
 
 
 def load_tender_fixtures() -> list[dict[str, Any]]:

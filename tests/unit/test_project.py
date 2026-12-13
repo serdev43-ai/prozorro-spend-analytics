@@ -6,7 +6,7 @@ import pytest
 
 from psa.contracts.validate import validate_records
 from psa.sources.prozorro.project import TENDER_SCHEMA, project, slim
-from tests.fakes import load_tender_fixtures
+from psa.testing import load_tender_fixtures
 
 pytestmark = pytest.mark.unit
 NOW = datetime(2026, 12, 13, tzinfo=UTC)

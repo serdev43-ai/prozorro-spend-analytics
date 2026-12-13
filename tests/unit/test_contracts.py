@@ -8,7 +8,7 @@ import yaml
 from psa.contracts import drift
 from psa.contracts.validate import QuarantineThresholdExceeded, enforce_threshold, validate_records
 from psa.sources.prozorro.models import required_paths
-from tests.fakes import load_tender_fixtures
+from psa.testing import load_tender_fixtures
 
 pytestmark = pytest.mark.unit
 ROOT = Path(__file__).resolve().parents[2]
