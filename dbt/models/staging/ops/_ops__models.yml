@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_ops__ingest_runs
+    description: Ingestion run metrics (one row per run and window).
+    config:
+      meta: {grain: "run_id, source, window_start", owner: data-engineering}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [run_id, source, window_start]
+  - name: stg_ops__schema_drift
+    description: Schema drift observations from ingestion.
+    config:
+      meta: {grain: "run_id, json_path, change_type", owner: data-engineering}

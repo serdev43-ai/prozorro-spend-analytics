@@ -1,0 +1,29 @@
+region_code,region_name_uk,region_name_en,region_type
+UA-05,Вінницька область,Vinnytsia Oblast,oblast
+UA-07,Волинська область,Volyn Oblast,oblast
+UA-09,Луганська область,Luhansk Oblast,oblast
+UA-12,Дніпропетровська область,Dnipropetrovsk Oblast,oblast
+UA-14,Донецька область,Donetsk Oblast,oblast
+UA-18,Житомирська область,Zhytomyr Oblast,oblast
+UA-21,Закарпатська область,Zakarpattia Oblast,oblast
+UA-23,Запорізька область,Zaporizhzhia Oblast,oblast
+UA-26,Івано-Франківська область,Ivano-Frankivsk Oblast,oblast
+UA-30,м. Київ,Kyiv City,city
+UA-32,Київська область,Kyiv Oblast,oblast
+UA-35,Кіровоградська область,Kirovohrad Oblast,oblast
+UA-40,м. Севастополь,Sevastopol City,city
+UA-43,Автономна Республіка Крим,Autonomous Republic of Crimea,autonomous republic
+UA-46,Львівська область,Lviv Oblast,oblast
+UA-48,Миколаївська область,Mykolaiv Oblast,oblast
+UA-51,Одеська область,Odesa Oblast,oblast
+UA-53,Полтавська область,Poltava Oblast,oblast
+UA-56,Рівненська область,Rivne Oblast,oblast
+UA-59,Сумська область,Sumy Oblast,oblast
+UA-61,Тернопільська область,Ternopil Oblast,oblast
+UA-63,Харківська область,Kharkiv Oblast,oblast
+UA-65,Херсонська область,Kherson Oblast,oblast
+UA-68,Хмельницька область,Khmelnytskyi Oblast,oblast
+UA-71,Черкаська область,Cherkasy Oblast,oblast
+UA-74,Чернівецька область,Chernivtsi Oblast,oblast
+UA-77,Чернігівська область,Chernihiv Oblast,oblast
+UNKNOWN,Невідомо,Unknown,unknown

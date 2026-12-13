@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_nbu__fx_rates
+    description: NBU official rates, UAH per 1 unit of currency, one row per day and currency.
+    config:
+      meta: {grain: "rate_date, currency_code", owner: data-engineering}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [rate_date, currency_code]
+    columns:
+      - name: rate_uah
+        description: UAH per 1 unit of currency (rate_per_unit)
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "> 0"

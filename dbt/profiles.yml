@@ -1,0 +1,38 @@
+# All connection details come from environment variables (.env / CI secrets).
+psa:
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', '../data/warehouse/psa.duckdb') }}"
+      schema: marts
+      threads: 4
+      settings:
+        TimeZone: UTC
+    ci:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', '../data/ci/psa_ci.duckdb') }}"
+      schema: marts
+      threads: 4
+      settings:
+        TimeZone: UTC
+    prod:
+      type: bigquery
+      method: "{{ env_var('DBT_BQ_METHOD', 'oauth') }}"
+      keyfile: "{{ env_var('GOOGLE_APPLICATION_CREDENTIALS', '') }}"
+      project: "{{ env_var('GCP_PROJECT_ID', 'unset-project') }}"
+      dataset: marts
+      location: "{{ env_var('BQ_LOCATION', 'EU') }}"
+      threads: 4
+      job_execution_timeout_seconds: 300
+      job_retries: 2
+      priority: interactive
+      # Guard rail: no query may scan more than 2 GiB (Sandbox has 1 TiB/month)
+      maximum_bytes_billed: 2147483648
+    prod_md:
+      type: duckdb
+      path: "md:psa?motherduck_token={{ env_var('MOTHERDUCK_TOKEN', '') }}"
+      schema: marts
+      threads: 4
+      settings:
+        TimeZone: UTC

@@ -1,0 +1,153 @@
+version: 2
+
+models:
+  - name: stg_prozorro__tender_versions
+    description: Every captured tender version, typed and renamed; exact duplicates of a version collapse to the latest ingestion; test-mode tenders removed.
+    config:
+      meta: {grain: "tender_id, date_modified", owner: data-engineering}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tender_id, date_modified]
+    columns:
+      - name: tender_id
+        description: 32-hex internal tender id
+        data_tests: [not_null]
+      - name: date_modified
+        description: Version timestamp (UTC)
+        data_tests: [not_null]
+      - name: status
+        description: Tender status of this version
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [draft, active.enquiries, active.tendering, active.pre-qualification,
+                         active.pre-qualification.stand-still, active.auction, active.qualification,
+                         active.qualification.stand-still, active.awarded, active, complete,
+                         unsuccessful, cancelled]
+              config:
+                severity: warn
+      - name: value_currency
+        description: ISO 4217 currency of the expected value
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [UAH, USD, EUR, PLN, GBP, CHF]
+              config:
+                severity: warn
+
+  - name: stg_prozorro__tenders
+    description: Latest version of each tender (late updates win automatically).
+    config:
+      meta: {grain: tender_id, owner: data-engineering}
+    columns:
+      - name: tender_id
+        data_tests: [unique, not_null]
+      - name: procurement_method_type
+        description: OpenProcurement procedure type
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('procurement_methods')
+                field: procurement_method_type
+              config:
+                severity: warn
+
+  - name: stg_prozorro__items
+    description: Items of the latest tender version with their CPV (ДК 021:2015) classification.
+    config:
+      meta: {grain: "tender_id, item_id", owner: data-engineering}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tender_id, item_id]
+      - dbt_utils.expression_is_true:
+          name: stg_prozorro__items_cpv_code_format
+          arguments:
+            expression: "cpv_code is null or {{ regexp_full_match('cpv_code', '[0-9]{8}-[0-9]') }}"
+          config:
+            severity: warn
+    columns:
+      - name: cpv_code
+        description: Classification code like 45450000-6
+
+  - name: stg_prozorro__lots
+    description: Lots of the latest tender version.
+    config:
+      meta: {grain: "tender_id, lot_id", owner: data-engineering}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tender_id, lot_id]
+
+  - name: stg_prozorro__bids
+    description: Bids of the latest tender version (published after the auction).
+    config:
+      meta: {grain: "tender_id, bid_id", owner: data-engineering}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tender_id, bid_id]
+
+  - name: stg_prozorro__bid_lots
+    description: Bid participation per lot (lotValues), or per tender for tenders without lots.
+    config:
+      meta: {grain: "tender_id, bid_id, lot_key", owner: data-engineering}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tender_id, bid_id, lot_key]
+
+  - name: stg_prozorro__bid_tenderers
+    description: Tenderers of each bid; tenderer_key pseudonymises individual entrepreneurs.
+    config:
+      meta: {grain: "tender_id, bid_id, tenderer_key", owner: data-engineering}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tender_id, bid_id, tenderer_key]
+
+  - name: stg_prozorro__awards
+    description: Awards of the latest tender version.
+    config:
+      meta: {grain: "tender_id, award_id", owner: data-engineering}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tender_id, award_id]
+    columns:
+      - name: award_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [pending, active, unsuccessful, cancelled]
+
+  - name: stg_prozorro__award_suppliers
+    description: Suppliers of each award. supplier_id is raw (staging stays internal); supplier_key is pseudonymised for individuals.
+    config:
+      meta: {grain: "tender_id, award_id, supplier_key", owner: data-engineering}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tender_id, award_id, supplier_key]
+    columns:
+      - name: supplier_key
+        data_tests: [not_null]
+
+  - name: stg_prozorro__contracts
+    description: Contracts of the latest tender version. No dateSigned/suppliers in the tender document (docs/sources.md).
+    config:
+      meta: {grain: "tender_id, contract_id", owner: data-engineering}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tender_id, contract_id]
+    columns:
+      - name: contract_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [pending, active, cancelled, terminated]
+      - name: award_id
+        data_tests: [not_null]

@@ -1,0 +1,47 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Contract-projected raw layer loaded from local bronze (DuckDB) or by load jobs (BigQuery).
+    schema: raw
+    tables:
+      - name: prozorro_tenders
+        description: One row per tender version (tender_id, date_modified). Child arrays are slim JSON strings.
+        loaded_at_field: _ingested_at
+        config:
+          freshness:
+            warn_after: {count: 26, period: hour}
+            error_after: {count: 50, period: hour}
+        columns:
+          - name: tender_id
+            description: 32-hex internal id of the tender
+            data_tests: [not_null]
+          - name: date_modified
+            description: dateModified of this version, UTC
+            data_tests: [not_null]
+          - name: modified_date
+            description: UTC date of date_modified; bronze/raw partition key
+          - name: _ingested_at
+            description: When this version was fetched (UTC)
+      - name: nbu_fx_rates
+        description: NBU official rates, one row per (rate_date, currency_code), every calendar day.
+        loaded_at_field: _ingested_at
+        config:
+          # NBU publishes on business days; the range endpoint also fills weekends, so a daily
+          # ingestion keeps this fresh every day. 74h tolerates a long weekend outage.
+          freshness:
+            warn_after: {count: 50, period: hour}
+            error_after: {count: 74, period: hour}
+        columns:
+          - name: rate_date
+            data_tests: [not_null]
+          - name: currency_code
+            data_tests: [not_null]
+      - name: schema_drift_log
+        description: One row per (run_id, json_path, change_type) from the ingestion drift detector.
+
+  - name: ops
+    schema: ops
+    tables:
+      - name: ingest_runs
+        description: One row per ingestion run/window with counters and status.
