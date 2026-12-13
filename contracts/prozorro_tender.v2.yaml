@@ -1,0 +1,1131 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: prozorro-tender
+name: Prozorro tender (raw, projected)
+version: 2.0.0
+status: active
+domain: public-procurement
+dataProduct: prozorro-spend-analytics
+description:
+  purpose: Tender documents from the OpenProcurement public API (GET /api/2.5/tenders/{id}) as ingested
+    into bronze and projected into raw.
+  limitations: 'Paths deeper than 3 levels are not tracked. Enum values are informational: an unknown
+    value is logged, not quarantined.'
+  usage: Validated per record at ingestion (src/psa/contracts/validate.py); drift computed per batch (src/psa/contracts/drift.py).
+schema:
+- name: tender
+  physicalName: prozorro_tenders
+  physicalType: table
+  logicalType: object
+  dataGranularityDescription: One row per tender version (id, dateModified)
+  properties:
+  - name: agreement
+    logicalType: object
+    properties:
+    - name: id
+      logicalType: string
+  - name: auctionPeriod
+    logicalType: object
+    properties:
+    - name: endDate
+      logicalType: string
+    - name: startDate
+      logicalType: string
+  - name: auctionUrl
+    logicalType: string
+  - name: awardCriteria
+    logicalType: string
+  - name: awardPeriod
+    logicalType: object
+    properties:
+    - name: endDate
+      logicalType: string
+    - name: startDate
+      logicalType: string
+  - name: awards
+    logicalType: array
+    items:
+      logicalType: object
+      properties:
+      - name: bid_id
+        logicalType: string
+      - name: complaintPeriod
+        logicalType: object
+        properties:
+        - name: endDate
+          logicalType: string
+        - name: startDate
+          logicalType: string
+      - name: complaints
+        logicalType: array
+        items:
+          logicalType: string
+      - name: date
+        logicalType: string
+      - name: description
+        logicalType: string
+      - name: description_en
+        logicalType: string
+      - name: description_ru
+        logicalType: string
+      - name: documents
+        logicalType: array
+        items:
+          logicalType: string
+      - name: eligible
+        logicalType: boolean
+      - name: id
+        logicalType: string
+      - name: lotID
+        logicalType: string
+      - name: milestones
+        logicalType: array
+        items:
+          logicalType: object
+          properties:
+          - name: code
+            logicalType: string
+          - name: date
+            logicalType: string
+          - name: description
+            logicalType: string
+          - name: dueDate
+            logicalType: string
+          - name: id
+            logicalType: string
+      - name: period
+        logicalType: object
+        properties:
+        - name: endDate
+          logicalType: string
+        - name: startDate
+          logicalType: string
+      - name: qualified
+        logicalType: boolean
+      - name: status
+        logicalType: string
+      - name: subcontractingDetails
+        logicalType: string
+      - name: suppliers
+        logicalType: array
+        items:
+          logicalType: object
+          properties:
+          - name: address
+            logicalType: object
+          - name: contactPoint
+            logicalType: object
+          - name: identifier
+            logicalType: object
+          - name: name
+            logicalType: string
+          - name: name_en
+            logicalType: string
+          - name: scale
+            logicalType: string
+          - name: signerInfo
+            logicalType: object
+      - name: title
+        logicalType: string
+      - name: title_en
+        logicalType: string
+      - name: title_ru
+        logicalType: string
+      - name: value
+        logicalType: object
+        properties:
+        - name: amount
+          logicalType: number
+        - name: currency
+          logicalType: string
+        - name: valueAddedTaxIncluded
+          logicalType: boolean
+  - name: bids
+    logicalType: array
+    items:
+      logicalType: object
+      properties:
+      - name: date
+        logicalType: string
+      - name: documents
+        logicalType: array
+        items:
+          logicalType: string
+      - name: eligibilityDocuments
+        logicalType: array
+        items:
+          logicalType: string
+      - name: financialDocuments
+        logicalType: array
+        items:
+          logicalType: string
+      - name: id
+        logicalType: string
+      - name: initialValue
+        logicalType: object
+        properties:
+        - name: amount
+          logicalType: number
+        - name: currency
+          logicalType: string
+        - name: valueAddedTaxIncluded
+          logicalType: boolean
+      - name: items
+        logicalType: array
+        items:
+          logicalType: object
+          properties:
+          - name: description
+            logicalType: string
+          - name: id
+            logicalType: string
+          - name: product
+            logicalType: string
+          - name: quantity
+            logicalType: number
+          - name: relatedLot
+            logicalType: string
+          - name: unit
+            logicalType: object
+      - name: lotValues
+        logicalType: array
+        items:
+          logicalType: object
+          properties:
+          - name: date
+            logicalType: string
+          - name: initialValue
+            logicalType: object
+          - name: relatedLot
+            logicalType: string
+          - name: status
+            logicalType: string
+          - name: subcontractingDetails
+            logicalType: string
+          - name: value
+            logicalType: object
+      - name: requirementResponses
+        logicalType: array
+        items:
+          logicalType: string
+      - name: selfQualified
+        logicalType: boolean
+      - name: status
+        logicalType: string
+      - name: subcontractingDetails
+        logicalType: string
+      - name: submissionDate
+        logicalType: string
+      - name: tenderers
+        logicalType: array
+        items:
+          logicalType: object
+          properties:
+          - name: address
+            logicalType: object
+          - name: contactPoint
+            logicalType: object
+          - name: identifier
+            logicalType: object
+          - name: name
+            logicalType: string
+          - name: name_en
+            logicalType: string
+          - name: scale
+            logicalType: string
+          - name: signerInfo
+            logicalType: object
+      - name: value
+        logicalType: object
+        properties:
+        - name: amount
+          logicalType: number
+        - name: currency
+          logicalType: string
+        - name: valueAddedTaxIncluded
+          logicalType: boolean
+  - name: buyers
+    logicalType: array
+    items:
+      logicalType: object
+      properties:
+      - name: address
+        logicalType: object
+        properties:
+        - name: countryName
+          logicalType: string
+        - name: locality
+          logicalType: string
+        - name: postalCode
+          logicalType: string
+        - name: region
+          logicalType: string
+        - name: streetAddress
+          logicalType: string
+      - name: id
+        logicalType: string
+      - name: identifier
+        logicalType: object
+        properties:
+        - name: id
+          logicalType: string
+        - name: legalName
+          logicalType: string
+        - name: scheme
+          logicalType: string
+      - name: kind
+        logicalType: string
+      - name: name
+        logicalType: string
+      - name: signerInfo
+        logicalType: object
+  - name: cancellations
+    logicalType: array
+    items:
+      logicalType: object
+      properties:
+      - name: cancellationOf
+        logicalType: string
+      - name: complaintPeriod
+        logicalType: object
+        properties:
+        - name: endDate
+          logicalType: string
+        - name: startDate
+          logicalType: string
+      - name: date
+        logicalType: string
+      - name: documents
+        logicalType: array
+        items:
+          logicalType: string
+      - name: id
+        logicalType: string
+      - name: reason
+        logicalType: string
+      - name: reasonType
+        logicalType: string
+      - name: status
+        logicalType: string
+  - name: causeDetails
+    logicalType: object
+    properties:
+    - name: code
+      logicalType: string
+    - name: description
+      logicalType: string
+    - name: description_en
+      logicalType: string
+    - name: scheme
+      logicalType: string
+    - name: title
+      logicalType: string
+    - name: title_en
+      logicalType: string
+    - name: uri
+      logicalType: string
+  - name: complaintPeriod
+    logicalType: object
+    properties:
+    - name: endDate
+      logicalType: string
+    - name: startDate
+      logicalType: string
+  - name: complaints
+    logicalType: array
+    items:
+      logicalType: string
+  - name: contractChangeRationaleTypes
+    logicalType: object
+    properties:
+    - name: culturalProjectAmendments
+      logicalType: object
+      properties:
+      - name: description_en
+        logicalType: string
+      - name: description_uk
+        logicalType: string
+      - name: scheme
+        logicalType: string
+      - name: title_en
+        logicalType: string
+      - name: title_uk
+        logicalType: string
+      - name: uri
+        logicalType: string
+    - name: durationExtension
+      logicalType: object
+      properties:
+      - name: description_en
+        logicalType: string
+      - name: description_uk
+        logicalType: string
+      - name: scheme
+        logicalType: string
+      - name: title_en
+        logicalType: string
+      - name: title_uk
+        logicalType: string
+      - name: uri
+        logicalType: string
+    - name: emergencyElectricitySupply
+      logicalType: object
+      properties:
+      - name: description_en
+        logicalType: string
+      - name: description_uk
+        logicalType: string
+      - name: scheme
+        logicalType: string
+      - name: title_en
+        logicalType: string
+      - name: title_uk
+        logicalType: string
+      - name: uri
+        logicalType: string
+    - name: emergencyReconstruction
+      logicalType: object
+      properties:
+      - name: description_en
+        logicalType: string
+      - name: description_uk
+        logicalType: string
+      - name: scheme
+        logicalType: string
+      - name: title_en
+        logicalType: string
+      - name: title_uk
+        logicalType: string
+      - name: uri
+        logicalType: string
+    - name: externalCofinancing
+      logicalType: object
+      properties:
+      - name: description_en
+        logicalType: string
+      - name: description_uk
+        logicalType: string
+      - name: scheme
+        logicalType: string
+      - name: title_en
+        logicalType: string
+      - name: title_uk
+        logicalType: string
+      - name: uri
+        logicalType: string
+    - name: externalIndicators
+      logicalType: object
+      properties:
+      - name: description_en
+        logicalType: string
+      - name: description_uk
+        logicalType: string
+      - name: scheme
+        logicalType: string
+      - name: title_en
+        logicalType: string
+      - name: title_uk
+        logicalType: string
+      - name: uri
+        logicalType: string
+    - name: fiscalYearExtension
+      logicalType: object
+      properties:
+      - name: description_en
+        logicalType: string
+      - name: description_uk
+        logicalType: string
+      - name: scheme
+        logicalType: string
+      - name: title_en
+        logicalType: string
+      - name: title_uk
+        logicalType: string
+      - name: uri
+        logicalType: string
+    - name: infrastructureProtection
+      logicalType: object
+      properties:
+      - name: description_en
+        logicalType: string
+      - name: description_uk
+        logicalType: string
+      - name: scheme
+        logicalType: string
+      - name: title_en
+        logicalType: string
+      - name: title_uk
+        logicalType: string
+      - name: uri
+        logicalType: string
+    - name: itemPriceChange
+      logicalType: object
+      properties:
+      - name: description_en
+        logicalType: string
+      - name: description_uk
+        logicalType: string
+      - name: scheme
+        logicalType: string
+      - name: title_en
+        logicalType: string
+      - name: title_uk
+        logicalType: string
+      - name: uri
+        logicalType: string
+    - name: itemPriceVariation
+      logicalType: object
+      properties:
+      - name: description_en
+        logicalType: string
+      - name: description_uk
+        logicalType: string
+      - name: scheme
+        logicalType: string
+      - name: title_en
+        logicalType: string
+      - name: title_uk
+        logicalType: string
+      - name: uri
+        logicalType: string
+    - name: priceClarification
+      logicalType: object
+      properties:
+      - name: description_en
+        logicalType: string
+      - name: description_uk
+        logicalType: string
+      - name: scheme
+        logicalType: string
+      - name: title_en
+        logicalType: string
+      - name: title_uk
+        logicalType: string
+      - name: uri
+        logicalType: string
+    - name: priceReduction
+      logicalType: object
+      properties:
+      - name: description_en
+        logicalType: string
+      - name: description_uk
+        logicalType: string
+      - name: scheme
+        logicalType: string
+      - name: title_en
+        logicalType: string
+      - name: title_uk
+        logicalType: string
+      - name: uri
+        logicalType: string
+    - name: priceReductionWithoutQuantity
+      logicalType: object
+      properties:
+      - name: description_en
+        logicalType: string
+      - name: description_uk
+        logicalType: string
+      - name: scheme
+        logicalType: string
+      - name: title_en
+        logicalType: string
+      - name: title_uk
+        logicalType: string
+      - name: uri
+        logicalType: string
+    - name: projectDocumentation
+      logicalType: object
+      properties:
+      - name: description_en
+        logicalType: string
+      - name: description_uk
+        logicalType: string
+      - name: scheme
+        logicalType: string
+      - name: title_en
+        logicalType: string
+      - name: title_uk
+        logicalType: string
+      - name: uri
+        logicalType: string
+    - name: qualityImprovement
+      logicalType: object
+      properties:
+      - name: description_en
+        logicalType: string
+      - name: description_uk
+        logicalType: string
+      - name: scheme
+        logicalType: string
+      - name: title_en
+        logicalType: string
+      - name: title_uk
+        logicalType: string
+      - name: uri
+        logicalType: string
+    - name: restoration
+      logicalType: object
+      properties:
+      - name: description_en
+        logicalType: string
+      - name: description_uk
+        logicalType: string
+      - name: scheme
+        logicalType: string
+      - name: title_en
+        logicalType: string
+      - name: title_uk
+        logicalType: string
+      - name: uri
+        logicalType: string
+    - name: taxRate
+      logicalType: object
+      properties:
+      - name: description_en
+        logicalType: string
+      - name: description_uk
+        logicalType: string
+      - name: scheme
+        logicalType: string
+      - name: title_en
+        logicalType: string
+      - name: title_uk
+        logicalType: string
+      - name: uri
+        logicalType: string
+    - name: taxationSystem
+      logicalType: object
+      properties:
+      - name: description_en
+        logicalType: string
+      - name: description_uk
+        logicalType: string
+      - name: scheme
+        logicalType: string
+      - name: title_en
+        logicalType: string
+      - name: title_uk
+        logicalType: string
+      - name: uri
+        logicalType: string
+    - name: thirdParty
+      logicalType: object
+      properties:
+      - name: description_en
+        logicalType: string
+      - name: description_uk
+        logicalType: string
+      - name: scheme
+        logicalType: string
+      - name: title_en
+        logicalType: string
+      - name: title_uk
+        logicalType: string
+      - name: uri
+        logicalType: string
+    - name: volumeCuts
+      logicalType: object
+      properties:
+      - name: description_en
+        logicalType: string
+      - name: description_uk
+        logicalType: string
+      - name: scheme
+        logicalType: string
+      - name: title_en
+        logicalType: string
+      - name: title_uk
+        logicalType: string
+      - name: uri
+        logicalType: string
+  - name: contractTemplateName
+    logicalType: string
+  - name: contracts
+    logicalType: array
+    items:
+      logicalType: object
+      properties:
+      - name: awardID
+        logicalType: string
+      - name: contractID
+        logicalType: string
+      - name: date
+        logicalType: string
+      - name: description
+        logicalType: string
+      - name: description_en
+        logicalType: number
+      - name: id
+        logicalType: string
+      - name: status
+        logicalType: string
+      - name: title
+        logicalType: string
+      - name: title_en
+        logicalType: number
+      - name: value
+        logicalType: object
+        properties:
+        - name: amount
+          logicalType: number
+        - name: amountNet
+          logicalType: number
+        - name: currency
+          logicalType: string
+        - name: valueAddedTaxIncluded
+          logicalType: boolean
+  - name: criteria
+    logicalType: array
+    items:
+      logicalType: object
+      properties:
+      - name: classification
+        logicalType: object
+        properties:
+        - name: description
+          logicalType: string
+        - name: id
+          logicalType: string
+        - name: scheme
+          logicalType: string
+      - name: description
+        logicalType: string
+      - name: id
+        logicalType: string
+      - name: legislation
+        logicalType: array
+        items:
+          logicalType: object
+          properties:
+          - name: article
+            logicalType: string
+          - name: identifier
+            logicalType: object
+          - name: type
+            logicalType: string
+          - name: version
+            logicalType: string
+      - name: relatedItem
+        logicalType: string
+      - name: relatesTo
+        logicalType: string
+      - name: requirementGroups
+        logicalType: array
+        items:
+          logicalType: object
+          properties:
+          - name: description
+            logicalType: string
+          - name: id
+            logicalType: string
+          - name: requirements
+            logicalType: array
+            items:
+              logicalType: string
+      - name: source
+        logicalType: string
+      - name: title
+        logicalType: string
+  - name: date
+    logicalType: timestamp
+  - name: dateCreated
+    logicalType: timestamp
+  - name: dateModified
+    logicalType: timestamp
+    required: true
+    primaryKey: true
+    primaryKeyPosition: 2
+    description: RFC 3339 with Kyiv offset (+02:00/+03:00); normalised to UTC
+  - name: description
+    logicalType: string
+  - name: documents
+    logicalType: array
+    items:
+      logicalType: string
+  - name: eligibilityDocuments
+    logicalType: array
+    items:
+      logicalType: string
+  - name: enquiryPeriod
+    logicalType: object
+    properties:
+    - name: clarificationsUntil
+      logicalType: string
+    - name: endDate
+      logicalType: string
+    - name: invalidationDate
+      logicalType: string
+    - name: startDate
+      logicalType: string
+  - name: financialDocuments
+    logicalType: array
+    items:
+      logicalType: string
+  - name: funders
+    logicalType: array
+    items:
+      logicalType: object
+      properties:
+      - name: address
+        logicalType: object
+        properties:
+        - name: countryName
+          logicalType: string
+        - name: locality
+          logicalType: string
+        - name: postalCode
+          logicalType: string
+        - name: region
+          logicalType: string
+        - name: streetAddress
+          logicalType: string
+      - name: contactPoint
+        logicalType: object
+        properties:
+        - name: email
+          logicalType: string
+        - name: faxNumber
+          logicalType: string
+        - name: name
+          logicalType: string
+        - name: telephone
+          logicalType: string
+        - name: url
+          logicalType: string
+      - name: identifier
+        logicalType: object
+        properties:
+        - name: id
+          logicalType: string
+        - name: legalName
+          logicalType: string
+        - name: scheme
+          logicalType: string
+      - name: name
+        logicalType: string
+      - name: name_en
+        logicalType: string
+  - name: guarantee
+    logicalType: object
+    properties:
+    - name: amount
+      logicalType: number
+    - name: currency
+      logicalType: string
+  - name: id
+    logicalType: string
+    required: true
+    logicalTypeOptions:
+      pattern: ^[0-9a-f]{32}$
+    primaryKey: true
+    primaryKeyPosition: 1
+  - name: items
+    logicalType: array
+    items:
+      logicalType: object
+      properties:
+      - name: additionalClassifications
+        logicalType: array
+        items:
+          logicalType: object
+          properties:
+          - name: description
+            logicalType: string
+          - name: id
+            logicalType: string
+          - name: scheme
+            logicalType: string
+      - name: category
+        logicalType: string
+      - name: classification
+        logicalType: object
+        properties:
+        - name: description
+          logicalType: string
+        - name: id
+          logicalType: string
+        - name: scheme
+          logicalType: string
+      - name: deliveryAddress
+        logicalType: object
+        properties:
+        - name: countryName
+          logicalType: string
+        - name: locality
+          logicalType: string
+        - name: postalCode
+          logicalType: string
+        - name: region
+          logicalType: string
+        - name: streetAddress
+          logicalType: string
+      - name: deliveryDate
+        logicalType: object
+        properties:
+        - name: endDate
+          logicalType: string
+        - name: startDate
+          logicalType: string
+      - name: description
+        logicalType: string
+      - name: id
+        logicalType: string
+      - name: profile
+        logicalType: string
+      - name: quantity
+        logicalType: number
+      - name: relatedBuyer
+        logicalType: string
+      - name: relatedLot
+        logicalType: string
+      - name: unit
+        logicalType: object
+        properties:
+        - name: code
+          logicalType: string
+        - name: name
+          logicalType: string
+        - name: value
+          logicalType: object
+  - name: lots
+    logicalType: array
+    items:
+      logicalType: object
+      properties:
+      - name: auctionPeriod
+        logicalType: object
+        properties:
+        - name: endDate
+          logicalType: string
+        - name: shouldStartAfter
+          logicalType: string
+        - name: startDate
+          logicalType: string
+      - name: auctionUrl
+        logicalType: string
+      - name: date
+        logicalType: string
+      - name: description
+        logicalType: string
+      - name: guarantee
+        logicalType: object
+        properties:
+        - name: amount
+          logicalType: number
+        - name: currency
+          logicalType: string
+      - name: id
+        logicalType: string
+      - name: minimalStep
+        logicalType: object
+        properties:
+        - name: amount
+          logicalType: number
+        - name: currency
+          logicalType: string
+        - name: valueAddedTaxIncluded
+          logicalType: boolean
+      - name: status
+        logicalType: string
+      - name: title
+        logicalType: string
+      - name: value
+        logicalType: object
+        properties:
+        - name: amount
+          logicalType: number
+        - name: currency
+          logicalType: string
+        - name: valueAddedTaxIncluded
+          logicalType: boolean
+  - name: mainProcurementCategory
+    logicalType: string
+    enum:
+    - value: goods
+    - value: services
+    - value: works
+  - name: milestones
+    logicalType: array
+    items:
+      logicalType: object
+      properties:
+      - name: code
+        logicalType: string
+      - name: description
+        logicalType: string
+      - name: duration
+        logicalType: object
+        properties:
+        - name: days
+          logicalType: number
+        - name: type
+          logicalType: string
+      - name: id
+        logicalType: string
+      - name: percentage
+        logicalType: number
+      - name: relatedLot
+        logicalType: string
+      - name: sequenceNumber
+        logicalType: number
+      - name: title
+        logicalType: string
+      - name: type
+        logicalType: string
+  - name: minimalStep
+    logicalType: object
+    properties:
+    - name: amount
+      logicalType: number
+    - name: currency
+      logicalType: string
+    - name: valueAddedTaxIncluded
+      logicalType: boolean
+  - name: next_check
+    logicalType: string
+  - name: noticePublicationDate
+    logicalType: string
+  - name: owner
+    logicalType: string
+  - name: plans
+    logicalType: array
+    items:
+      logicalType: object
+      properties:
+      - name: id
+        logicalType: string
+  - name: procurementMethod
+    logicalType: string
+    required: true
+    enum:
+    - value: open
+    - value: selective
+    - value: limited
+  - name: procurementMethodRationale
+    logicalType: string
+  - name: procurementMethodType
+    logicalType: string
+    required: true
+  - name: procuringEntity
+    logicalType: object
+    required: true
+    properties:
+    - name: address
+      logicalType: object
+      properties:
+      - name: countryName
+        logicalType: string
+      - name: locality
+        logicalType: string
+      - name: postalCode
+        logicalType: string
+      - name: region
+        logicalType: string
+      - name: streetAddress
+        logicalType: string
+    - name: contactPoint
+      logicalType: object
+      properties:
+      - name: email
+        logicalType: string
+      - name: faxNumber
+        logicalType: string
+      - name: name
+        logicalType: string
+      - name: name_en
+        logicalType: string
+      - name: name_ru
+        logicalType: string
+      - name: telephone
+        logicalType: string
+      - name: url
+        logicalType: string
+    - name: identifier
+      logicalType: object
+      required: true
+      properties:
+      - name: id
+        logicalType: string
+        required: true
+        logicalTypeOptions:
+          minLength: 1
+      - name: legalName
+        logicalType: string
+      - name: legalName_en
+        logicalType: string
+      - name: scheme
+        logicalType: string
+      - name: uri
+        logicalType: string
+    - name: kind
+      logicalType: string
+    - name: name
+      logicalType: string
+    - name: name_en
+      logicalType: string
+    - name: signerInfo
+      logicalType: object
+  - name: qualificationDocuments
+    logicalType: array
+    items:
+      logicalType: string
+  - name: questions
+    logicalType: array
+    items:
+      logicalType: string
+  - name: requirementResponses
+    logicalType: array
+    items:
+      logicalType: string
+  - name: signerInfo
+    logicalType: array
+    items:
+      logicalType: string
+  - name: status
+    logicalType: string
+    required: true
+    enum:
+    - value: draft
+    - value: active.enquiries
+    - value: active.tendering
+    - value: active.pre-qualification
+    - value: active.pre-qualification.stand-still
+    - value: active.auction
+    - value: active.qualification
+    - value: active.qualification.stand-still
+    - value: active.awarded
+    - value: active
+    - value: complete
+    - value: unsuccessful
+    - value: cancelled
+  - name: submissionMethod
+    logicalType: string
+  - name: tenderID
+    logicalType: string
+    required: true
+    logicalTypeOptions:
+      pattern: ^UA-\d{4}-\d{2}-\d{2}-\d{6}-[a-z]$
+  - name: tenderPeriod
+    logicalType: object
+    properties:
+    - name: endDate
+      logicalType: string
+    - name: startDate
+      logicalType: string
+  - name: title
+    logicalType: string
+  - name: value
+    logicalType: object
+    properties:
+    - name: amount
+      logicalType: number
+      required: true
+      logicalTypeOptions:
+        minimum: 0
+    - name: currency
+      logicalType: string
+      required: true
+      logicalTypeOptions:
+        pattern: ^[A-Z]{3}$
+    - name: valueAddedTaxIncluded
+      logicalType: boolean

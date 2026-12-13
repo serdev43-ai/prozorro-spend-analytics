@@ -4,6 +4,11 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Changed
+- Tender data contract v2 (ADR-0011): `value` is optional because `reporting` tenders may omit it;
+  `signerInfo` is opaque and `contractTemplateName` is known. Found by the quarantine threshold on the
+  2026-12-08 backfill.
+
 ### Added
 - Project scaffold: uv-managed Python package `psa`, typer CLI, pydantic-settings config, structlog JSON logs.
 - Tooling: ruff, mypy (strict), pytest markers, pre-commit, GitHub Actions CI.

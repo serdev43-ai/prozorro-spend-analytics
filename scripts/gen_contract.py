@@ -1,4 +1,4 @@
-"""Generate the property tree of contracts/prozorro_tender.v1.yaml from recorded fixtures.
+"""Generate the property tree of contracts/prozorro_tender.v2.yaml from recorded fixtures.
 
 The drift detector compares observed JSON paths against the contract, so the contract must
 list every path we already know about (otherwise every batch would report hundreds of "new"
@@ -7,7 +7,7 @@ logical types and merges in the hand-written rules below (required fields, patte
 
 Run once per contract version, review the diff, commit:
     uv run python scripts/gen_contract.py [data/bronze/prozorro/tenders] \
-        > contracts/prozorro_tender.v1.yaml
+        > contracts/prozorro_tender.v2.yaml
 """
 
 from __future__ import annotations
@@ -24,6 +24,7 @@ MAX_DEPTH = 3
 # Bulky subtrees we never model: declared as arrays without item properties ("opaque"), so the
 # drift detector does not report their children as new fields.
 OPAQUE = {
+    "signerInfo",  # personal data of the signatory; never modelled
     "documents",
     "complaints",
     "questions",
@@ -33,6 +34,8 @@ OPAQUE = {
     "qualificationDocuments",
 }
 
+# v2 (ADR-0011): `value` is optional - `reporting` tenders may have no expected value. Nested
+# required fields apply only when their parent object is present.
 REQUIRED = {
     "id",
     "tenderID",
@@ -40,7 +43,6 @@ REQUIRED = {
     "status",
     "procurementMethod",
     "procurementMethodType",
-    "value",
     "value.amount",
     "value.currency",
     "procuringEntity",
@@ -170,7 +172,7 @@ def main() -> None:
         "kind": "DataContract",
         "id": "prozorro-tender",
         "name": "Prozorro tender (raw, projected)",
-        "version": "1.0.0",
+        "version": "2.0.0",
         "status": "active",
         "domain": "public-procurement",
         "dataProduct": "prozorro-spend-analytics",

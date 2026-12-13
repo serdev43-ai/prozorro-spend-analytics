@@ -91,7 +91,7 @@ def _flatten(props: list[dict[str, Any]], prefix: str, out: dict[str, ContractFi
 
 
 @lru_cache(maxsize=8)
-def load_contract(name: str = "prozorro_tender.v1") -> dict[str, ContractField]:
+def load_contract(name: str = "prozorro_tender.v2") -> dict[str, ContractField]:
     doc = yaml.safe_load((CONTRACTS_DIR / f"{name}.yaml").read_text())
     out: dict[str, ContractField] = {}
     _flatten(doc["schema"][0]["properties"], "", out)
@@ -153,6 +153,9 @@ def detect(
                 report.unknown_enum_values[path] += 1
                 report.examples.setdefault(f"unknown_enum_value:{path}", _truncate(example))
         for f in required_top:
+            parent = f.path.rsplit(".", 1)[0] if "." in f.path else None
+            if parent is not None and parent not in seen:
+                continue  # nested requirement applies only when the parent object exists
             if f.path not in seen:
                 report.missing_required[f.path] += 1
     return report
