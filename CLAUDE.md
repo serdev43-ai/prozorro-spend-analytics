@@ -18,6 +18,8 @@ Batch ELT: Prozorro API + NBU FX → bronze Parquet (local) → raw (DuckDB dev/
 - `psa --help` — CLI (ingest, load, backfill, bq-rehydrate, export-marts)
 - `psa ingest prozorro --start D --end D+1 [--sample-pct 2] [--max-tenders N]` / `psa ingest nbu --start --end`
 - `psa backfill --start --end [--source prozorro|nbu|all]`
+- `psa load duckdb [--start --end] [--changed-only]` → `make dbt-deps && make dbt-build TARGET=dev`
+- `make dbt-ci` — fixture bronze (Dec 6–10 scenario) + snapshot replay + `dbt build --target ci`; `make sqlfluff`
 - `uv run python scripts/gen_contract.py data/bronze/prozorro/tenders > contracts/prozorro_tender.v2.yaml` (contract regeneration, review diff)
 - Fault drills: `FAULT_HTTP_429_RATE`, `FAULT_HTTP_500_RATE`, `FAULT_TIMEOUT_RATE`, `FAULT_DRIFT_RATE`, `FAULT_DUPLICATE_PAGES`, `FAULT_KILL_AFTER_N`
 
@@ -34,3 +36,6 @@ Batch ELT: Prozorro API + NBU FX → bronze Parquet (local) → raw (DuckDB dev/
 - Airflow 3.4.1 constraints pin httpx 0.28.1, pyarrow 25.0.1, tenacity 9.1.4 — keep project ranges compatible.
 - dbt-bigquery 1.12.5 requires tenacity < 9.2.
 - Reading bronze dirs with pyarrow: pass `partitioning=None` (files already carry the partition column).
+- `reporting` tenders may have no top-level `value` (contract v2, ADR-0011); `procuringEntity.signerInfo` is personal data, opaque.
+- DuckDB 2.0: relations have no `.fetchone()`; use `con.execute(sql).fetchall()`.
+- dbt 1.12: generic test args go under `arguments:`; `dbt.type_float()` is 32-bit on DuckDB → `type_double()` macro.

@@ -33,3 +33,30 @@ jobs:
           enable-cache: true
       - run: uv sync --all-extras --frozen
       - run: uv run pytest -m "not live" --cov --cov-report=term --cov-report=xml
+
+  dbt-ci:
+    runs-on: ubuntu-latest
+    env:
+      PII_SALT: ci-only-salt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --all-extras --frozen
+      - run: make dbt-deps
+      # Builds bronze + DuckDB from recorded fixtures through the real ingestion code, replays
+      # dbt snapshots day by day, then runs the full dbt build incl. the SCD2 equivalence test.
+      - run: make dbt-ci
+      - run: make dbt-docs TARGET=ci
+
+  sqlfluff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --all-extras --frozen
+      - run: make dbt-deps
+      - run: make sqlfluff

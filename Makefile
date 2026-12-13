@@ -40,15 +40,20 @@ test-live: ## Live smoke tests against public APIs (RUN_LIVE=1)
 	RUN_LIVE=1 $(RUN) pytest -m live
 
 ## ---------- Pipeline (no Airflow) ----------
-.PHONY: ingest backfill load-duckdb load-bq bq-rehydrate export-marts demo demo-local
+.PHONY: ingest backfill load-duckdb load-bq bq-rehydrate export-marts demo demo-local demo-offline
+YESTERDAY := $(shell python3 -c "import datetime as d;print(d.date.today()-d.timedelta(days=1))")
+TODAY     := $(shell python3 -c "import datetime as d;print(d.date.today())")
+
 ingest: ## Ingest yesterday (UTC) for prozorro + nbu
-	@echo "TODO phase 2"
+	$(RUN) psa ingest nbu --start $(YESTERDAY) --end $(TODAY)
+	$(RUN) psa ingest prozorro --start $(YESTERDAY) --end $(TODAY)
 
-backfill: ## Backfill START=YYYY-MM-DD END=YYYY-MM-DD
-	@echo "TODO phase 2"
+backfill: ## Backfill START=YYYY-MM-DD END=YYYY-MM-DD (CLI path, no Airflow)
+	@test -n "$(START)" -a -n "$(END)" || (echo "usage: make backfill START=YYYY-MM-DD END=YYYY-MM-DD"; exit 1)
+	$(RUN) psa backfill --start $(START) --end $(END)
 
-load-duckdb: ## Load bronze into DuckDB raw
-	@echo "TODO phase 3"
+load-duckdb: ## Load bronze into DuckDB raw (all partitions)
+	$(RUN) psa load duckdb
 
 load-bq: ## Load bronze into BigQuery raw
 	@echo "TODO phase 6"
@@ -59,21 +64,43 @@ bq-rehydrate: ## Reload BigQuery raw START= END= from bronze
 export-marts: ## Export aggregate marts to dashboard/data
 	@echo "TODO phase 8"
 
-demo: ## End-to-end demo on DuckDB (no cloud)
-	@echo "TODO phase 3"
+DEMO_DAYS ?= 2
+DEMO_MAX  ?= 200
 
-demo-local: demo ## Same as demo, without Airflow
+demo: ## End-to-end on DuckDB from the live API (small window, no cloud account)
+	$(RUN) psa ingest nbu --start $(shell python3 -c "import datetime as d;print(d.date.today()-d.timedelta(days=60))") --end $(TODAY)
+	$(RUN) psa backfill --source prozorro --start $(shell python3 -c "import datetime as d;print(d.date.today()-d.timedelta(days=$(DEMO_DAYS)))") --end $(TODAY) --max-tenders $(DEMO_MAX)
+	$(RUN) psa load duckdb
+	$(MAKE) dbt-deps dbt-build TARGET=dev
+	$(RUN) python scripts/mart_counts.py
+
+demo-offline: ## End-to-end on recorded fixtures (no network at all)
+	$(RUN) python scripts/build_fixture_bronze.py --data-dir data/ci
+	$(MAKE) dbt-deps dbt-build TARGET=ci
+	DUCKDB_PATH=data/ci/psa_ci.duckdb $(RUN) python scripts/mart_counts.py
+
+demo-local: demo ## Same as demo, without Airflow (kept for symmetry with the Airflow demo)
 
 ## ---------- dbt ----------
-.PHONY: dbt-deps dbt-build dbt-docs
+.PHONY: dbt-deps dbt-build dbt-ci dbt-docs sqlfluff
+DBT_ENV := DBT_DUCKDB_PATH=$(if $(filter ci,$(TARGET)),$(CURDIR)/data/ci/psa_ci.duckdb,$(CURDIR)/data/warehouse/psa.duckdb)
+
 dbt-deps: ## Install dbt packages
-	@echo "TODO phase 3"
+	cd $(DBT_DIR) && $(DBT) deps
 
 dbt-build: ## dbt build TARGET=dev|ci|prod|prod_md
-	@echo "TODO phase 3"
+	cd $(DBT_DIR) && $(DBT_ENV) $(DBT) build --target $(TARGET)
+
+dbt-ci: ## Fixture warehouse + snapshot replay + full dbt build with the SCD2 equivalence test
+	$(RUN) python scripts/build_fixture_bronze.py --data-dir data/ci --replay-snapshots
+	cd $(DBT_DIR) && DBT_DUCKDB_PATH=$(CURDIR)/data/ci/psa_ci.duckdb $(DBT) build --target ci --vars '{snapshot_replay: true}'
+
+sqlfluff: ## Lint dbt SQL (dbt templater, CI target)
+	mkdir -p data/ci
+	DBT_DUCKDB_PATH=$(CURDIR)/data/ci/psa_ci.duckdb $(RUN) sqlfluff lint dbt/models dbt/tests dbt/snapshots
 
 dbt-docs: ## Generate dbt docs
-	@echo "TODO phase 3"
+	cd $(DBT_DIR) && $(DBT_ENV) $(DBT) docs generate --target $(TARGET)
 
 ## ---------- Airflow ----------
 .PHONY: up down logs
