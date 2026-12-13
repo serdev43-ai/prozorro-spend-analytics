@@ -8,3 +8,8 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Project scaffold: uv-managed Python package `psa`, typer CLI, pydantic-settings config, structlog JSON logs.
 - Tooling: ruff, mypy (strict), pytest markers, pre-commit, GitHub Actions CI.
 - Docs skeleton, ADR template, versions record.
+- Prozorro ingestion: polite HTTP client (token bucket, tenacity retries honouring Retry-After, circuit breaker), change-feed walker with grace window, deterministic id sampling, detail fetcher with 404 handling.
+- NBU FX ingestion from the range endpoint with bronze-as-cache.
+- Bronze writer with union-then-truncate idempotency, atomic writes and per-partition manifests.
+- ODCS v3.2.0 data contracts, Pydantic mirror, schema-drift log and quarantine with threshold failure.
+- Run metrics in `data/ops/ingest_runs`, fault injection flags for failure drills.

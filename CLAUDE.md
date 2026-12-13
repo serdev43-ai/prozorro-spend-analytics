@@ -16,12 +16,21 @@ Batch ELT: Prozorro API + NBU FX → bronze Parquet (local) → raw (DuckDB dev/
 - `make setup` — uv sync + pre-commit install
 - `make lint` / `make fmt` / `make typecheck` / `make test` / `make test-live`
 - `psa --help` — CLI (ingest, load, backfill, bq-rehydrate, export-marts)
+- `psa ingest prozorro --start D --end D+1 [--sample-pct 2] [--max-tenders N]` / `psa ingest nbu --start --end`
+- `psa backfill --start --end [--source prozorro|nbu|all]`
+- `uv run python scripts/gen_contract.py data/bronze/prozorro/tenders > contracts/prozorro_tender.v1.yaml` (contract regeneration, review diff)
+- Fault drills: `FAULT_HTTP_429_RATE`, `FAULT_HTTP_500_RATE`, `FAULT_TIMEOUT_RATE`, `FAULT_DRIFT_RATE`, `FAULT_DUPLICATE_PAGES`, `FAULT_KILL_AFTER_N`
 
 ## Layout
 `src/psa/` package · `dags/` Airflow · `dbt/` dbt project · `contracts/` data contracts · `infra/terraform/` · `dashboard/` Evidence · `docs/` (ADRs in `docs/adr/`) · `tests/{unit,integration,fixtures}`
 
-## Verified facts (grow per phase)
-- 2026-12-13: Prozorro feed `GET /api/2.5/tenders?limit=&opt_fields=` works without key; `next_page.offset` looks like `<epoch>.<frac>.<n>.<hash>`; response sets a `SESSION` cookie (not `SERVER_ID`). Timestamps carry +02:00/+03:00 offsets.
-- 2026-12-13: NBU `statdirectory/exchange?valcode=USD&date=YYYYMMDD&json` returns `[{r030, txt, rate, cc, exchangedate, special}]`.
+## Verified facts (grow per phase; details in docs/sources.md)
+- Prozorro feed: offset accepts epoch float or ISO; `next_page.offset` = `<epoch>.<ms>.<n>.<hash>`; max limit 1000 (silently capped); ordered by server time, `dateModified` can lag ~1.4 s → walk with 2-min grace and filter by item `dateModified`. Head = empty `data` + `next_page`.
+- ~30k tender versions/day (29 757 on 2026-12-10). Full details ≈ 100 min/day at 5 rps → default deterministic sample `PROZORRO_SAMPLE_PCT` (ADR-0009).
+- `SESSION` cookie (not `SERVER_ID`); no rate-limit headers; detail 404 for unknown id.
+- `contracts[]` in tender docs has no `dateSigned`/`suppliers` → supplier via `awardID`, date via `contracts[].date`. `numberOfBids` absent. Classification scheme `ДК021`.
+- Supplier ids: UA-EDR 8 digits (legal entity) or 10 digits (individual entrepreneur, pseudonymise).
+- NBU range endpoint `NBU_Exchange/exchange_site?start&end&json` returns all ~45 currencies for every calendar day incl. weekends; use `rate_per_unit`.
 - Airflow 3.4.1 constraints pin httpx 0.28.1, pyarrow 25.0.1, tenacity 9.1.4 — keep project ranges compatible.
 - dbt-bigquery 1.12.5 requires tenacity < 9.2.
+- Reading bronze dirs with pyarrow: pass `partitioning=None` (files already carry the partition column).
