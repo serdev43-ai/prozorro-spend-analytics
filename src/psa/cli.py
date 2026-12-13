@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from datetime import date
+from pathlib import Path
 from typing import Annotated
 
 import typer
@@ -14,8 +15,12 @@ from psa.logging import configure_logging
 app = typer.Typer(help="Prozorro Spend Analytics pipeline CLI.", no_args_is_help=True)
 ingest_app = typer.Typer(help="Ingest a source into bronze.", no_args_is_help=True)
 load_app = typer.Typer(help="Load bronze partitions into a warehouse.", no_args_is_help=True)
+dq_app = typer.Typer(help="Data quality checks outside dbt.", no_args_is_help=True)
+ops_app = typer.Typer(help="Operational metadata.", no_args_is_help=True)
 app.add_typer(ingest_app, name="ingest")
 app.add_typer(load_app, name="load")
+app.add_typer(dq_app, name="dq")
+app.add_typer(ops_app, name="ops")
 
 StartOpt = Annotated[date, typer.Option("--start", formats=["%Y-%m-%d"], help="Inclusive UTC date")]
 EndOpt = Annotated[date, typer.Option("--end", formats=["%Y-%m-%d"], help="Exclusive UTC date")]
@@ -138,6 +143,57 @@ def backfill(
         for d0, d1 in iter_days(start, end):
             ws, we = day_bounds(d0, d1)
             _summary(run_prozorro(s, ws, we, max_tenders=max_tenders))
+
+
+@dq_app.command("reconcile")
+def dq_reconcile(
+    start: OptStart = None,
+    end: OptEnd = None,
+    run_id: RunIdOpt = None,
+) -> None:
+    """Compare bronze manifests with warehouse partitions; append results to ops.dq_results."""
+    from psa.dq.reconcile import reconcile
+    from psa.pipeline import new_run_id
+
+    results = reconcile(get_settings(), run_id or new_run_id(), start, end)
+    failed = [r for r in results if r.status == "fail"]
+    typer.echo(
+        json.dumps(
+            {
+                "checks": len(results),
+                "failed": len(failed),
+                "failures": [
+                    {
+                        "check": r.check_name,
+                        "table": r.table_name,
+                        "partition": r.partition_date.isoformat(),
+                        "expected": r.expected,
+                        "actual": r.actual,
+                        "detail": r.detail,
+                    }
+                    for r in failed[:20]
+                ],
+            },
+            indent=2,
+        )
+    )
+    if failed:
+        raise typer.Exit(code=1)
+
+
+@ops_app.command("ingest-dbt-artifacts")
+def ops_ingest_dbt_artifacts(
+    path: Annotated[Path, typer.Option(help="dbt run_results.json")] = Path(
+        "dbt/target/run_results.json"
+    ),
+) -> None:
+    """Append the last dbt invocation's node results to ops.dbt_runs."""
+    from psa.load.duckdb_loader import connect
+    from psa.ops.dbt_artifacts import ingest_run_results
+
+    with connect(get_settings().duckdb_path) as con:
+        n = ingest_run_results(con, path)
+    typer.echo(json.dumps({"rows": n, "path": str(path)}))
 
 
 @app.command("bq-rehydrate")

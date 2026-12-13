@@ -12,7 +12,7 @@ END       ?=
 TF_DIR    := infra/terraform
 COMPOSE   := docker compose
 
-.PHONY: help
+.PHONY: dq-demo-fail dq-reconcile dbt-unit help
 help: ## Show this help
 	@grep -hE '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
 
@@ -94,6 +94,15 @@ dbt-build: ## dbt build TARGET=dev|ci|prod|prod_md
 dbt-ci: ## Fixture warehouse + snapshot replay + full dbt build with the SCD2 equivalence test
 	$(RUN) python scripts/build_fixture_bronze.py --data-dir data/ci --replay-snapshots
 	cd $(DBT_DIR) && DBT_DUCKDB_PATH=$(CURDIR)/data/ci/psa_ci.duckdb $(DBT) build --target ci --vars '{snapshot_replay: true}'
+
+dq-demo-fail: ## Corrupt a copy of the CI warehouse; show that each planted defect is caught (needs dbt-ci)
+	$(RUN) python scripts/dq_demo_fail.py
+
+dq-reconcile: ## Bronze manifests vs DuckDB raw row counts -> ops.dq_results
+	$(RUN) psa dq reconcile
+
+dbt-unit: ## dbt unit tests only
+	cd $(DBT_DIR) && $(DBT_ENV) $(DBT) test --select test_type:unit --target $(TARGET)
 
 sqlfluff: ## Lint dbt SQL (dbt templater, CI target)
 	mkdir -p data/ci
