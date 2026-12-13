@@ -1,0 +1,70 @@
+version: 2
+
+unit_tests:
+  - name: hhi_matches_hand_computed_example
+    description: >
+      Division 33 in 2026: suppliers hold 60/30/10 % of active contract value, so
+      HHI = 3600 + 900 + 100 = 4600 (> 2500, highly concentrated). Division 45: four equal suppliers,
+      HHI = 4 x 25^2 = 2500, not above the threshold. Pending contracts and zero values are ignored.
+    model: agg_hhi_cpv_year
+    given:
+      - input: ref('fct_contracts')
+        rows:
+          - {signed_year_month: 202612, cpv_division: "33", supplier_key: a, contract_status: active, value_uah: 600}
+          - {signed_year_month: 202611, cpv_division: "33", supplier_key: b, contract_status: active, value_uah: 300}
+          - {signed_year_month: 202612, cpv_division: "33", supplier_key: c, contract_status: active, value_uah: 100}
+          - {signed_year_month: 202612, cpv_division: "33", supplier_key: d, contract_status: pending, value_uah: 5000}
+          - {signed_year_month: 202612, cpv_division: "45", supplier_key: a, contract_status: active, value_uah: 50}
+          - {signed_year_month: 202612, cpv_division: "45", supplier_key: b, contract_status: active, value_uah: 50}
+          - {signed_year_month: 202612, cpv_division: "45", supplier_key: c, contract_status: active, value_uah: 25}
+          - {signed_year_month: 202612, cpv_division: "45", supplier_key: c, contract_status: active, value_uah: 25}
+          - {signed_year_month: 202612, cpv_division: "45", supplier_key: e, contract_status: active, value_uah: 50}
+          - {signed_year_month: 202612, cpv_division: "45", supplier_key: f, contract_status: active, value_uah: 0}
+    expect:
+      rows:
+        - {year: 2026, cpv_division: "33", n_suppliers: 3, contracted_value_uah: 1000, hhi: 4600, top_supplier_share_pct: 60, is_highly_concentrated: true}
+        - {year: 2026, cpv_division: "45", n_suppliers: 4, contracted_value_uah: 200, hhi: 2500, top_supplier_share_pct: 25, is_highly_concentrated: false}
+
+  - name: savings_only_for_complete_tenders_with_expected_value_and_active_contract
+    description: >
+      t1 complete, expected 1000, active contract 900: savings 100 (10 %). t2 still tendering: none.
+      t3 reporting without expected value: none. t4 complete but only a pending contract: none.
+      t5 expected value net of VAT (1000), contract 1080 gross / 900 net: savings on the net basis, 100.
+    model: fct_tenders
+    given:
+      - input: ref('stg_prozorro__tenders')
+        rows:
+          - {tender_id: t1, status: complete, procurement_method_type: aboveThreshold, value_amount: 1000, value_currency: UAH, tender_date: "2026-12-07 09:00:00+00"}
+          - {tender_id: t2, status: active.tendering, procurement_method_type: aboveThreshold, value_amount: 1000, value_currency: UAH, tender_date: "2026-12-07 09:00:00+00"}
+          - {tender_id: t3, status: complete, procurement_method_type: reporting, tender_date: "2026-12-07 09:00:00+00"}
+          - {tender_id: t4, status: complete, procurement_method_type: aboveThreshold, value_amount: 1000, value_currency: UAH, tender_date: "2026-12-07 09:00:00+00"}
+          - {tender_id: t5, status: complete, procurement_method_type: aboveThreshold, value_amount: 1000, value_currency: UAH, value_vat_included: false, tender_date: "2026-12-07 09:00:00+00"}
+      - input: ref('int_contracts__fx')
+        rows:
+          - {tender_id: t1, contract_status: active, value_uah: 900}
+          - {tender_id: t2, contract_status: active, value_uah: 900}
+          - {tender_id: t3, contract_status: active, value_uah: 500}
+          - {tender_id: t4, contract_status: pending, value_uah: 900}
+          - {tender_id: t5, contract_status: active, value_uah: 1080, value_net_uah: 900}
+      - input: ref('int_fx__daily_asof')
+        rows:
+          - {date_day: "2026-12-07", currency_code: UAH, rate_uah: 1}
+      - input: ref('stg_prozorro__items')
+        rows: []
+      - input: ref('int_tenders__competition')
+        rows: []
+      - input: ref('stg_prozorro__awards')
+        rows: []
+      - input: ref('dim_buyer')
+        rows: []
+      - input: ref('region_aliases')
+        rows: []
+      - input: ref('procurement_methods')
+        rows: []
+    expect:
+      rows:
+        - {tender_id: t1, expected_value_uah: 1000, contracted_value_uah: 900, savings_uah: 100, savings_pct: 0.1}
+        - {tender_id: t2, expected_value_uah: 1000, contracted_value_uah: 900, savings_uah: null, savings_pct: null}
+        - {tender_id: t3, expected_value_uah: null, contracted_value_uah: 500, savings_uah: null, savings_pct: null}
+        - {tender_id: t4, expected_value_uah: 1000, contracted_value_uah: null, savings_uah: null, savings_pct: null}
+        - {tender_id: t5, expected_value_uah: 1000, contracted_value_uah: 1080, savings_uah: 100, savings_pct: 0.1}

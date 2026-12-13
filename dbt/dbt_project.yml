@@ -46,6 +46,10 @@ snapshots:
   prozorro_spend_analytics:
     +target_schema: snapshots
 
+# Severity policy (docs/data_quality.md): error blocks downstream models in `dbt build`; warn alerts only.
 data_tests:
   prozorro_spend_analytics:
     +store_failures: false
+    +severity: error
+    reconciliation:
+      +tags: ["reconciliation"]

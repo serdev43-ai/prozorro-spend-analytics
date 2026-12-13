@@ -1,0 +1,83 @@
+version: 2
+
+# dbt unit tests: hand-built inputs, hand-computed expectations. Run with
+# `dbt test --select test_type:unit` (no warehouse data needed beyond upstream schemas).
+unit_tests:
+  - name: scd2_buyer_versions_collapse_repeated_states
+    description: >
+      Consecutive versions with identical tracked attributes collapse into one SCD2 row; a change
+      opens a new row at its date_modified; returning to an earlier state is a new row too. The first
+      state is valid since 1900-01-01 so that as-of lookups for older events still resolve.
+    model: int_buyers__versions
+    given:
+      - input: ref('stg_prozorro__tender_versions')
+        rows:
+          - {tender_id: t1, date_modified: "2026-12-01 10:00:00+00", buyer_scheme: UA-EDR, buyer_id: "12345678", buyer_name: Hospital A, buyer_kind: general, buyer_region: Київська область}
+          - {tender_id: t2, date_modified: "2026-12-02 10:00:00+00", buyer_scheme: UA-EDR, buyer_id: "12345678", buyer_name: Hospital A, buyer_kind: general, buyer_region: Київська область}
+          - {tender_id: t1, date_modified: "2026-12-03 10:00:00+00", buyer_scheme: UA-EDR, buyer_id: "12345678", buyer_name: Hospital B, buyer_kind: general, buyer_region: Київська область}
+          - {tender_id: t3, date_modified: "2026-12-04 10:00:00+00", buyer_scheme: UA-EDR, buyer_id: "12345678", buyer_name: Hospital A, buyer_kind: general, buyer_region: Київська область}
+          - {tender_id: t4, date_modified: "2026-12-04 11:00:00+00", buyer_scheme: UA-EDR, buyer_id: "87654321", buyer_name: School, buyer_kind: other, buyer_region: Львівська область}
+    expect:
+      rows:
+        - {buyer_key: "UA-EDR:12345678", buyer_name: Hospital A, valid_from: "1900-01-01 00:00:00+00", first_observed_at: "2026-12-01 10:00:00+00"}
+        - {buyer_key: "UA-EDR:12345678", buyer_name: Hospital B, valid_from: "2026-12-03 10:00:00+00", first_observed_at: "2026-12-03 10:00:00+00"}
+        - {buyer_key: "UA-EDR:12345678", buyer_name: Hospital A, valid_from: "2026-12-04 10:00:00+00", first_observed_at: "2026-12-04 10:00:00+00"}
+        - {buyer_key: "UA-EDR:87654321", buyer_name: School, valid_from: "1900-01-01 00:00:00+00", first_observed_at: "2026-12-04 11:00:00+00"}
+
+  - name: fx_asof_carries_friday_rate_over_weekend
+    description: >
+      A day without a published rate uses the latest earlier rate (here Saturday and Sunday take
+      Friday's), flagged is_carried_forward. UAH is always 1.
+    model: int_fx__daily_asof
+    overrides:
+      vars:
+        date_spine_start: "2026-12-04"
+        date_spine_end: "2026-12-08"
+    given:
+      - input: ref('stg_nbu__fx_rates')
+        rows:
+          - {rate_date: "2026-12-04", currency_code: USD, rate_uah: 41.9}
+          - {rate_date: "2026-12-07", currency_code: USD, rate_uah: 42.1}
+    expect:
+      rows:
+        - {date_day: "2026-12-04", currency_code: USD, rate_uah: 41.9, rate_date_used: "2026-12-04", is_carried_forward: false}
+        - {date_day: "2026-12-05", currency_code: USD, rate_uah: 41.9, rate_date_used: "2026-12-04", is_carried_forward: true}
+        - {date_day: "2026-12-06", currency_code: USD, rate_uah: 41.9, rate_date_used: "2026-12-04", is_carried_forward: true}
+        - {date_day: "2026-12-07", currency_code: USD, rate_uah: 42.1, rate_date_used: "2026-12-07", is_carried_forward: false}
+        - {date_day: "2026-12-04", currency_code: UAH, rate_uah: 1, rate_date_used: "2026-12-04", is_carried_forward: false}
+        - {date_day: "2026-12-05", currency_code: UAH, rate_uah: 1, rate_date_used: "2026-12-05", is_carried_forward: false}
+        - {date_day: "2026-12-06", currency_code: UAH, rate_uah: 1, rate_date_used: "2026-12-06", is_carried_forward: false}
+        - {date_day: "2026-12-07", currency_code: UAH, rate_uah: 1, rate_date_used: "2026-12-07", is_carried_forward: false}
+
+  - name: single_bid_flag_per_lot
+    description: >
+      Only active/valid bids count. A lot with exactly one valid bid is single-bid; a tender without
+      lots is evaluated as one pseudo-lot; a tender with no published bids is not single-bid.
+    model: int_tenders__competition
+    given:
+      - input: ref('stg_prozorro__tenders')
+        rows:
+          - {tender_id: t1, procurement_method_type: aboveThreshold, status: complete}
+          - {tender_id: t2, procurement_method_type: aboveThreshold, status: complete}
+          - {tender_id: t3, procurement_method_type: reporting, status: complete}
+      - input: ref('procurement_methods')
+        rows:
+          - {procurement_method_type: aboveThreshold, is_competitive: true}
+          - {procurement_method_type: reporting, is_competitive: false}
+      - input: ref('stg_prozorro__lots')
+        rows:
+          - {tender_id: t2, lot_id: l1}
+          - {tender_id: t2, lot_id: l2}
+      - input: ref('stg_prozorro__bid_lots')
+        rows:
+          - {tender_id: t1, lot_key: __tender__, bid_id: b1, bid_status: active}
+          - {tender_id: t1, lot_key: __tender__, bid_id: b2, bid_status: unsuccessful}
+          - {tender_id: t2, lot_key: l1, bid_id: b3, bid_status: active}
+          - {tender_id: t2, lot_key: l1, bid_id: b4, bid_status: active}
+          - {tender_id: t2, lot_key: l2, bid_id: b3, bid_status: active}
+    expect:
+      rows:
+        - {tender_id: t1, lot_key: __tender__, n_valid_bids: 1, n_bids: 2, is_single_bid: true, is_competitive: true}
+        - {tender_id: t2, lot_key: l1, n_valid_bids: 2, n_bids: 2, is_single_bid: false, is_competitive: true}
+        - {tender_id: t2, lot_key: l2, n_valid_bids: 1, n_bids: 1, is_single_bid: true, is_competitive: true}
+        - {tender_id: t3, lot_key: __tender__, n_valid_bids: 0, n_bids: 0, is_single_bid: false, is_competitive: false}
