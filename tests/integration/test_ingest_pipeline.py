@@ -155,3 +155,39 @@ def test_nbu_ingest_from_fixture_and_cache(settings: Settings) -> None:
     t = read_dir(settings.bronze_dir / "nbu" / "fx_rates")
     usd = [r for r in t if r["currency_code"] == "USD" and r["rate_date"] == date(2026, 12, 6)][0]
     assert str(usd["rate_uah"]).startswith("45.")
+
+
+def test_http_storm_is_survived_with_identical_bronze(
+    settings: Settings, fake: FakeProzorro, tmp_path: Path
+) -> None:
+    """Drill a: 429/5xx/timeouts on ~35 % of requests → retries, and the same bronze content."""
+    storm = ProzorroClient(
+        "https://api.test/api/2.5",
+        rps=1000,
+        user_agent="t",
+        transport=fake.transport(),
+        sleep=lambda s: None,
+        faults=FaultConfig(http_429_rate=0.15, http_500_rate=0.1, timeout_rate=0.1, seed=11),
+        max_retries=8,
+        breaker_threshold=50,
+    )
+    res = ingest_prozorro(settings, D0, D1, run_id="storm", client=storm)
+    assert res.run.http_retries > 0
+    clean = Settings(_env_file=None, data_dir=tmp_path / "clean", prozorro_sample_pct=100)
+    ingest_prozorro(clean, D0, D1, run_id="storm", client=client(fake))
+    # File bytes differ only by _ingested_at; content and payload hashes must match.
+    cols = ["tender_id", "date_modified", "_payload_sha256", "_http_status"]
+    got = read_dir(settings.bronze_dir / "prozorro" / "tenders", cols)
+    want = read_dir(clean.bronze_dir / "prozorro" / "tenders", cols)
+    assert sorted(map(str, got)) == sorted(map(str, want))
+
+
+def test_duplicate_pages_do_not_duplicate_rows(
+    settings: Settings, fake: FakeProzorro, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Drill e: every feed page served twice → one row per (tender_id, date_modified)."""
+    monkeypatch.setenv("FAULT_DUPLICATE_PAGES", "1")
+    ingest_prozorro(settings, D0, D1, client=client(fake))
+    rows = read_dir(settings.bronze_dir / "prozorro" / "tenders", ["tender_id", "date_modified"])
+    keys = [(r["tender_id"], r["date_modified"]) for r in rows]
+    assert len(keys) == len(set(keys)) == len(fake.tenders)
