@@ -5,6 +5,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 ## [Unreleased]
 
 ### Fixed
+- Data contracts ship inside the wheel (`psa/_contracts`), so an installed `psa` validates without the repo.
 - Savings compare expected and contract values on the same VAT basis (ADR-0010).
 
 ### Changed
@@ -28,3 +29,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Data quality: 126 dbt data tests and 5 unit tests, severity policy, reconciliation tests,
   `psa dq reconcile` (→ `ops.dq_results`), `psa ops ingest-dbt-artifacts` (→ `ops.dbt_runs`),
   `make dq-demo-fail` in CI.
+- Airflow 3.4.1 orchestration (ADR-0008): docker compose (LocalExecutor, Postgres), custom image with
+  `psa` and a separate dbt venv, `prozorro_ingest` / `nbu_fx_ingest` with daily data intervals and
+  catchup, asset-triggered `warehouse_load` and `dbt_build`, pools for API politeness and the DuckDB
+  writer, Telegram alerts that fall back to a log line, DAG integrity tests built into the image in CI.
