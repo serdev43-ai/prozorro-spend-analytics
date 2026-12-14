@@ -5,6 +5,9 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 ## [Unreleased]
 
 ### Fixed
+- `warehouse_load.reconcile` checks only the partitions its load considered; during a backfill it
+  failed on days published after the load (ADR-0008).
+- Prod dbt targets refuse to compile without a secret `PII_SALT` of at least 32 characters.
 - Data contracts ship inside the wheel (`psa/_contracts`), so an installed `psa` validates without the repo.
 - Savings compare expected and contract values on the same VAT basis (ADR-0010).
 
@@ -38,5 +41,10 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
   transient errors, whole-table fallback mode (ADR-0003, ADR-0005).
 - Terraform for BigQuery datasets, a least-privilege loader service account and GitHub OIDC
   Workload Identity Federation; offline checks (fmt, validate, tflint, trivy) in CI.
+- Pipeline health marts (`ops_ingest_runs_daily`, `ops_dbt_test_trend`, `ops_freshness`) and a
+  freshness alert task; fault-injection drills (`scripts/faults.py`), runbook.
+- `agg_supplier_cpv_year` for the concentration drill-down, reconciled with `agg_hhi_cpv_year`.
+- `psa export-marts` with privacy and size guards, and an Evidence dashboard (10 pages) on the export,
+  published to GitHub Pages (ADR-0012); spot checks in `docs/dashboard.md`.
 - `make dbt-guard`: fails CI if the prod manifest has incremental models, snapshots or DML.
 - `prod-dbt.yml`: manual or nightly `dbt build --target prod` with keyless auth.
