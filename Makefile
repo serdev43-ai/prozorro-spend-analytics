@@ -12,7 +12,7 @@ END       ?=
 TF_DIR    := infra/terraform
 COMPOSE   := docker compose
 
-.PHONY: dq-demo-fail dq-reconcile dbt-unit help
+.PHONY: dq-demo-fail dq-reconcile dbt-unit dbt-guard help
 help: ## Show this help
 	@grep -hE '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
 
@@ -55,11 +55,15 @@ backfill: ## Backfill START=YYYY-MM-DD END=YYYY-MM-DD (CLI path, no Airflow; see
 load-duckdb: ## Load bronze into DuckDB raw (all partitions)
 	$(RUN) psa load duckdb
 
-load-bq: ## Load bronze into BigQuery raw
-	@echo "TODO phase 6"
+load-bq: ## Load changed bronze partitions into BigQuery raw (load jobs, WRITE_TRUNCATE)
+	$(RUN) psa load bigquery --changed-only
 
-bq-rehydrate: ## Reload BigQuery raw START= END= from bronze
-	@echo "TODO phase 6"
+bq-rehydrate: ## Reload BigQuery raw from bronze [START= END=] (after Sandbox expiration)
+	$(RUN) psa bq-rehydrate $(if $(START),--start $(START)) $(if $(END),--end $(END))
+
+dbt-guard: ## Fail if any dbt node would run DML on BigQuery (parses the prod target offline)
+	cd dbt && GCP_PROJECT_ID=$${GCP_PROJECT_ID:-guard-check} $(RUN) dbt parse --target prod --target-path target_prod -q
+	$(RUN) python scripts/check_bq_materializations.py dbt/target_prod/manifest.json
 
 export-marts: ## Export aggregate marts to dashboard/data
 	@echo "TODO phase 8"
@@ -154,15 +158,40 @@ trigger-range: ## Manual prozorro_ingest run for a range via params START=.. END
 comma := ,
 
 ## ---------- Terraform ----------
-.PHONY: tf-init tf-plan tf-apply
-tf-init: ## terraform init
-	@echo "TODO phase 6"
+# Terraform and linters run from pinned images: nothing to install on the host. Plan/apply read the
+# Application Default Credentials created by `gcloud auth application-default login`.
+TF_IMAGE     := hashicorp/terraform:1.17.3
+TFLINT_IMAGE := ghcr.io/terraform-linters/tflint:v0.66.0
+TRIVY_IMAGE  := aquasec/trivy:0.77.0
+TF_ABS       := $(CURDIR)/$(TF_DIR)
+GCLOUD_DIR   ?= $(HOME)/.config/gcloud
+TF           := docker run --rm -v $(TF_ABS):/w -w /w $(TF_IMAGE)
+TF_AUTH      := docker run --rm -it -v $(TF_ABS):/w -w /w -v $(GCLOUD_DIR):/root/.config/gcloud:ro $(TF_IMAGE)
+.PHONY: tf-init tf-plan tf-apply tf-check tf-fmt tf-validate tf-lint tf-scan
+tf-fmt: ## terraform fmt
+	$(TF) fmt -recursive
 
-tf-plan: ## terraform plan
-	@echo "TODO phase 6"
+tf-validate: ## terraform fmt -check + validate (no credentials)
+	$(TF) init -backend=false -input=false >/dev/null
+	$(TF) fmt -check -recursive
+	$(TF) validate
 
-tf-apply: ## terraform apply (asks for confirmation)
-	@echo "TODO phase 6"
+tf-lint: ## tflint with the terraform and google rulesets
+	docker run --rm -v $(TF_ABS):/data -w /data --entrypoint sh $(TFLINT_IMAGE) -c "tflint --init && tflint --format compact"
+
+tf-scan: ## trivy misconfiguration scan of the Terraform code
+	docker run --rm -v $(TF_ABS):/src $(TRIVY_IMAGE) config --quiet --exit-code 1 /src
+
+tf-check: tf-validate tf-lint tf-scan ## All offline Terraform checks (CI)
+
+tf-init: ## terraform init with local state (needs ADC)
+	$(TF_AUTH) init -input=false
+
+tf-plan: ## terraform plan -out=tfplan (needs infra/terraform/terraform.tfvars and ADC)
+	$(TF_AUTH) plan -input=false -out=tfplan
+
+tf-apply: ## terraform apply of the saved plan (owner runs it)
+	$(TF_AUTH) apply tfplan
 
 ## ---------- Dashboard ----------
 .PHONY: dashboard-dev

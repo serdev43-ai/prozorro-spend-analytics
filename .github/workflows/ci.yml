@@ -71,3 +71,26 @@ jobs:
         run: docker build -f docker/airflow/Dockerfile -t prozorro-spend-analytics/airflow:3.4.1 .
       - name: DAG integrity tests inside the image
         run: make test-dags
+
+  dbt-bigquery-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --all-extras --frozen
+      - run: make dbt-deps
+      - name: No incremental models, snapshots or DML on the BigQuery Sandbox target
+        run: make dbt-guard
+
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fmt + validate (no credentials)
+        run: make tf-validate
+      - name: tflint (terraform + google rulesets)
+        run: make tf-lint
+      - name: trivy config scan
+        run: make tf-scan

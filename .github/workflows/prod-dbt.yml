@@ -1,0 +1,51 @@
+# dbt build against BigQuery Sandbox. Ingestion and loading stay on the owner's machine (Airflow):
+# the Prozorro feed walk is long-running and bronze lives locally (docs/architecture.md).
+name: prod-dbt
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 6 * * *" # after the local nightly load; does nothing until the variables are set
+
+concurrency:
+  group: prod-dbt
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write # OIDC token for Workload Identity Federation, no JSON key
+
+jobs:
+  dbt-build:
+    if: vars.GCP_PROJECT_ID != ''
+    runs-on: ubuntu-latest
+    env:
+      GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      BQ_LOCATION: ${{ vars.BQ_LOCATION || 'EU' }}
+      DBT_TARGET: prod
+      DBT_BQ_METHOD: oauth # ADC written by google-github-actions/auth
+      PII_SALT: ${{ secrets.PII_SALT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_LOADER_SA }}
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --all-extras --frozen
+      - run: make dbt-deps
+      - name: Guard (no DML on the Sandbox)
+        run: make dbt-guard
+      - run: make dbt-build TARGET=prod
+      - run: cd dbt && uv run dbt docs generate --target prod
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dbt-prod-artifacts
+          path: |
+            dbt/target/manifest.json
+            dbt/target/run_results.json
+            dbt/target/catalog.json
+            dbt/target/index.html
