@@ -137,3 +137,20 @@ def test_ingest_run_results_is_idempotent(tmp_path: Path) -> None:
             "select status, failures from ops.dbt_runs order by unique_id"
         ).fetchall()
     assert rows == [("success", None), ("fail", 3)]
+
+
+def test_reconcile_scope_ignores_partitions_published_after_the_load(loaded: Settings) -> None:
+    """Observed in an Airflow backfill: bronze for a new day landed between load and reconcile."""
+    import shutil
+
+    root = loaded.bronze_dir / "prozorro" / "tenders"
+    considered = {
+        "raw.prozorro_tenders": {
+            datetime.strptime(p.name.split("=")[1], "%Y-%m-%d").date() for p in root.iterdir()
+        }
+    }
+    late = root / "modified_date=2026-12-20"
+    shutil.copytree(sorted(root.iterdir())[0], late)  # a partition the load never saw
+    assert failures(reconcile(loaded, "unscoped"))  # whole-bronze check flags it
+    scoped = reconcile(loaded, "scoped", partitions=considered)
+    assert scoped and not failures(scoped)

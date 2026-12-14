@@ -41,14 +41,18 @@ def warehouse_load() -> None:
             raise AirflowSkipException("duckdb not in WAREHOUSE_TARGETS")
         res = load_range(get_settings(), changed_only=True)
         loaded = [r for r in res if not r.skipped]
+        considered: dict[str, list[str]] = {}
+        for r in res:
+            considered.setdefault(r.table, []).append(r.partition.isoformat())
         return {
             "partitions_loaded": len(loaded),
             "partitions_skipped": len(res) - len(loaded),
             "rows": sum(r.rows for r in loaded),
+            "considered": considered,
         }
 
     @task(pool="duckdb_writer", outlets=[WAREHOUSE_RAW])
-    def reconcile(**context: Any) -> dict[str, Any]:
+    def reconcile(load: dict[str, Any], **context: Any) -> dict[str, Any]:
         from airflow.exceptions import AirflowSkipException
 
         from psa.config import get_settings
@@ -57,7 +61,12 @@ def warehouse_load() -> None:
 
         if "duckdb" not in TARGETS:
             raise AirflowSkipException("duckdb not in WAREHOUSE_TARGETS")
-        results = run_reconcile(get_settings(), context["run_id"])
+        from datetime import date
+
+        # Only partitions this run's load considered: the backfill keeps publishing new bronze
+        # days while a load runs, and those are reconciled by the run their asset event triggers.
+        scope = {t: {date.fromisoformat(d) for d in ds} for t, ds in load["considered"].items()}
+        results = run_reconcile(get_settings(), context["run_id"], partitions=scope)
         failed = [
             f"{r.check_name} {r.table_name} {r.partition_date}"
             for r in results
@@ -81,7 +90,7 @@ def warehouse_load() -> None:
         res = load_range(get_settings(), changed_only=True, run_id=get_current_context()["run_id"])
         return {"partitions_loaded": sum(1 for r in res if not r.skipped)}
 
-    load_duckdb() >> reconcile()
+    reconcile(load_duckdb())
     load_bigquery()
 
 
