@@ -33,3 +33,10 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
   `psa` and a separate dbt venv, `prozorro_ingest` / `nbu_fx_ingest` with daily data intervals and
   catchup, asset-triggered `warehouse_load` and `dbt_build`, pools for API politeness and the DuckDB
   writer, Telegram alerts that fall back to a log line, DAG integrity tests built into the image in CI.
+- BigQuery loader (`psa load bigquery`, `psa bq-rehydrate`): load jobs only, per-partition
+  `table$<day_num>` WRITE_TRUNCATE on integer-range tables, explicit schema, job labels, retries on
+  transient errors, whole-table fallback mode (ADR-0003, ADR-0005).
+- Terraform for BigQuery datasets, a least-privilege loader service account and GitHub OIDC
+  Workload Identity Federation; offline checks (fmt, validate, tflint, trivy) in CI.
+- `make dbt-guard`: fails CI if the prod manifest has incremental models, snapshots or DML.
+- `prod-dbt.yml`: manual or nightly `dbt build --target prod` with keyless auth.
