@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -44,6 +45,8 @@ class Settings(BaseSettings):
     bq_raw_dataset: str = "raw"
     bq_ops_dataset: str = "ops"
     bq_marts_dataset: str = "marts"
+    # partition: load job per partition into table$<day_num>; table: whole-table truncate fallback.
+    bq_load_mode: Literal["partition", "table"] = "partition"
     google_application_credentials: str | None = None
     motherduck_token: str | None = None
 

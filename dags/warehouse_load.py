@@ -67,16 +67,18 @@ def warehouse_load() -> None:
             raise WindowCheckFailed(f"{len(failed)} reconciliation failures: {failed[:5]}")
         return {"checks": len(results), "failed": 0}
 
-    @task
+    # The BigQuery load ledger lives in the local DuckDB file, hence the same pool.
+    @task(pool="duckdb_writer")
     def load_bigquery() -> dict[str, Any]:
         from airflow.exceptions import AirflowSkipException
+        from airflow.sdk import get_current_context
 
         if "bigquery" not in TARGETS:
             raise AirflowSkipException("bigquery not in WAREHOUSE_TARGETS")
         from psa.config import get_settings
         from psa.load.bigquery_loader import load_range
 
-        res = load_range(get_settings(), changed_only=True)
+        res = load_range(get_settings(), changed_only=True, run_id=get_current_context()["run_id"])
         return {"partitions_loaded": sum(1 for r in res if not r.skipped)}
 
     load_duckdb() >> reconcile()
