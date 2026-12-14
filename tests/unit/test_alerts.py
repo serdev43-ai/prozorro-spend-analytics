@@ -4,7 +4,7 @@ import httpx
 import pytest
 
 from psa.config import Settings
-from psa.ops.alerts import TaskFailure, render_success, send
+from psa.ops.alerts import TaskFailure, render_freshness, render_success, send
 
 pytestmark = pytest.mark.unit
 
@@ -55,3 +55,23 @@ def test_telegram_error_does_not_raise() -> None:
     s = Settings(_env_file=None, telegram_bot_token="123:abc", telegram_chat_id="42")
     t = httpx.MockTransport(lambda r: httpx.Response(401, json={"ok": False}))
     assert send(s, "x", transport=t) is False
+
+
+def test_freshness_alert_only_for_late_tables() -> None:
+    ok = {
+        "table_name": "raw.nbu_fx_rates",
+        "freshness_status": "ok",
+        "pipeline_lag_h": 3.0,
+        "data_lag_h": 20.0,
+        "warn_after_h": 50,
+        "error_after_h": 74,
+    }
+    assert render_freshness([ok]) is None
+    late = {**ok, "table_name": "raw.prozorro_tenders", "freshness_status": "error"}
+    late.update(pipeline_lag_h=51.25, warn_after_h=26, error_after_h=50)
+    text = render_freshness([ok, late])
+    assert text is not None
+    assert text.startswith("🔴") and "raw.prozorro_tenders" in text and "51.2 h" in text
+    assert "raw.nbu_fx_rates" not in text
+    empty = {**late, "pipeline_lag_h": None, "data_lag_h": None, "freshness_status": "warn"}
+    assert "no data" in (render_freshness([empty]) or "")

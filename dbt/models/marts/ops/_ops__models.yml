@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: ops_ingest_runs_daily
+    description: Ingestion health per source and window day (runs, rows, retries, 404s, quarantine, latest status).
+    config:
+      meta: {grain: "source, window_date", owner: data-engineering}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [source, window_date]
+    columns:
+      - name: latest_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [success, failed, running]
+  - name: ops_dbt_test_trend
+    description: Test outcomes per dbt invocation (DuckDB targets; from ops.dbt_runs).
+    config:
+      meta: {grain: "invocation_id", owner: data-engineering}
+    columns:
+      - name: invocation_id
+        data_tests: [unique, not_null]
+  - name: ops_freshness
+    description: Data and pipeline lag per raw table at build time, with ok/warn/error status.
+    config:
+      meta: {grain: "table_name", owner: data-engineering}
+    columns:
+      - name: table_name
+        data_tests: [unique, not_null]
+      - name: freshness_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [ok, warn, error]

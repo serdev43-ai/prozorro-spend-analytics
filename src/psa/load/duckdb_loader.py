@@ -20,6 +20,7 @@ from psa.bronze.layout import list_partitions, partition_dir, table_dir
 from psa.bronze.manifest import read_manifest
 from psa.config import Settings
 from psa.logging import get_logger
+from psa.ops.dbt_artifacts import DBT_RUNS_DDL
 from psa.ops.metrics import DRIFT_SCHEMA, INGEST_RUNS_SCHEMA
 from psa.sources.prozorro.project import RAW_COLUMNS
 
@@ -75,6 +76,8 @@ def connect(path: Path) -> duckdb.DuckDBPyConnection:
         )
         """
     )
+    # Present (possibly empty) in every warehouse, so dbt sources over it always resolve.
+    con.execute(DBT_RUNS_DDL)
     return con
 
 

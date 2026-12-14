@@ -7,8 +7,9 @@ callbacks in dags/_common.py turn a task context into the plain fields used here
 from __future__ import annotations
 
 import html
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from typing import Any
 
 import httpx
 
@@ -50,6 +51,25 @@ def render_success(dag_id: str, run_id: str, counts: Mapping[str, int]) -> str:
         f"🟢 <b>{html.escape(dag_id)}</b> succeeded\nrun: <code>{html.escape(run_id)}</code>\n"
         f"<pre>{rows}</pre>"
     )
+
+
+def render_freshness(rows: Sequence[Mapping[str, Any]]) -> str | None:
+    """Message for tables whose freshness status is not `ok` (rows of marts.ops_freshness)."""
+    stale = [r for r in rows if r["freshness_status"] != "ok"]
+    if not stale:
+        return None
+    icon = "🔴" if any(r["freshness_status"] == "error" for r in stale) else "🟠"
+    lines = [f"{icon} <b>freshness</b>: {len(stale)} table(s) late"]
+    for r in stale:
+        lag = r["pipeline_lag_h"]
+        lag_txt = "no data" if lag is None else f"{lag:.1f} h since last ingestion"
+        data_lag = r.get("data_lag_h")
+        data_txt = "" if data_lag is None else f", newest record {data_lag:.1f} h old"
+        lines.append(
+            f"{html.escape(str(r['table_name']))}: <b>{r['freshness_status']}</b>, {lag_txt}"
+            f"{data_txt} (warn {r['warn_after_h']} h, error {r['error_after_h']} h)"
+        )
+    return "\n".join(lines)
 
 
 def send(settings: Settings, text: str, *, transport: httpx.BaseTransport | None = None) -> bool:

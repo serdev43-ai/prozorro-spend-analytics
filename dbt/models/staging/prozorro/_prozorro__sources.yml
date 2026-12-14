@@ -45,3 +45,5 @@ sources:
     tables:
       - name: ingest_runs
         description: One row per ingestion run/window with counters and status.
+      - name: dbt_runs
+        description: One row per executed dbt node per invocation (psa ops ingest-dbt-artifacts; DuckDB only).
