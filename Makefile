@@ -48,7 +48,7 @@ ingest: ## Ingest yesterday (UTC) for prozorro + nbu
 	$(RUN) psa ingest nbu --start $(YESTERDAY) --end $(TODAY)
 	$(RUN) psa ingest prozorro --start $(YESTERDAY) --end $(TODAY)
 
-backfill: ## Backfill START=YYYY-MM-DD END=YYYY-MM-DD (CLI path, no Airflow)
+backfill: ## Backfill START=YYYY-MM-DD END=YYYY-MM-DD (CLI path, no Airflow; see airflow-backfill)
 	@test -n "$(START)" -a -n "$(END)" || (echo "usage: make backfill START=YYYY-MM-DD END=YYYY-MM-DD"; exit 1)
 	$(RUN) psa backfill --start $(START) --end $(END)
 
@@ -113,14 +113,45 @@ dbt-docs: ## Generate dbt docs
 
 ## ---------- Airflow ----------
 .PHONY: up down logs
-up: ## Build and start Airflow (Docker Compose)
-	@echo "TODO phase 5"
+AIRFLOW_UID ?= $(shell id -u)
+COMPOSE := AIRFLOW_UID=$(AIRFLOW_UID) docker compose
+AIRFLOW_IMAGE := prozorro-spend-analytics/airflow:3.4.1
+# Airflow's --to-date is inclusive (logical dates); END stays exclusive like everywhere else here.
+END_INCL = $(shell python3 -c "import datetime as d;print(d.date.fromisoformat('$(END)')-d.timedelta(days=1))")
 
-down: ## Stop Airflow
-	@echo "TODO phase 5"
+image: ## Build the Airflow image (Airflow 3.4.1 + psa + dbt venv)
+	$(COMPOSE) build
+
+up: ## Build and start Airflow (UI on http://localhost:8080, airflow/airflow)
+	mkdir -p data/airflow/logs data/warehouse
+	$(COMPOSE) up -d --build --wait
+	$(COMPOSE) exec airflow-scheduler airflow dags list --output plain
+
+down: ## Stop Airflow (keeps the metadata DB volume)
+	$(COMPOSE) down
 
 logs: ## Tail Airflow logs
-	@echo "TODO phase 5"
+	$(COMPOSE) logs -f --tail=100
+
+test-dags: ## DAG integrity tests inside the Airflow image
+	docker run --rm -e PYTHONDONTWRITEBYTECODE=1 -e AIRFLOW__CORE__DAGS_FOLDER=/opt/airflow/project/dags \
+	  -e AIRFLOW__CORE__LOAD_EXAMPLES=false -v $(CURDIR):/opt/airflow/project:ro -w /opt/airflow/project \
+	  --entrypoint bash $(AIRFLOW_IMAGE) -c "pip install -q --disable-pip-version-check pytest==9.2.0 && python -m pytest -p no:cacheprovider -q tests/dags"
+
+unpause: ## Unpause all project DAGs (catchup starts from PSA_DAG_START_DATE)
+	for d in prozorro_ingest nbu_fx_ingest warehouse_load dbt_build; do $(COMPOSE) exec airflow-scheduler airflow dags unpause $$d; done
+
+airflow-backfill: ## Airflow backfill START=YYYY-MM-DD END=YYYY-MM-DD (END exclusive) for both ingestion DAGs
+	@test -n "$(START)" -a -n "$(END)" || (echo "usage: make airflow-backfill START=YYYY-MM-DD END=YYYY-MM-DD"; exit 1)
+	for d in nbu_fx_ingest prozorro_ingest; do $(COMPOSE) exec airflow-scheduler airflow backfill create --dag-id $$d \
+	  --from-date $(START) --to-date $(END_INCL) --reprocess-behavior completed; done
+
+trigger-range: ## Manual prozorro_ingest run for a range via params START=.. END=.. [MAX=N]
+	@test -n "$(START)" -a -n "$(END)" || (echo "usage: make trigger-range START=YYYY-MM-DD END=YYYY-MM-DD"; exit 1)
+	$(COMPOSE) exec airflow-scheduler airflow dags trigger prozorro_ingest \
+	  --conf '{"start": "$(START)", "end": "$(END)"$(if $(MAX),$(comma) "max_tenders": $(MAX),)}'
+
+comma := ,
 
 ## ---------- Terraform ----------
 .PHONY: tf-init tf-plan tf-apply

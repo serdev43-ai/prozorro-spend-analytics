@@ -11,7 +11,10 @@ from typing import Any
 import yaml
 
 MAX_DEPTH = 3
-CONTRACTS_DIR = Path(__file__).resolve().parents[3] / "contracts"
+_REPO_CONTRACTS = Path(__file__).resolve().parents[3] / "contracts"
+_PACKAGED_CONTRACTS = Path(__file__).resolve().parents[1] / "_contracts"
+# Editable/dev install reads the repo's contracts/; an installed wheel reads its packaged copy.
+CONTRACTS_DIR = _REPO_CONTRACTS if _REPO_CONTRACTS.is_dir() else _PACKAGED_CONTRACTS
 
 # JSON value -> ODCS logical type
 _JSON_TYPES = {

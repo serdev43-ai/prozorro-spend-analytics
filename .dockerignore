@@ -1,0 +1,7 @@
+# Only pyproject.toml, README.md, src/ and contracts/ are copied into the image.
+*
+!pyproject.toml
+!README.md
+!src/
+!contracts/
+src/**/__pycache__
