@@ -1,0 +1,6 @@
+# Parquet exported by `psa export-marts` (paths are relative to dashboard/).
+# A BigQuery source can replace it in CI; see README "Dashboard".
+name: psa
+type: duckdb
+options:
+  filename: ":memory:"

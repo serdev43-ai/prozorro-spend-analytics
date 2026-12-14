@@ -66,8 +66,8 @@ dbt-guard: ## Fail if any dbt node would run DML on BigQuery (parses the prod ta
 	cd dbt && GCP_PROJECT_ID=$${GCP_PROJECT_ID:-guard-check} PII_SALT=$${PII_SALT:-parse-only-placeholder-salt-0123456789abcdef} $(RUN) dbt parse --target prod --target-path target_prod -q
 	$(RUN) python scripts/check_bq_materializations.py dbt/target_prod/manifest.json
 
-export-marts: ## Export aggregate marts to dashboard/data
-	@echo "TODO phase 8"
+export-marts: ## Export aggregate + ops marts to dashboard/data (privacy and size guards)
+	$(RUN) psa export-marts
 
 DEMO_DAYS ?= 2
 DEMO_MAX  ?= 200
@@ -195,9 +195,20 @@ tf-apply: ## terraform apply of the saved plan (owner runs it)
 	$(TF_AUTH) apply tfplan
 
 ## ---------- Dashboard ----------
-.PHONY: dashboard-dev
-dashboard-dev: ## Run Evidence dev server
-	@echo "TODO phase 8"
+# Legacy open-source Evidence 40.1.8 pinned through the template's lockfile (ADR-0012).
+EVIDENCE := cd dashboard && export SEND_ANONYMOUS_USAGE_STATS=no &&
+.PHONY: dashboard-install dashboard-dev dashboard-build dashboard-screenshots
+dashboard-install: ## npm ci for the dashboard (exact lockfile)
+	$(EVIDENCE) npm ci
+
+dashboard-dev: ## Evidence dev server on the exported Parquet (run export-marts first)
+	$(EVIDENCE) npm run sources && npm run dev
+
+dashboard-build: ## Static build into dashboard/build (fails on any query error)
+	$(EVIDENCE) npm run sources:strict && npm run build:strict
+
+dashboard-screenshots: ## PNG of every page into docs/img/ (needs dashboard-build)
+	uv run --with playwright python scripts/screenshot_dashboard.py
 
 ## ---------- Housekeeping ----------
 .PHONY: clean
