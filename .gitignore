@@ -54,3 +54,7 @@ dashboard/.svelte-kit/
 .DS_Store
 .idea/
 .vscode/
+
+# Terraform plan files and dbt guard output
+infra/terraform/tfplan
+dbt/target_prod/
