@@ -50,6 +50,10 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/psa"]
 
+[tool.hatch.build.targets.wheel.force-include]
+# Contracts ship inside the wheel so an installed `psa` (Airflow image) validates without the repo.
+"contracts" = "psa/_contracts"
+
 [tool.uv]
 default-groups = ["dev", "dbt"]
 # Dev/CI run on macOS and Linux only; skipping Windows keeps the lock smaller.
@@ -64,6 +68,10 @@ src = ["src", "tests"]
 select = ["E", "F", "I", "B", "UP", "SIM", "PLE", "PLW", "PLC"]
 # Lazy imports in the CLI keep `psa --help` fast.
 ignore = ["PLC0415"]
+
+[tool.ruff.lint.isort]
+# dags/ import `_common` (Airflow puts the dags folder on sys.path) and `psa`.
+known-first-party = ["psa", "_common"]
 
 [tool.mypy]
 python_version = "3.12"
@@ -82,6 +90,7 @@ markers = [
   "unit: fast tests without network or warehouse",
   "integration: end-to-end on fixtures (DuckDB, dbt)",
   "live: hits real public APIs; skipped unless RUN_LIVE=1",
+  "dags: Airflow DAG integrity; skipped unless Airflow is installed (run via make test-dags)",
 ]
 
 [tool.coverage.run]
