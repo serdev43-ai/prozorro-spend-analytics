@@ -20,8 +20,10 @@ select
     s.is_individual,
     v.n_contracts,
     v.value_uah,
-    cast(100.0 * v.value_uah / sum(v.value_uah) over (partition by v.year, v.cpv_division)
-        as {{ type_double() }}) as share_pct,
+    cast(
+        100.0 * v.value_uah / sum(v.value_uah) over (partition by v.year, v.cpv_division)
+        as {{ type_double() }}
+    ) as share_pct,
     rank() over (partition by v.year, v.cpv_division order by v.value_uah desc) as rank_in_division
 from supplier_value as v
 left join {{ ref('dim_supplier') }} as s on v.supplier_key = s.supplier_key and s.is_current
