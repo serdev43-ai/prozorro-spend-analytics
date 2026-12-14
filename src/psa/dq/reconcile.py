@@ -8,6 +8,7 @@ partition whose bronze source was removed. Results are appended to `ops.dq_resul
 
 from __future__ import annotations
 
+from collections.abc import Collection, Mapping
 from dataclasses import asdict, dataclass
 from datetime import UTC, date, datetime
 
@@ -77,6 +78,7 @@ def reconcile_table(
     run_id: str,
     start: date | None,
     end: date | None,
+    partitions: Collection[date] | None = None,
 ) -> list[DqResult]:
     now = datetime.now(UTC)
     root = table_dir(settings.bronze_dir, t.source, t.bronze_table)
@@ -84,6 +86,7 @@ def reconcile_table(
         d
         for d in list_partitions(root, t.partition_col)
         if not ((start and d < start) or (end and d >= end))
+        and (partitions is None or d in partitions)
     ]
     warehouse = _warehouse_counts(con, t, start, end)
     ledger = _ledger(con, t)
@@ -125,12 +128,20 @@ def reconcile_table(
 
 
 def reconcile(
-    settings: Settings, run_id: str, start: date | None = None, end: date | None = None
+    settings: Settings,
+    run_id: str,
+    start: date | None = None,
+    end: date | None = None,
+    partitions: Mapping[str, Collection[date]] | None = None,
 ) -> list[DqResult]:
+    """Reconcile bronze with raw. `partitions` (warehouse table → dates) limits the bronze side to
+    what a load actually considered: ingestion may publish new partitions while a load runs
+    (observed during an Airflow backfill), and those belong to the next load, not this check."""
     results: list[DqResult] = []
     with connect(settings.duckdb_path) as con:
         for t in TABLES:
-            results += reconcile_table(con, settings, t, run_id, start, end)
+            scope = None if partitions is None else partitions.get(t.warehouse_table, ())
+            results += reconcile_table(con, settings, t, run_id, start, end, scope)
         con.execute(DQ_RESULTS_DDL)
         if results:
             con.executemany(
