@@ -5,6 +5,7 @@ per-tender rows. Two guards run before anything is written:
 
 * privacy: no text value may contain a 10-digit number (the shape of an individual entrepreneur's
   RNOKPP); individuals must already be pseudonymised in marts (docs/privacy.md);
+* completeness: no exported table may be empty (Evidence cannot load a 0-row source);
 * size: the export must stay under `max_total_mb` (the dashboard is built in CI and served
   statically).
 """
@@ -25,6 +26,10 @@ log = get_logger(__name__)
 
 LOOKUPS = ("dim_region", "dim_procurement_method", "cpv_divisions")
 RNOKPP = r"(^|[^0-9])[0-9]{10}([^0-9]|$)"
+# Pseudonyms are hex digests ("IND:<16 hex>", "Individual entrepreneur #<8 hex>"); a hex string can
+# contain ten decimal digits in a row by chance. Exactly these tokens are blanked before the check,
+# so a real id next to them is still caught.
+PSEUDONYM = r"(IND:[0-9a-f]{16}|Individual entrepreneur #[0-9a-f]{8})"
 
 
 class ExportGuardFailed(RuntimeError):
@@ -57,10 +62,20 @@ def _privacy_violations(con: duckdb.DuckDBPyConnection, table: str) -> list[str]
     out = []
     for (col,) in cols:
         n = con.execute(
-            f'select count(*) from marts."{table}" where regexp_matches("{col}", ?)', [RNOKPP]
+            f'select count(*) from marts."{table}" '
+            f"where regexp_matches(regexp_replace(\"{col}\", ?, '', 'g'), ?)",
+            [PSEUDONYM, RNOKPP],
         ).fetchall()[0][0]
         if n:
             out.append(f"marts.{table}.{col}: {n} values contain a 10-digit number")
+        if col.endswith("_key"):
+            # Only an EDRPOU (8 digits) is a public UA-EDR id; anything else there is a person.
+            n = con.execute(
+                f'select count(*) from marts."{table}" where starts_with("{col}", \'UA-EDR:\') '
+                f"and not regexp_full_match(\"{col}\", 'UA-EDR:[0-9]{{8}}')"
+            ).fetchall()[0][0]
+            if n:
+                out.append(f"marts.{table}.{col}: {n} UA-EDR keys are not an 8-digit EDRPOU")
     return out
 
 
@@ -72,8 +87,14 @@ def export_marts(db_path: Path, out_dir: Path, *, max_total_mb: float = 20.0) ->
         if not tables:
             raise ExportGuardFailed(f"no marts found in {db_path}; run dbt build first")
         problems = [v for t in tables for v in _privacy_violations(con, t)]
+        # Evidence 40 writes an invalid Parquet for a 0-row source and the build crashes.
+        problems += [
+            f"marts.{t} is empty (the dashboard cannot load an empty source)"
+            for t in tables
+            if not con.execute(f'select count(*) from marts."{t}"').fetchall()[0][0]
+        ]
         if problems:
-            raise ExportGuardFailed("privacy guard: " + "; ".join(problems))
+            raise ExportGuardFailed("export guard: " + "; ".join(problems))
 
         tmp = out_dir / ".tmp"
         tmp.mkdir(exist_ok=True)

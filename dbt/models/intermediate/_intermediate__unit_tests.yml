@@ -24,6 +24,36 @@ unit_tests:
         - {buyer_key: "UA-EDR:12345678", buyer_name: Hospital A, valid_from: "2026-12-04 10:00:00+00", first_observed_at: "2026-12-04 10:00:00+00"}
         - {buyer_key: "UA-EDR:87654321", buyer_name: School, valid_from: "1900-01-01 00:00:00+00", first_observed_at: "2026-12-04 11:00:00+00"}
 
+  - name: party_ids_are_normalised_before_pseudonymisation
+    description: >
+      Real identifiers carry spaces, tabs, backticks and mixed case (2026-11/12 backfill). The same
+      RNOKPP in three spellings is one pseudonymised party; a passport number is pseudonymised; an
+      EDRPOU published without leading zeros is a legal entity padded to 8 digits; a 10-digit id
+      under another scheme is pseudonymised too; other schemes keep their ids.
+    model: int_buyers__versions
+    overrides:
+      env_vars:
+        PII_SALT: unit-test-salt
+    given:
+      - input: ref('stg_prozorro__tender_versions')
+        rows:
+          - {tender_id: t1, date_modified: "2026-12-01 10:00:00+00", buyer_scheme: UA-EDR, buyer_id: " 1234567890\t", buyer_name: Person P, buyer_kind: other, buyer_region: Київська область}
+          - {tender_id: t2, date_modified: "2026-12-02 10:00:00+00", buyer_scheme: UA-EDR, buyer_id: "`1234567890", buyer_name: Person P, buyer_kind: other, buyer_region: Київська область}
+          - {tender_id: t3, date_modified: "2026-12-03 10:00:00+00", buyer_scheme: UA-EDR, buyer_id: "1234567890", buyer_name: Person P, buyer_kind: other, buyer_region: Київська область}
+          - {tender_id: t4, date_modified: "2026-12-04 10:00:00+00", buyer_scheme: "ua-edr ", buyer_id: "ав 123456", buyer_name: Person I, buyer_kind: other, buyer_region: Київська область}
+          - {tender_id: t5, date_modified: "2026-12-05 10:00:00+00", buyer_scheme: UA-EDR, buyer_id: "0123456", buyer_name: School, buyer_kind: other, buyer_region: Київська область}
+          - {tender_id: t6, date_modified: "2026-12-06 10:00:00+00", buyer_scheme: UA-EDR, buyer_id: "12345678 ", buyer_name: Hospital, buyer_kind: other, buyer_region: Київська область}
+          - {tender_id: t7, date_modified: "2026-12-07 10:00:00+00", buyer_scheme: UA-FIN, buyer_id: "2345678901", buyer_name: Person F, buyer_kind: other, buyer_region: Київська область}
+          - {tender_id: t8, date_modified: "2026-12-08 10:00:00+00", buyer_scheme: GB-CHC, buyer_id: "1234567", buyer_name: Charity, buyer_kind: other, buyer_region: Київська область}
+    expect:
+      rows:
+        - {buyer_key: "IND:d8715baaed2eb1c4", buyer_name: "Individual entrepreneur #d8715baa", valid_from: "1900-01-01 00:00:00+00", first_observed_at: "2026-12-01 10:00:00+00"}
+        - {buyer_key: "IND:0cdacd966fc22957", buyer_name: "Individual entrepreneur #0cdacd96", valid_from: "1900-01-01 00:00:00+00", first_observed_at: "2026-12-04 10:00:00+00"}
+        - {buyer_key: "UA-EDR:00123456", buyer_name: School, valid_from: "1900-01-01 00:00:00+00", first_observed_at: "2026-12-05 10:00:00+00"}
+        - {buyer_key: "UA-EDR:12345678", buyer_name: Hospital, valid_from: "1900-01-01 00:00:00+00", first_observed_at: "2026-12-06 10:00:00+00"}
+        - {buyer_key: "IND:01835b58301a8269", buyer_name: "Individual entrepreneur #01835b58", valid_from: "1900-01-01 00:00:00+00", first_observed_at: "2026-12-07 10:00:00+00"}
+        - {buyer_key: "GB-CHC:1234567", buyer_name: Charity, valid_from: "1900-01-01 00:00:00+00", first_observed_at: "2026-12-08 10:00:00+00"}
+
   - name: fx_asof_carries_friday_rate_over_weekend
     description: >
       A day without a published rate uses the latest earlier rate (here Saturday and Sunday take
