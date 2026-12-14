@@ -62,3 +62,12 @@ jobs:
       - run: uv sync --all-extras --frozen
       - run: make dbt-deps
       - run: make sqlfluff
+
+  airflow-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the Airflow image (not pushed)
+        run: docker build -f docker/airflow/Dockerfile -t prozorro-spend-analytics/airflow:3.4.1 .
+      - name: DAG integrity tests inside the image
+        run: make test-dags
