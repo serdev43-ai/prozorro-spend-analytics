@@ -44,6 +44,13 @@
 {% macro default__regexp_full_match(expr, pattern) -%}regexp_full_match({{ expr }}, '{{ pattern }}'){%- endmacro %}
 {% macro bigquery__regexp_full_match(expr, pattern) -%}regexp_contains({{ expr }}, r'^{{ pattern }}$'){%- endmacro %}
 
+{# Replace every match (DuckDB replaces only the first one without the 'g' flag) #}
+{% macro regexp_replace_all(expr, pattern, repl) -%}
+    {{ return(adapter.dispatch('regexp_replace_all')(expr, pattern, repl)) }}
+{%- endmacro %}
+{% macro default__regexp_replace_all(expr, pattern, repl) -%}regexp_replace({{ expr }}, '{{ pattern }}', '{{ repl }}', 'g'){%- endmacro %}
+{% macro bigquery__regexp_replace_all(expr, pattern, repl) -%}regexp_replace({{ expr }}, r'{{ pattern }}', '{{ repl }}'){%- endmacro %}
+
 {# 64-bit float on both engines (dbt.type_float() is 32-bit FLOAT on DuckDB) #}
 {% macro type_double() -%}
     {{ return(adapter.dispatch('type_double')()) }}

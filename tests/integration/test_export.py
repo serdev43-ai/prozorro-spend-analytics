@@ -64,3 +64,33 @@ def test_size_guard(tmp_path: Path) -> None:
 )
 def test_rnokpp_shape(text: str, hit: bool) -> None:
     assert contains_rnokpp(text) is hit
+
+
+def test_empty_table_is_refused(tmp_path: Path) -> None:
+    db = tmp_path / "w.duckdb"
+    make_db(db, "x")
+    with duckdb.connect(str(db)) as con:
+        con.execute("create table marts.ops_dbt_test_trend (invocation_id varchar)")
+    with pytest.raises(ExportGuardFailed, match="ops_dbt_test_trend is empty"):
+        export_marts(db, tmp_path / "out")
+
+
+def test_pseudonyms_with_ten_digits_in_their_hex_are_not_flagged(tmp_path: Path) -> None:
+    # Seen in real data: a hex digest can contain ten decimal digits in a row.
+    db = tmp_path / "w.duckdb"
+    make_db(db, "Individual entrepreneur #12345678")
+    with duckdb.connect(str(db)) as con:
+        con.execute(
+            "update marts.agg_supplier_spend_monthly set supplier_key = 'IND:a1234567890bcdef'"
+        )
+    assert "agg_supplier_spend_monthly" in export_marts(db, tmp_path / "out").tables
+
+
+@pytest.mark.parametrize("key", ["UA-EDR: 1234567890", "UA-EDR:АВ123456", "UA-EDR:123456789"])
+def test_ua_edr_keys_must_be_an_edrpou(tmp_path: Path, key: str) -> None:
+    db = tmp_path / "w.duckdb"
+    make_db(db, "x")
+    with duckdb.connect(str(db)) as con:
+        con.execute("update marts.agg_supplier_spend_monthly set supplier_key = ?", [key])
+    with pytest.raises(ExportGuardFailed, match="supplier_key"):
+        export_marts(db, tmp_path / "out")
