@@ -23,6 +23,11 @@ Checked on **2026-12-13** against PyPI, Docker Hub, the Terraform Registry, npm 
 | google-cloud-bigquery | 3.47.x | PyPI | |
 | Terraform | 1.17.3 | GitHub releases | |
 | hashicorp/google provider | 8.12.0 | Terraform Registry | |
-| Evidence | 40.1.8 | npm `@evidence-dev/evidence` | |
+| Evidence | 40.1.8 | npm `@evidence-dev/evidence` | pinned through the template lockfile at commit 4b13d42, `npm ci` only (ADR-0012) |
+| Node.js | 22 (CI), 23.2.0 (local) | nodejs.org | Evidence engines: `>= 18` |
+| tflint / google ruleset | 0.66.0 / 0.41.0 | GitHub releases | run via Docker |
+| trivy | 0.77.0 | Docker Hub | IaC scan, run via Docker |
+| gitleaks | 8.30.0 | Docker Hub | history scan (`make secrets-scan`) |
+| Playwright | latest via `uv run --with playwright` | PyPI | screenshots only, not a project dependency |
 
 The "same minor" rule for dbt adapters from the original plan does not hold: dbt-duckdb has no 1.12 release yet. Since dbt 1.8 adapters are versioned separately from dbt-core (through `dbt-adapters`), so 1.11 dbt-duckdb + 1.12 dbt-core is a supported combination; CI proves it builds.
