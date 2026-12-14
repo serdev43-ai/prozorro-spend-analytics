@@ -64,6 +64,16 @@ Chosen: **Airflow 3.4.1** with `LocalExecutor` and a Postgres metadata DB.
    `duckdb_writer` pool now and run in sequence.
 6. `airflow backfill create --to-date` is inclusive of logical dates; `make airflow-backfill` keeps
    `END` exclusive like the rest of the project and passes `END - 1 day`.
+7. **A backfill runs 10 DAG runs at once** (Airflow 3 default `max_active_runs` for backfills),
+   not the DAG's own `max_active_runs`. The `prozorro_api` pool (1 slot) still kept one window on
+   the API; the other runs sat in `running` with a queued task.
+8. **Reconcile raced the backfill.** Each finished day emitted an asset event, so `warehouse_load`
+   ran while later days were still being published. `reconcile` compared all of bronze with raw and
+   failed on days the load had not seen (2026-11-16..18). It now checks only the partitions that
+   its own `load_duckdb` considered. Later days belong to the run their own event triggers.
+9. **`dbt source freshness` takes the DuckDB lock too.** It failed while the loader was writing and
+   is now in the `duckdb_writer` pool, like every task that opens the file. An ad-hoc read from the
+   host during a run caused the same failure: read a copy of the file instead (runbook).
 
 ### Evidence (2026-12-14, 2 % sample, PSA_DAG_START_DATE=2026-12-10)
 
