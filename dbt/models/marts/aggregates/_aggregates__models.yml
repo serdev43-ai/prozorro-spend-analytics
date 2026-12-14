@@ -77,6 +77,23 @@ models:
                 min_value: 0
                 max_value: 10000.001
 
+  - name: agg_supplier_cpv_year
+    description: "Q5 drill-down: each supplier's share of a CPV division's contracted UAH per year."
+    config:
+      meta: {grain: "year, cpv_division, supplier_key", owner: analytics, question: 5}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [year, cpv_division, supplier_key]
+    columns:
+      - name: share_pct
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100.000001
+
   - name: agg_region_month
     description: "Q6: spend and competition per region and month."
     config:
