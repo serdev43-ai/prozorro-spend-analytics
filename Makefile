@@ -62,7 +62,8 @@ bq-rehydrate: ## Reload BigQuery raw from bronze [START= END=] (after Sandbox ex
 	$(RUN) psa bq-rehydrate $(if $(START),--start $(START)) $(if $(END),--end $(END))
 
 dbt-guard: ## Fail if any dbt node would run DML on BigQuery (parses the prod target offline)
-	cd dbt && GCP_PROJECT_ID=$${GCP_PROJECT_ID:-guard-check} $(RUN) dbt parse --target prod --target-path target_prod -q
+	@# Parse only: no data is hashed, so a placeholder salt is fine here (prod builds require the secret).
+	cd dbt && GCP_PROJECT_ID=$${GCP_PROJECT_ID:-guard-check} PII_SALT=$${PII_SALT:-parse-only-placeholder-salt-0123456789abcdef} $(RUN) dbt parse --target prod --target-path target_prod -q
 	$(RUN) python scripts/check_bq_materializations.py dbt/target_prod/manifest.json
 
 export-marts: ## Export aggregate marts to dashboard/data
