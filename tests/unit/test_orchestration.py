@@ -45,6 +45,12 @@ def test_window_run_id_unique_per_day_for_ranged_runs() -> None:
     assert window_run_id("manual__x", D10, 3) == "manual__x__2026-12-10"
 
 
+def test_window_run_id_keeps_retries_apart() -> None:
+    assert window_run_id("scheduled__x", D10, 1, try_number=1) == "scheduled__x"
+    assert window_run_id("scheduled__x", D10, 1, try_number=2) == "scheduled__x__try2"
+    assert window_run_id("manual__x", D10, 3, try_number=3) == "manual__x__2026-12-10__try3"
+
+
 def summary(**kw: object) -> dict[str, object]:
     base = {"run_id": "r", "status": "success", "details_fetched": 100, "quarantined": 0,
             "rows_written": 100, "drift_new_fields": 2}  # fmt: skip

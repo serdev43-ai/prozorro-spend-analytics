@@ -50,7 +50,7 @@ def prozorro_ingest() -> None:
                 get_settings(),
                 ws,
                 we,
-                run_id=window_run_id(context["run_id"], ws, len(windows)),
+                run_id=window_run_id(context["run_id"], ws, len(windows), context["ti"].try_number),
                 max_tenders=params.get("max_tenders"),
                 sample_pct=params.get("sample_pct"),
             )
