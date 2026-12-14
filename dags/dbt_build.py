@@ -1,6 +1,7 @@
 """dbt after every warehouse load: deps → source freshness → build (models, tests, snapshots) →
-store run_results in ops.dbt_runs → success summary. Error-level test failures skip downstream
-models inside `dbt build` (the circuit breaker) and fail this DAG, which alerts.
+store run_results in ops.dbt_runs → success summary and a freshness alert with the lag in hours.
+Error-level test failures skip downstream models inside `dbt build` (the circuit breaker) and fail
+this DAG, which alerts.
 
 BashOperator rather than astronomer-cosmos: one task per dbt command keeps the image small and the
 logs identical to a local `dbt build`; cosmos (a task per model) is the alternative (ADR-0008).
@@ -39,6 +40,7 @@ def dbt_build() -> None:
     freshness = BashOperator(
         task_id="dbt_source_freshness",
         bash_command=f"{DBT} source freshness --target {TARGET}",
+        pool="duckdb_writer",  # opens the DuckDB file: failed on the lock outside the pool
     )
     build = BashOperator(
         task_id="dbt_build",
@@ -76,10 +78,33 @@ def dbt_build() -> None:
         send(s, render_success("dbt_build", context["run_id"], counts))
         return counts
 
+    @task(pool="duckdb_writer", retries=2)
+    def check_freshness() -> list[dict[str, Any]]:
+        """Alert (Telegram or log) when marts.ops_freshness reports warn/error. Never fails:
+        `dbt source freshness` above is the gate; this task tells a human how late, in hours."""
+        import duckdb
+
+        from psa.config import get_settings
+        from psa.ops.alerts import render_freshness, send
+
+        s = get_settings()
+        with duckdb.connect(str(s.duckdb_path), read_only=True) as con:
+            cur = con.execute("select * from marts.ops_freshness")
+            names = [d[0] for d in cur.description]
+            rows = [dict(zip(names, r, strict=True)) for r in cur.fetchall()]
+        text = render_freshness(rows)
+        if text:
+            send(s, text)
+        return [
+            {k: str(r[k]) for k in ("table_name", "freshness_status", "pipeline_lag_h")}
+            for r in rows
+        ]
+
     artifacts = ingest_artifacts()
     deps >> freshness >> build >> artifacts
     # Runs only when the build succeeded (all_success over both upstreams).
     [build, artifacts] >> notify_success()
+    artifacts >> check_freshness()
 
 
 dbt_build()
