@@ -22,6 +22,7 @@ Batch ELT: Prozorro API + NBU FX → bronze Parquet (local) → raw (DuckDB dev/
 - `make dbt-ci` — fixture bronze (Dec 6–10 scenario) + snapshot replay + `dbt build --target ci`; `make sqlfluff`
 - `make image` / `make up` / `make down` / `make test-dags` / `make unpause` / `make airflow-backfill START END` / `make trigger-range START END [MAX]` (run with `AIRFLOW_UID=$(id -u)`)
 - `make dq-demo-fail` (needs `make dbt-ci`), `make dq-reconcile`, `make dbt-unit`, `psa ops ingest-dbt-artifacts`
+- `make export-marts` / `make dashboard-build` / `make dashboard-screenshots` / `uv run python scripts/dashboard_spot_checks.py`; drills: `uv run python scripts/faults.py <storm|kill|drift|dupes> --day D --max 40`
 - `uv run python scripts/data_model_report.py` → paste into docs/data_model.md (real numbers only)
 - `uv run python scripts/gen_contract.py data/bronze/prozorro/tenders > contracts/prozorro_tender.v2.yaml` (contract regeneration, review diff)
 - Fault drills: `FAULT_HTTP_429_RATE`, `FAULT_HTTP_500_RATE`, `FAULT_TIMEOUT_RATE`, `FAULT_DRIFT_RATE`, `FAULT_DUPLICATE_PAGES`, `FAULT_KILL_AFTER_N`
@@ -45,3 +46,7 @@ Batch ELT: Prozorro API + NBU FX → bronze Parquet (local) → raw (DuckDB dev/
 - CPV `99999999-9` is Prozorro's "not elsewhere classified" placeholder (division 99, not CPV 2008).
 - Airflow 3.4: `schedule="@daily"` → empty data interval (CronTriggerTimetable); use `CronDataIntervalTimetable`. Manual runs have no data interval → pass params start/end. `backfill create --to-date` is inclusive. Every task opening DuckDB goes in pool `duckdb_writer` (a reader also fails on the write lock).
 - dbt 1.12: generic test args go under `arguments:`; `dbt.type_float()` is 32-bit on DuckDB → `type_double()` macro.
+- Party ids as published carry spaces/tabs/backticks, passport numbers and 10-digit ids under UA-FIN: normalise first; only a 5–8 digit UA-EDR id is public (incident I7, docs/runbook.md).
+- Evidence template moved to Evidence Studio (2026-08-20); dashboard pins open-source Evidence 40.1.8 via the template lockfile, `npm ci` only (ADR-0012). Evidence crashes on a 0-row Parquet source; numbers arrive as doubles (cast before formatting).
+- The Airflow image bakes in `src/psa`; `dags/` and `dbt/` are mounted. Rebuild the image after changing `src/psa`.
+- Asset events queue one downstream run each (a 22-day backfill queued 54 warehouse_load runs); loads are changed-only, so they are cheap.
