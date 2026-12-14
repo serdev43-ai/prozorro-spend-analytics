@@ -53,8 +53,12 @@ def resolve_windows(
     return [(s, e)]
 
 
-def window_run_id(airflow_run_id: str, ws: datetime, n_windows: int) -> str:
-    return airflow_run_id if n_windows == 1 else f"{airflow_run_id}__{ws.date().isoformat()}"
+def window_run_id(airflow_run_id: str, ws: datetime, n_windows: int, try_number: int = 1) -> str:
+    """Run id of one window attempt. Ranged runs get the day; retries get the attempt, so a retry's
+    run record does not overwrite the attempt that did the work (seen 2026-12-14: attempt 2 of a
+    killed task found all 44 versions known and its 0-row record replaced the 44-row one)."""
+    rid = airflow_run_id if n_windows == 1 else f"{airflow_run_id}__{ws.date().isoformat()}"
+    return rid if try_number <= 1 else f"{rid}__try{try_number}"
 
 
 def summarize(result: IngestResult) -> dict[str, Any]:

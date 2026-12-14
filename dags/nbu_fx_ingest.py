@@ -23,13 +23,14 @@ def nbu_fx_ingest() -> None:
     @task(outlets=[NBU_BRONZE])
     def ingest_rates(**context: Any) -> dict[str, Any]:
         from psa.config import get_settings
-        from psa.orchestration import resolve_windows, summarize
+        from psa.orchestration import resolve_windows, summarize, window_run_id
         from psa.pipeline import ingest_nbu
 
         ((ws, we),) = resolve_windows(
             context.get("data_interval_start"), context.get("data_interval_end")
         )
-        return summarize(ingest_nbu(get_settings(), ws.date(), we.date(), run_id=context["run_id"]))
+        run_id = window_run_id(context["run_id"], ws, 1, context["ti"].try_number)
+        return summarize(ingest_nbu(get_settings(), ws.date(), we.date(), run_id=run_id))
 
     ingest_rates()
 
