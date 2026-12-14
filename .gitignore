@@ -46,7 +46,10 @@ airflow/plugins/
 
 # Dashboard (Evidence)
 dashboard/node_modules/
-dashboard/.evidence/
+dashboard/.evidence/template/
+dashboard/.evidence/meta/
+# The dashboard's input: privacy-guarded aggregates from `psa export-marts`, built by Pages CI.
+!dashboard/data/
 dashboard/build/
 dashboard/.svelte-kit/
 

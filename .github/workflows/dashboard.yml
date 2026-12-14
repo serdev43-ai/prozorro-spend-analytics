@@ -1,0 +1,57 @@
+# Build the Evidence dashboard from the committed Parquet export (dashboard/data, produced by
+# `psa export-marts`) and publish it to GitHub Pages.
+name: dashboard
+
+on:
+  push:
+    branches: [main]
+    paths: ["dashboard/**", ".github/workflows/dashboard.yml"]
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SEND_ANONYMOUS_USAGE_STATS: "no"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - run: npm ci
+        working-directory: dashboard
+      - name: "Base path for a project page (https://<owner>.github.io/<repo>/)"
+        working-directory: dashboard
+        run: |
+          printf '\ndeployment:\n  basePath: /%s\n' "${{ github.event.repository.name }}" >> evidence.config.yaml
+      - run: npm run sources:strict
+        working-directory: dashboard
+      - run: npm run build:strict
+        working-directory: dashboard
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dashboard/build/${{ github.event.repository.name }}
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
