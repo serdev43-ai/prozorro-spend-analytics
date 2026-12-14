@@ -20,6 +20,7 @@ Batch ELT: Prozorro API + NBU FX → bronze Parquet (local) → raw (DuckDB dev/
 - `psa backfill --start --end [--source prozorro|nbu|all]`
 - `psa load duckdb [--start --end] [--changed-only]` → `make dbt-deps && make dbt-build TARGET=dev`
 - `make dbt-ci` — fixture bronze (Dec 6–10 scenario) + snapshot replay + `dbt build --target ci`; `make sqlfluff`
+- `make image` / `make up` / `make down` / `make test-dags` / `make unpause` / `make airflow-backfill START END` / `make trigger-range START END [MAX]` (run with `AIRFLOW_UID=$(id -u)`)
 - `make dq-demo-fail` (needs `make dbt-ci`), `make dq-reconcile`, `make dbt-unit`, `psa ops ingest-dbt-artifacts`
 - `uv run python scripts/data_model_report.py` → paste into docs/data_model.md (real numbers only)
 - `uv run python scripts/gen_contract.py data/bronze/prozorro/tenders > contracts/prozorro_tender.v2.yaml` (contract regeneration, review diff)
@@ -42,4 +43,5 @@ Batch ELT: Prozorro API + NBU FX → bronze Parquet (local) → raw (DuckDB dev/
 - DuckDB 2.0: relations have no `.fetchone()`; use `con.execute(sql).fetchall()`.
 - Contract `value.amount` is gross; when the tender's `valueAddedTaxIncluded=false` compare with `amountNet` (ADR-0010).
 - CPV `99999999-9` is Prozorro's "not elsewhere classified" placeholder (division 99, not CPV 2008).
+- Airflow 3.4: `schedule="@daily"` → empty data interval (CronTriggerTimetable); use `CronDataIntervalTimetable`. Manual runs have no data interval → pass params start/end. `backfill create --to-date` is inclusive. Every task opening DuckDB goes in pool `duckdb_writer` (a reader also fails on the write lock).
 - dbt 1.12: generic test args go under `arguments:`; `dbt.type_float()` is 32-bit on DuckDB → `type_double()` macro.
