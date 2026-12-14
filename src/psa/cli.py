@@ -228,9 +228,19 @@ def bq_rehydrate(start: OptStart = None, end: OptEnd = None) -> None:
 
 
 @app.command("export-marts")
-def export_marts() -> None:
-    """Export aggregate marts to Parquet for the dashboard."""
-    raise NotImplementedError("phase 8")
+def export_marts(
+    out_dir: Annotated[Path, typer.Option(help="Output directory")] = Path("dashboard/data"),
+) -> None:
+    """Export aggregate and ops marts to Parquet for the dashboard (privacy and size guards)."""
+    from psa.export import ExportGuardFailed
+    from psa.export import export_marts as run
+
+    try:
+        res = run(get_settings().duckdb_path, out_dir)
+    except ExportGuardFailed as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(1) from exc
+    typer.echo(json.dumps({"tables": len(res.tables), "bytes": res.total_bytes}))
 
 
 if __name__ == "__main__":  # pragma: no cover
