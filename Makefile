@@ -77,6 +77,9 @@ demo: ## End-to-end on DuckDB from the live API (small window, no cloud account)
 	$(RUN) psa backfill --source prozorro --start $(shell python3 -c "import datetime as d;print(d.date.today()-d.timedelta(days=$(DEMO_DAYS)))") --end $(TODAY) --max-tenders $(DEMO_MAX)
 	$(RUN) psa load duckdb
 	$(MAKE) dbt-deps dbt-build TARGET=dev
+	@# The test-trend mart reads dbt's own run results, which exist only after the first build.
+	$(RUN) psa ops ingest-dbt-artifacts
+	cd $(DBT_DIR) && $(DBT_ENV) $(DBT) build --target dev --select ops_dbt_test_trend -q
 	$(RUN) python scripts/mart_counts.py
 
 demo-offline: ## End-to-end on recorded fixtures (no network at all)
@@ -209,6 +212,11 @@ dashboard-build: ## Static build into dashboard/build (fails on any query error)
 
 dashboard-screenshots: ## PNG of every page into docs/img/ (needs dashboard-build)
 	uv run --with playwright python scripts/screenshot_dashboard.py
+
+## ---------- Security ----------
+.PHONY: secrets-scan
+secrets-scan: ## gitleaks over the whole git history (Docker)
+	docker run --rm -v "$(CURDIR):/repo:ro" zricethezav/gitleaks:v8.30.0 git /repo --no-banner
 
 ## ---------- Housekeeping ----------
 .PHONY: clean
