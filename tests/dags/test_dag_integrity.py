@@ -70,6 +70,7 @@ def test_pools_enforce_politeness_and_single_writer(dagbag) -> None:  # type: ig
         ("dbt_build", "dbt_build"),
         ("dbt_build", "ingest_artifacts"),
         ("dbt_build", "notify_success"),
+        ("warehouse_load", "load_bigquery"),
     }
     for dag_id, task_id in writers:
         assert dagbag.dags[dag_id].get_task(task_id).pool == "duckdb_writer", task_id

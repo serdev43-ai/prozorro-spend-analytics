@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from datetime import date
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 
 import typer
 
@@ -118,10 +118,33 @@ def load_duckdb(
     )
 
 
+def _bq_summary(res: list[Any]) -> None:
+    loaded = [r for r in res if not r.skipped]
+    typer.echo(
+        json.dumps(
+            {
+                "jobs": len(loaded),
+                "partitions_skipped": len(res) - len(loaded),
+                "rows": sum(r.rows for r in loaded),
+                "output_bytes": sum(r.output_bytes or 0 for r in loaded),
+            }
+        )
+    )
+
+
 @load_app.command("bigquery")
-def load_bigquery(start: StartOpt, end: EndOpt) -> None:
-    """Load raw partitions into BigQuery via load jobs (WRITE_TRUNCATE)."""
-    raise NotImplementedError("phase 6")
+def load_bigquery(
+    start: OptStart = None,
+    end: OptEnd = None,
+    changed_only: Annotated[bool, typer.Option(help="Skip partitions already loaded")] = False,
+    mode: Annotated[
+        str | None, typer.Option(help="partition (default) or table (whole-table truncate)")
+    ] = None,
+) -> None:
+    """Load raw partitions into BigQuery with load jobs (WRITE_TRUNCATE, never DML)."""
+    from psa.load.bigquery_loader import load_range
+
+    _bq_summary(load_range(get_settings(), start, end, changed_only=changed_only, mode=mode))
 
 
 @app.command()
@@ -197,9 +220,11 @@ def ops_ingest_dbt_artifacts(
 
 
 @app.command("bq-rehydrate")
-def bq_rehydrate(start: StartOpt, end: EndOpt) -> None:
-    """Reload BigQuery raw from local bronze after Sandbox expiration."""
-    raise NotImplementedError("phase 6")
+def bq_rehydrate(start: OptStart = None, end: OptEnd = None) -> None:
+    """Reload BigQuery raw from local bronze (e.g. after Sandbox table expiration)."""
+    from psa.load.bigquery_loader import load_range
+
+    _bq_summary(load_range(get_settings(), start, end, changed_only=False, run_id="rehydrate"))
 
 
 @app.command("export-marts")
