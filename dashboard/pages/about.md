@@ -15,7 +15,7 @@ title: About
 A deterministic 2 % sample of tender versions (by tender id hash, ADR-0009), so absolute totals
 are a small fraction of national spending. Shares, averages, savings and concentration are
 estimated from the sample. Period: see the freshness section on the
-[Pipeline health](../pipeline-health) page.
+[Pipeline health](/pipeline-health) page.
 
 ## Privacy
 
