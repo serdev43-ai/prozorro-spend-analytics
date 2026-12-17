@@ -41,9 +41,10 @@ jobs:
         working-directory: dashboard
       - run: npm run build:strict
         working-directory: dashboard
+      # Evidence writes the site to build/ itself; basePath only prefixes the links inside it.
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dashboard/build/${{ github.event.repository.name }}
+          path: dashboard/build
 
   deploy:
     needs: build

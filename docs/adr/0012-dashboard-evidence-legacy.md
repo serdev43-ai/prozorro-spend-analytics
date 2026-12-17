@@ -30,7 +30,11 @@ found on 2026-12-14:
   `psa export-marts`. Paths resolve relative to `dashboard/` (checked: `data/x.parquet` works,
   `../../data/x.parquet` does not).
 - Static build with `deployment.basePath` added in CI from the repository name, deployed with
-  `actions/deploy-pages`.
+  `actions/deploy-pages`. Checked on 2026-12-17 after the first Pages run failed: with a base path
+  the site is still written to `build/` (not `build/<base>`), and only the links inside carry the
+  prefix. Evidence prefixes absolute Markdown links (`/pipeline-health`) itself; a relative link
+  (`../pipeline-health`) is resolved by the prerender crawler against `/<base>/about` and fails
+  `build:strict` with "does not begin with `base`". Page links are therefore absolute.
 - Telemetry off: `SEND_ANONYMOUS_USAGE_STATS=no` (read from `@evidence-dev/telemetry`).
 
 ## Alternatives
