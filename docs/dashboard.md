@@ -28,7 +28,7 @@ make dashboard-build        # strict: fails on any query or page error
 make dashboard-screenshots  # optional, docs/img/
 ```
 
-Commit `dashboard/data/`; the `dashboard` workflow builds and deploys the site to GitHub Pages.
+Commit `dashboard/data/`; the `dashboard` workflow builds and deploys the site to GitHub Pages: <https://serdev43-ai.github.io/prozorro-spend-analytics/>.
 `make dashboard-dev` runs the dev server locally.
 
 ## Spot checks

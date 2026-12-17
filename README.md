@@ -4,9 +4,10 @@ Batch ELT on Ukrainian public procurement: the Prozorro API and NBU exchange rat
 Parquet, then to DuckDB (dev/CI) or the BigQuery Sandbox (prod), through dbt Kimball marts with
 SCD2 dimensions, to a static Evidence dashboard. Airflow 3.4 orchestrates. Total cost: $0.
 
-**Dashboard:** built and deployed by [`.github/workflows/dashboard.yml`](.github/workflows/dashboard.yml)
-to GitHub Pages once the repository is pushed. Screenshots of all 10 pages are in
-[docs/dashboard.md](docs/dashboard.md).
+**Dashboard:** <https://serdev43-ai.github.io/prozorro-spend-analytics/>, built from the committed
+Parquet export and deployed to GitHub Pages by
+[`.github/workflows/dashboard.yml`](.github/workflows/dashboard.yml) (first deploy 2026-12-17).
+Screenshots of all 10 pages are in [docs/dashboard.md](docs/dashboard.md).
 
 ![Home page of the dashboard](docs/img/dashboard-index.png)
 
