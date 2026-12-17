@@ -1,6 +1,6 @@
 # ADR-0009: Ingestion scope and politeness
 
-- Status: accepted (default scope to be confirmed by the owner)
+- Status: accepted (owner confirmed the 2 % default on 2026-12-17)
 - Date: 2026-12-13
 
 ## Context and problem statement
