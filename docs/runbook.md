@@ -128,6 +128,26 @@ directory under `data/drills/`, sequentially and at ≤ 5 rps.
 - **Learned:** the export guard was the last line and it worked. A privacy rule must be
   "public only if it matches the public shape", not "private if it matches the private shape".
 
+### I8. Four nights of missed ingestion while the laptop slept (2026-12-15..18)
+- **Detected:** 2026-12-19, while preparing the BigQuery load: `prozorro_ingest` and
+  `nbu_fx_ingest` runs for the windows 2026-12-14..17 were `failed`. Every attempt (00:00, 00:04,
+  00:12 and 00:25 UTC) failed with `[Errno -2] Name or service not known`: the scheduler runs on a
+  laptop, and at 02:00 Kyiv time the machine had no network. The 3 retries (2, 4, 8 min) all fell
+  inside the same night. No alert reached anyone because Telegram is not configured.
+- **Recovery:** `airflow tasks clear <dag> -s 2026-12-14 -e 2026-12-17T23:59:59 --only-failed -y`
+  for both DAGs. Prozorro windows wrote 503, 516, 632 and 704 versions (0 quarantined), NBU 2 rows
+  each; 6 `warehouse_load` and 6 `dbt_build` runs followed and succeeded. Raw went from 9 522 to
+  11 877 tender versions.
+- **Noise during recovery:** a Docker Desktop restart made by another tool on the same machine
+  interrupted one attempt (`OSError: [Errno 5] Input/output error` reading pandas inside the
+  container) and restarted the containers; Airflow reset the orphaned task and the next attempt
+  succeeded, as in drill b.
+- **Fix:** the ingestion DAGs use `INGEST_DEFAULT_ARGS` (dags/_common.py): 8 retries from 5 min
+  doubling to a 4 h cap, at least 13 h in total, so the first retry after the machine wakes up does
+  the work. `test_ingestion_dags_catch_up_daily` asserts the span is at least 12 h.
+- **Learned:** on a laptop, retries must be sized to outlast sleep, not a flaky request. Alerts are
+  the other half: without `TELEGRAM_BOT_TOKEN` a failure is only visible in the UI.
+
 ### a. HTTP storm (429, 500 and timeouts on about 35 % of requests)
 - `scripts/faults.py storm`: retries with backoff absorbed 20 failures, but one detail request
   (`6af69016…`) failed all 6 attempts: `RetryableHTTPError: HTTP 429`. The run raised and

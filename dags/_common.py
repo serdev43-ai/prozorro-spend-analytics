@@ -65,3 +65,14 @@ DEFAULT_ARGS: dict[str, Any] = {
     "execution_timeout": timedelta(hours=1),
     "on_failure_callback": on_failure,
 }
+
+# The ingestion DAGs need the network, and the scheduler runs on a laptop that sleeps through the
+# 00:00 UTC run: on 2026-12-15..18 all four attempts (2, 4, 8 min apart) failed with DNS errors
+# (runbook I8). Spread the retries over about 13 hours (5 min doubling to a 4 h cap, 8 retries) so
+# the first retry after the machine wakes up does the work.
+INGEST_DEFAULT_ARGS: dict[str, Any] = {
+    **DEFAULT_ARGS,
+    "retries": 8,
+    "retry_delay": timedelta(minutes=5),
+    "max_retry_delay": timedelta(hours=4),
+}

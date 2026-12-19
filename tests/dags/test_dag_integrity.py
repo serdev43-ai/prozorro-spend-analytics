@@ -53,8 +53,15 @@ def test_every_task_alerts_and_retries(dagbag) -> None:  # type: ignore[no-untyp
 def test_ingestion_dags_catch_up_daily(dagbag, dag_id: str) -> None:  # type: ignore[no-untyped-def]
     dag = dagbag.dags[dag_id]
     assert dag.catchup is True
-    assert dag.default_args["retries"] >= 3
     assert dag.default_args["retry_exponential_backoff"]
+    # Retries must outlast a night with the laptop asleep (runbook I8): the shortest possible
+    # exponential schedule, delay * 2**(n-1) capped at max_retry_delay, spans at least 12 hours.
+    args = dag.default_args
+    span = sum(
+        (min(args["retry_delay"] * 2**n, args["max_retry_delay"]) for n in range(args["retries"])),
+        start=args["retry_delay"] * 0,
+    )
+    assert span.total_seconds() >= 12 * 3600, span
     # A daily run must cover a whole day: Airflow 3's default cron timetable has an empty interval.
     from datetime import UTC, datetime
 

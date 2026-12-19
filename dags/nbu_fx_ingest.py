@@ -6,7 +6,7 @@ from typing import Any
 
 from airflow.sdk import dag, task
 
-from _common import DAILY, DEFAULT_ARGS, NBU_BRONZE, START_DATE
+from _common import DAILY, INGEST_DEFAULT_ARGS, NBU_BRONZE, START_DATE
 
 
 @dag(
@@ -15,7 +15,7 @@ from _common import DAILY, DEFAULT_ARGS, NBU_BRONZE, START_DATE
     start_date=START_DATE,
     catchup=True,
     max_active_runs=1,
-    default_args=DEFAULT_ARGS,
+    default_args=INGEST_DEFAULT_ARGS,
     tags=["ingestion", "nbu"],
     doc_md=__doc__,
 )

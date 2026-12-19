@@ -12,7 +12,7 @@ from typing import Any
 
 from airflow.sdk import Param, dag, task
 
-from _common import DAILY, DEFAULT_ARGS, PROZORRO_BRONZE, START_DATE
+from _common import DAILY, INGEST_DEFAULT_ARGS, PROZORRO_BRONZE, START_DATE
 
 
 @dag(
@@ -21,7 +21,7 @@ from _common import DAILY, DEFAULT_ARGS, PROZORRO_BRONZE, START_DATE
     start_date=START_DATE,
     catchup=True,
     max_active_runs=1,
-    default_args=DEFAULT_ARGS,
+    default_args=INGEST_DEFAULT_ARGS,
     params={
         "start": Param(
             None, type=["null", "string"], format="date", description="Override, YYYY-MM-DD"
