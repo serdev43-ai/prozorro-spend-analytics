@@ -1,6 +1,6 @@
 # ADR-0003: BigQuery Sandbox as prod, under its no-DML constraint
 
-- Status: accepted for design; real experiment pending the owner's Sandbox project
+- Status: accepted; confirmed by the Sandbox experiment on 2026-12-19
 - Date: 2026-12-14
 
 ## Context
@@ -61,15 +61,24 @@ range, e.g. `$20`) and for ingestion-time tables. The experiment decides.
    WRITE_TRUNCATE from all bronze partitions). If load jobs or CTAS are refused altogether: prod
    moves to MotherDuck (`prod_md`) with an ADR.
 
-## Experiment (owner's Sandbox project): NOT RUN YET
+## Experiment (owner's Sandbox project): run 2026-12-19
 
-Planned once the project exists, with outputs pasted here:
-1. Load a 3-row Parquet into an integer-range table via `$<n>` WRITE_TRUNCATE twice, then compare
-   `INFORMATION_SCHEMA.PARTITIONS`.
-2. Load one row dated a year ago into a DAY-partitioned table, then check whether its partition survives.
-3. CTAS (`create or replace table … as select`).
-4. MERGE, expected to fail; paste the error.
-5. `bq update --expiration 0` on a table, to see whether the Sandbox lets table expiration be removed.
+`scripts/bq_sandbox_experiment.py` against project `prozorro-spend-analytics-14136` (no billing
+account, location EU), in a throwaway dataset `adr0003_experiment` that was deleted afterwards.
+Started 2026-12-19 13:20:02 UTC. Results, quoted from the script's JSON output:
+
+| # | Check | Result |
+|---|---|---|
+| 0 | Defaults of a new dataset created without options | `default_table_expiration_ms` = `default_partition_expiration_ms` = 5 184 000 000 (60 days), forced by the Sandbox. |
+| 1 | Load jobs into `t_int_range$100` (3 rows), `$101` (3 rows), then `$100` again (2 rows), all WRITE_TRUNCATE | All three jobs succeeded. `INFORMATION_SCHEMA.PARTITIONS`: `100` → 2 rows, `101` → 3 rows. Contents: day 100 = `d,e`, day 101 = `x,y,z`. **The decorator replaces only its own partition.** The table itself got `expires` = created + 60 days (2027-02-17). |
+| 2 | One load into a DAY-partitioned table: a row dated 2025-12-19 and a row dated 2026-12-18 | The job reported 2 output rows, but a query right after returned only the 2026-12-18 row; `PARTITIONS` lists only `20261218`. **A partition older than 60 days is dropped immediately**, so DAY partitioning on historical dates loses data silently. |
+| 3 | `create or replace table … as select` | Succeeded. |
+| 4 | `MERGE` | `403 Forbidden`, reason `billingNotEnabled`: "DML queries are not allowed in the free tier." |
+| 5 | Remove the table expiration (`expires = None`) | `403`: "Table expiration time must be less than 60 days while in sandbox mode." |
+
+Outcome: the decision stands as written. `BQ_LOAD_MODE=partition` (the default) works, the
+`table` fallback and the MotherDuck fallback are not needed, and the 60-day table expiration cannot
+be lifted, so `psa bq-rehydrate` (decision 5) is required, not optional.
 
 ## Consequences
 
