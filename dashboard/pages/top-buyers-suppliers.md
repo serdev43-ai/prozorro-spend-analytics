@@ -29,6 +29,12 @@ select region_code, region_name_en || ' / ' || region_name_uk as label from psa.
 ```sql buyers
 select
     buyer_name,
+    -- Chart label: rank + first 40 characters. Full names (often 80+ characters) squeezed the bars
+    -- out of the chart; the rank keeps two names with the same beginning apart.
+    cast(row_number() over (order by sum(case '${inputs.currency}' when 'usd' then contracted_value_usd
+        when 'eur' then contracted_value_eur else contracted_value_uah end) desc) as varchar)
+        || '. ' || case when length(buyer_name) > 40 then left(buyer_name, 39) || '…' else buyer_name end
+        as buyer_label,
     any_value(region_code) as region_code,
     sum(case '${inputs.currency}' when 'usd' then contracted_value_usd
         when 'eur' then contracted_value_eur else contracted_value_uah end) as contracted,
@@ -59,7 +65,7 @@ limit 20
 
 ## Top 20 buyers
 
-<BarChart data={buyers} x=buyer_name y=contracted swapXY=true yFmt='#,##0.0,,"M"' sort=false
+<BarChart data={buyers} x=buyer_label y=contracted swapXY=true yFmt='#,##0.0,,"M"' sort=false
     title="Contracted value, millions ({inputs.currency})"/>
 
 <DataTable data={buyers} rows=20>
