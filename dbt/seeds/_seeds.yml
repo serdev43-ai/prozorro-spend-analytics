@@ -12,7 +12,7 @@ seeds:
       Art. 3 of the Law; simplified procurement, price quotation and reports below them.
     config:
       column_types:
-        procurement_method_type: varchar
+        procurement_method_type: "{{ 'string' if target.type == 'bigquery' else 'varchar' }}"
         is_competitive: boolean
         is_above_threshold: boolean
     columns:
@@ -30,7 +30,7 @@ seeds:
     description: Ukrainian regions (24 oblasts, Kyiv City, Sevastopol City, Autonomous Republic of Crimea) with ISO 3166-2:UA codes, plus an UNKNOWN member.
     config:
       column_types:
-        region_code: varchar
+        region_code: "{{ 'string' if target.type == 'bigquery' else 'varchar' }}"
     columns:
       - name: region_code
         data_tests: [unique, not_null]
@@ -39,8 +39,8 @@ seeds:
     description: Normalised (lower-cased, trimmed) spellings of region names seen in addresses, mapped to ISO codes. Generated from regions.csv with common variants ("обл.", English names, "м.Київ").
     config:
       column_types:
-        alias_normalised: varchar
-        region_code: varchar
+        alias_normalised: "{{ 'string' if target.type == 'bigquery' else 'varchar' }}"
+        region_code: "{{ 'string' if target.type == 'bigquery' else 'varchar' }}"
     columns:
       - name: alias_normalised
         data_tests: [unique, not_null]
@@ -59,7 +59,7 @@ seeds:
       розділах") for items without a code (2 items in the 2026-12-06..12 sample).
     config:
       column_types:
-        cpv_division: varchar
+        cpv_division: "{{ 'string' if target.type == 'bigquery' else 'varchar' }}"
     columns:
       - name: cpv_division
         data_tests: [unique, not_null]

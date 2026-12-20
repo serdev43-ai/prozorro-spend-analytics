@@ -96,8 +96,10 @@ DBT_ENV := DBT_DUCKDB_PATH=$(if $(filter ci,$(TARGET)),$(CURDIR)/data/ci/psa_ci.
 dbt-deps: ## Install dbt packages
 	cd $(DBT_DIR) && $(DBT) deps
 
+# Unit tests run in dev and CI only (dbt's recommendation): they mock inputs, so prod adds nothing,
+# and their fixed test salt would trip the prod PII_SALT guard.
 dbt-build: ## dbt build TARGET=dev|ci|prod|prod_md
-	cd $(DBT_DIR) && $(DBT_ENV) $(DBT) build --target $(TARGET)
+	cd $(DBT_DIR) && $(DBT_ENV) $(DBT) build --target $(TARGET) $(if $(filter prod prod_md,$(TARGET)),--exclude-resource-type unit_test)
 
 dbt-ci: ## Fixture warehouse + snapshot replay + full dbt build with the SCD2 equivalence test
 	$(RUN) python scripts/build_fixture_bronze.py --data-dir data/ci --replay-snapshots
