@@ -1,24 +1,24 @@
 {
-  "exported_at": "2026-12-14T15:52:45+00:00",
+  "exported_at": "2026-12-20T12:42:13+00:00",
   "bronze_modified_date_min": "2026-11-14",
-  "bronze_modified_date_max": "2026-12-13",
-  "raw_tender_versions": 8853,
+  "bronze_modified_date_max": "2026-12-19",
+  "raw_tender_versions": 11993,
   "tables": {
-    "agg_buyer_spend_monthly": 6000,
-    "agg_buyer_supplier_dependence_year": 5224,
-    "agg_competition_by_method_month": 675,
+    "agg_buyer_spend_monthly": 7483,
+    "agg_buyer_supplier_dependence_year": 6376,
+    "agg_competition_by_method_month": 739,
     "agg_hhi_cpv_year": 46,
-    "agg_noncompetitive_share_month": 14,
-    "agg_region_month": 53,
-    "agg_savings_by_method_cpv": 165,
-    "agg_supplier_cpv_year": 6411,
-    "agg_supplier_spend_monthly": 6265,
+    "agg_noncompetitive_share_month": 13,
+    "agg_region_month": 52,
+    "agg_savings_by_method_cpv": 175,
+    "agg_supplier_cpv_year": 8219,
+    "agg_supplier_spend_monthly": 7965,
     "cpv_divisions": 46,
     "dim_procurement_method": 18,
     "dim_region": 28,
-    "ops_dbt_test_trend": 54,
+    "ops_dbt_test_trend": 65,
     "ops_freshness": 2,
-    "ops_ingest_runs_daily": 57
+    "ops_ingest_runs_daily": 69
   },
-  "total_bytes": 951140
+  "total_bytes": 1174479
 }

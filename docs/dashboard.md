@@ -37,18 +37,18 @@ Commit `dashboard/data/`; the `dashboard` workflow builds and deploys the site t
 `uv run python scripts/dashboard_spot_checks.py` computes three numbers that the dashboard shows
 from the exported aggregates, and again directly from `marts.fct_*`.
 
-Run on 2026-12-14 after the 22-day backfill:
+Run on 2026-12-20 after the nightly Airflow run (data through 2026-12-19):
 
-Export 2026-12-14T15:52:45+00:00: bronze 2026-11-14 .. 2026-12-13, 8853 versions
+Export 2026-12-20T12:42:13+00:00: bronze 2026-11-14 .. 2026-12-19, 11993 versions
 
 | Check | Dashboard (aggregate) | Direct from facts | Match |
 |---|---|---|---|
-| Home: contracted value, UAH (active contracts) | 3,209,631,604.8600 | 3,209,631,604.8600 | yes |
-| Home: non-competitive share of tenders (excl. cancelled/unsuccessful) | 0.8134 | 0.8134 | yes |
-| Concentration: HHI of the largest CPV division in the latest year | 5,756.3365 | 5,756.3365 | yes |
+| Home: contracted value, UAH (active contracts) | 4,471,638,332.4500 | 4,471,638,332.4500 | yes |
+| Home: non-competitive share of tenders (excl. cancelled/unsuccessful) | 0.8313 | 0.8313 | yes |
+| Concentration: HHI of the largest CPV division in the latest year | 5,421.6425 | 5,421.6425 | yes |
 
-The home page shows the first two rounded (3,209.6M UAH, 81.3%), and the concentration heatmap
-shows 5,756 for "Petroleum products, fuel, electricity and other sources of energy" in 2026.
+The home page shows the first two rounded (4,471.6M UAH, 83.1%), and the concentration heatmap
+shows 5,422 for "Petroleum products, fuel, electricity and other sources of energy" in 2026.
 
 ## Screenshots
 

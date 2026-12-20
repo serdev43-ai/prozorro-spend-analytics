@@ -4,10 +4,16 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Changed
+- Dashboard data refreshed to the 2026-12-19 window (11 993 tender versions); README answers,
+  `docs/data_model.md`, spot checks, screenshots and the GIF regenerated from it.
+
 ### Added
 - Animated dashboard tour `docs/img/dashboard-tour.gif` (`make dashboard-gif`), shown in the README.
 
 ### Fixed
+- Export privacy guard no longer flags dbt invocation UUIDs that happen to contain ten digits in
+  a row (`…-2f2525457228`); a real 10-digit id next to one is still caught.
 - "Top 20 buyers" chart labels bars with the rank and the first 40 characters; full buyer names
   had squeezed the bars out of the chart since the first build.
 
