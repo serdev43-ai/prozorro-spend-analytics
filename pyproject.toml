@@ -1,6 +1,6 @@
 [project]
 name = "psa"
-version = "0.1.0"
+version = "1.0.0"
 description = "Prozorro Spend Analytics: batch ELT over Ukrainian public procurement + NBU FX rates"
 readme = "README.md"
 license = "MIT"

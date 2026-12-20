@@ -4,6 +4,8 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-20
+
 ### Fixed
 - Seeds declare string columns per target (`varchar` broke the first BigQuery build), and prod
   builds skip unit tests, whose fixed salt tripped the prod `PII_SALT` guard.
@@ -58,3 +60,6 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
   published to GitHub Pages (ADR-0012); spot checks in `docs/dashboard.md`.
 - `make dbt-guard`: fails CI if the prod manifest has incremental models, snapshots or DML.
 - `prod-dbt.yml`: manual or nightly `dbt build --target prod` with keyless auth.
+
+[Unreleased]: https://github.com/serdev43-ai/prozorro-spend-analytics/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/serdev43-ai/prozorro-spend-analytics/releases/tag/v1.0.0
