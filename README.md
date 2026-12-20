@@ -9,7 +9,7 @@ Parquet export and deployed to GitHub Pages by
 [`.github/workflows/dashboard.yml`](.github/workflows/dashboard.yml) (first deploy 2026-12-17).
 Screenshots of all 10 pages are in [docs/dashboard.md](docs/dashboard.md).
 
-![Home page of the dashboard](docs/img/dashboard-index.png)
+![Animated tour of seven dashboard pages](docs/img/dashboard-tour.gif)
 
 ## Problem & consumer
 

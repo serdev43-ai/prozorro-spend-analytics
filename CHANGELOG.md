@@ -4,6 +4,13 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Added
+- Animated dashboard tour `docs/img/dashboard-tour.gif` (`make dashboard-gif`), shown in the README.
+
+### Fixed
+- "Top 20 buyers" chart labels bars with the rank and the first 40 characters; full buyer names
+  had squeezed the bars out of the chart since the first build.
+
 ## [1.0.0] - 2026-12-20
 
 ### Fixed

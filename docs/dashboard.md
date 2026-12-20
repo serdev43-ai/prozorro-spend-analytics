@@ -26,6 +26,7 @@ make dbt-build TARGET=dev   # or wait for Airflow's dbt_build
 make export-marts
 make dashboard-build        # strict: fails on any query or page error
 make dashboard-screenshots  # optional, docs/img/
+make dashboard-gif          # optional, docs/img/dashboard-tour.gif
 ```
 
 Commit `dashboard/data/`; the `dashboard` workflow builds and deploys the site to GitHub Pages: <https://serdev43-ai.github.io/prozorro-spend-analytics/>.
@@ -50,6 +51,16 @@ The home page shows the first two rounded (3,209.6M UAH, 81.3%), and the concent
 shows 5,756 for "Petroleum products, fuel, electricity and other sources of energy" in 2026.
 
 ## Screenshots
+
+![Animated tour of seven dashboard pages](img/dashboard-tour.gif)
+
+`make dashboard-gif` records the tour above (`scripts/dashboard_gif.py`: seven pages, a frame at the
+top and one after scrolling to the charts, 960 px, 1.8 s per frame).
+
+The first recording showed that the "Top 20 buyers" chart had been unreadable since the first
+build: buyer names of 80+ characters took the whole width and squeezed the bars to nothing. The
+error-text check could not see it. The chart now labels bars with the rank and the first 40
+characters; the table under it keeps the full names.
 
 Taken by `make dashboard-screenshots` from the local static build (1400 px wide, full page).
 

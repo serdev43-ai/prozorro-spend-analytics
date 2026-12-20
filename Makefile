@@ -202,7 +202,7 @@ tf-apply: ## terraform apply of the saved plan (owner runs it)
 ## ---------- Dashboard ----------
 # Legacy open-source Evidence 40.1.8 pinned through the template's lockfile (ADR-0012).
 EVIDENCE := cd dashboard && export SEND_ANONYMOUS_USAGE_STATS=no &&
-.PHONY: dashboard-install dashboard-dev dashboard-build dashboard-screenshots
+.PHONY: dashboard-install dashboard-dev dashboard-build dashboard-screenshots dashboard-gif
 dashboard-install: ## npm ci for the dashboard (exact lockfile)
 	$(EVIDENCE) npm ci
 
@@ -214,6 +214,9 @@ dashboard-build: ## Static build into dashboard/build (fails on any query error)
 
 dashboard-screenshots: ## PNG of every page into docs/img/ (needs dashboard-build)
 	uv run --with playwright python scripts/screenshot_dashboard.py
+
+dashboard-gif: ## Animated tour into docs/img/dashboard-tour.gif (needs dashboard-build)
+	uv run --with playwright --with pillow python scripts/dashboard_gif.py
 
 ## ---------- Security ----------
 .PHONY: secrets-scan
