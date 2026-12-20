@@ -182,8 +182,10 @@ tf-validate: ## terraform fmt -check + validate (no credentials)
 	$(TF) fmt -check -recursive
 	$(TF) validate
 
+# `tflint --init` downloads the google ruleset through the GitHub API. Unauthenticated, shared CI
+# runners hit its rate limit (403, 2026-12-20); CI passes its read-only GITHUB_TOKEN through.
 tf-lint: ## tflint with the terraform and google rulesets
-	docker run --rm -v $(TF_ABS):/data -w /data --entrypoint sh $(TFLINT_IMAGE) -c "tflint --init && tflint --format compact"
+	docker run --rm -e GITHUB_TOKEN -v $(TF_ABS):/data -w /data --entrypoint sh $(TFLINT_IMAGE) -c "tflint --init && tflint --format compact"
 
 tf-scan: ## trivy misconfiguration scan of the Terraform code
 	docker run --rm -v $(TF_ABS):/src $(TRIVY_IMAGE) config --quiet --exit-code 1 /src

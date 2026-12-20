@@ -92,5 +92,7 @@ jobs:
         run: make tf-validate
       - name: tflint (terraform + google rulesets)
         run: make tf-lint
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # read-only; avoids the anonymous API rate limit in tflint --init
       - name: trivy config scan
         run: make tf-scan
