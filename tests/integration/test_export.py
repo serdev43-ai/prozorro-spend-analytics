@@ -86,6 +86,25 @@ def test_pseudonyms_with_ten_digits_in_their_hex_are_not_flagged(tmp_path: Path)
     assert "agg_supplier_spend_monthly" in export_marts(db, tmp_path / "out").tables
 
 
+@pytest.mark.parametrize(
+    ("value", "blocked"),
+    [
+        ("e5472af5-e6bb-4ff8-bbf3-2f2525457228", False),  # dbt invocation id, seen 2026-12-20
+        ("e5472af5-e6bb-4ff8-bbf3-2f2525457228 1234567890", True),
+    ],
+)
+def test_uuids_with_ten_digits_are_not_flagged(tmp_path: Path, value: str, blocked: bool) -> None:
+    db = tmp_path / "w.duckdb"
+    make_db(db, "x")
+    with duckdb.connect(str(db)) as con:
+        con.execute("create table marts.ops_dbt_test_trend as select ? as invocation_id", [value])
+    if blocked:
+        with pytest.raises(ExportGuardFailed, match="invocation_id"):
+            export_marts(db, tmp_path / "out")
+    else:
+        assert "ops_dbt_test_trend" in export_marts(db, tmp_path / "out").tables
+
+
 @pytest.mark.parametrize("key", ["UA-EDR: 1234567890", "UA-EDR:АВ123456", "UA-EDR:123456789"])
 def test_ua_edr_keys_must_be_an_edrpou(tmp_path: Path, key: str) -> None:
     db = tmp_path / "w.duckdb"

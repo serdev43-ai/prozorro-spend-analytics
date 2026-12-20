@@ -26,10 +26,14 @@ log = get_logger(__name__)
 
 LOOKUPS = ("dim_region", "dim_procurement_method", "cpv_divisions")
 RNOKPP = r"(^|[^0-9])[0-9]{10}([^0-9]|$)"
-# Pseudonyms are hex digests ("IND:<16 hex>", "Individual entrepreneur #<8 hex>"); a hex string can
-# contain ten decimal digits in a row by chance. Exactly these tokens are blanked before the check,
-# so a real id next to them is still caught.
-PSEUDONYM = r"(IND:[0-9a-f]{16}|Individual entrepreneur #[0-9a-f]{8})"
+# Pseudonyms are hex digests ("IND:<16 hex>", "Individual entrepreneur #<8 hex>") and dbt invocation
+# ids are UUIDs; a hex string can contain ten decimal digits in a row by chance (a UUID ending in
+# "...-2f2525457228" stopped the export on 2026-12-20). Exactly these tokens are blanked before the
+# check, so a real id next to them is still caught.
+PSEUDONYM = (
+    r"(IND:[0-9a-f]{16}|Individual entrepreneur #[0-9a-f]{8}"
+    r"|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"
+)
 
 
 class ExportGuardFailed(RuntimeError):
