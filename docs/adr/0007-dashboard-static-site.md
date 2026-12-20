@@ -24,8 +24,9 @@ no runtime secrets, keeps every page and query in version control, and costs not
   (`psa export-marts`, under 1 MB on 2026-12-14). The export refuses facts, empty tables, anything
   over 20 MB and any text that looks like a personal id (docs/privacy.md, runbook I7).
 - Build: `.github/workflows/dashboard.yml` builds in strict mode and deploys to Pages.
-- Planned, not built: building from BigQuery marts in CI when GCP secrets are present. Until Phase 6
-  runs against a real Sandbox project, the committed Parquet is the only source.
+- Planned, not built: building from BigQuery marts in CI. BigQuery prod runs since 2026-12-20 and
+  its marts match DuckDB (README, "Prod on BigQuery"), but the committed Parquet stays the only
+  dashboard source: Pages needs no credentials, and the numbers are the same.
 
 ### Consequences
 

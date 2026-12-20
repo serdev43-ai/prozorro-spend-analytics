@@ -5,6 +5,12 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 ## [Unreleased]
 
 ### Fixed
+- Seeds declare string columns per target (`varchar` broke the first BigQuery build), and prod
+  builds skip unit tests, whose fixed salt tripped the prod `PII_SALT` guard.
+- Ingestion DAGs retry for about 13 hours, so a night with the laptop asleep no longer loses a day
+  (runbook I8).
+- The dashboard deploys from `build/` and keeps page links absolute; the first Pages build failed
+  on a relative link.
 - `warehouse_load.reconcile` checks only the partitions its load considered; during a backfill it
   failed on days published after the load (ADR-0008).
 - Prod dbt targets refuse to compile without a secret `PII_SALT` of at least 32 characters.
@@ -17,6 +23,10 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
   2026-12-08 backfill.
 
 ### Added
+- BigQuery Sandbox prod, run for real (2026-12-19..20): Sandbox experiment (ADR-0003), Terraform
+  apply, first load, dbt prod build with full DuckDB parity, partition measurements (ADR-0005) and
+  usage figures (docs/cost.md). Scripts: `scripts/bq_sandbox_experiment.py`,
+  `scripts/bq_partition_measurements.py`.
 - Project scaffold: uv-managed Python package `psa`, typer CLI, pydantic-settings config, structlog JSON logs.
 - Tooling: ruff, mypy (strict), pytest markers, pre-commit, GitHub Actions CI.
 - Docs skeleton, ADR template, versions record.

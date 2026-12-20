@@ -28,10 +28,22 @@ about 150 MB of bronze per day, and the details walk would take about 100 min pe
 
 ## BigQuery Sandbox usage
 
-**Not measured yet.** Phase 6 (the real Sandbox experiment, `terraform apply`, loads and dbt prod)
-needs the owner's GCP project. Once it has run, this section gets the storage from
-`INFORMATION_SCHEMA.TABLE_STORAGE` and the bytes processed per dbt run from
-`INFORMATION_SCHEMA.JOBS`, against the 10 GiB and 1 TiB limits.
+Measured 2026-12-20 in project `prozorro-spend-analytics-14136` after loading 2026-11-14..12-19
+(2 % sample) and one `dbt build --target prod`.
+
+| Item | Measured | Limit | Share | Source |
+|---|---|---|---|---|
+| Storage: `raw` (3 tables) | 43 113 417 bytes | | | `<dataset>.__TABLES__` |
+| Storage: `marts` (26 tables) | 23 212 243 bytes | | | `<dataset>.__TABLES__` |
+| Storage: `ops`; `staging` and `intermediate` are views | 24 593 bytes; 0 | | | `<dataset>.__TABLES__` |
+| Storage total | 66.4 MB | 10 GiB | 0.6 % | |
+| First full load (389 partition jobs + 2 ops tables) | 397 load jobs, 43.2 MB | load jobs are free | | `INFORMATION_SCHEMA.JOBS` |
+| One `dbt build --target prod` (178 nodes, 76 s) | 180 query jobs: 330 MB processed, 1.97 GB billed | 1 TiB/month | 0.18 % per run | `INFORMATION_SCHEMA.JOBS` |
+| 30 daily prod runs (projection from the run above) | about 59 GB billed | 1 TiB/month | about 5.7 % | arithmetic |
+
+Billed is six times processed because BigQuery bills at least 10 MiB per query, and dbt runs a query
+per model and per test. `INFORMATION_SCHEMA.TABLE_STORAGE` is not readable in this Sandbox project
+("Access Denied" for the owner), so storage comes from `__TABLES__`.
 
 Guardrails that are already in place:
 - Load jobs only, no streaming or DML (CI guard `make dbt-guard`), so nothing needs billing.

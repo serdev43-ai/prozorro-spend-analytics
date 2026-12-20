@@ -1,6 +1,6 @@
 # ADR-0005: Integer-range partitioning and clustering on BigQuery
 
-- Status: accepted; byte measurements pending the Sandbox project
+- Status: accepted; measured on the Sandbox on 2026-12-20
 - Date: 2026-12-14
 
 ## Context
@@ -26,7 +26,28 @@ procurement method, CPV division and region.
   metadata.
 - The configs are conditional on `target.type == 'bigquery'`, so DuckDB ignores them.
 
-## Measurements: NOT RUN YET
+## Measurements (2026-12-20, `scripts/bq_partition_measurements.py`)
 
-Three dashboard queries, as dry runs (bytes processed) with and without a partition filter, and on
-clustered vs unclustered copies. Results go here and in docs/cost.md.
+Data: the 2 % sample after loading 2026-11-14..12-19. `fct_tenders` 11 398 rows / 4.5 MB in 2
+non-empty partitions (202611, 202612); `fct_contracts` 10 692 rows / 4.2 MB in 4 (202609..202612).
+Each query ran against the prod table and two CTAS copies (partitioned only; plain), with the
+cache off. "Processed" is `total_bytes_processed` of the real job; the dry-run estimate was the
+same within 40 bytes.
+
+| Query (month 202612) | Partitioned + clustered | Partitioned only | Plain | Billed, every variant |
+|---|---|---|---|---|
+| q1 contracted value, active contracts, one month | 218 388 | 218 388 | 343 087 | 10 485 760 |
+| q2 non-competitive share, one month | 145 158 | 145 158 | 222 753 | 10 485 760 |
+| q3 one method (`aboveThreshold`) in one month, by CPV division | 237 313 | 237 353 | 366 557 | 10 485 760 |
+| q4 whole table, no filter | 318 949 | 318 949 | 318 949 | 10 485 760 |
+
+What this shows, and what it does not:
+- Partition pruning works: one month of two reads 35–36 % fewer bytes (q1–q3), and a query without
+  a partition filter reads everything (q4). The saving grows with history: a dashboard month out of
+  N months reads about 1/N of a fact table.
+- Clustering made no measurable difference at this size (40 bytes on q3). The tables are a few MB,
+  far below the size where BigQuery can skip clustered blocks; it is kept for the full-feed and
+  multi-year case, where it costs nothing to declare.
+- Billing is flat: BigQuery bills at least 10 MiB per query, so at the 2 % sample every query costs
+  the same against the 1 TiB monthly quota. Partitioning matters for quota only once a scanned
+  partition exceeds 10 MiB (about 25× the current fact size).

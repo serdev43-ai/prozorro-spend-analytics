@@ -52,11 +52,11 @@ Pages answers seven business questions. It costs nothing to run.
 | Warehouse after backfill | 8 853 versions, 8 844 tenders, 8 175 contracts | data_model.md |
 | Tests | 136 dbt data tests + 6 unit tests, 150 pytest | README |
 | Clean clone to dashboard-ready marts | see README Quickstart | README |
-| Bytes saved by partitioning | **not measured yet** (needs the Sandbox project) | ADR-0005 |
+| Bytes saved by partitioning | 35–36 % fewer bytes processed for a one-month query; billed bytes unchanged (10 MiB minimum per query) | ADR-0005 |
 | Cost | $0 | docs/cost.md |
 
 ## If asked "what would you do next"
 
-Run Phase 6 against a real Sandbox project and measure bytes processed with and without
-partitioning; the Sandbox expiry experiment (ADR-0003); a scheduled CI job that refreshes the dashboard
-export; normalising look-alike letters in buyer names (runbook I6).
+Turn on the BigQuery load in Airflow: the DAG already has the task (`WAREHOUSE_TARGETS=duckdb,bigquery`),
+but the containers have no Google credentials yet, so `make load-bq` runs by hand. Then a scheduled CI
+job that refreshes the dashboard export; normalising look-alike letters in buyer names (runbook I6).

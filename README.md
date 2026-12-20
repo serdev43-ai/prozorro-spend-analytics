@@ -120,8 +120,8 @@ aggregates for the dashboard. ER diagram and grains: [docs/data_model.md](docs/d
 - **As-of FX join** ([ADR-0010](docs/adr/0010-contract-dates-and-fx.md)): NBU rate valid on the contract
   date over a calendar spine; a day without a published rate takes the latest earlier one.
 - **Integer-range partitions** ([ADR-0005](docs/adr/0005-partitioning-and-clustering.md)): Sandbox
-  partitions on a time column expire 60 days after the partition date, not the load date. Bytes saved
-  are **not measured yet** (needs the Sandbox project).
+  partitions on a time column expire 60 days after the partition date, not the load date (the
+  experiment saw a year-old row vanish on load). A one-month query reads 35 % fewer bytes.
 - **Static dashboard on Pages** ([ADR-0007](docs/adr/0007-dashboard-static-site.md),
   [ADR-0012](docs/adr/0012-dashboard-evidence-legacy.md)) instead of Streamlit: never sleeps, no runtime
   secrets.
@@ -159,10 +159,20 @@ policy: [docs/data_quality.md](docs/data_quality.md).
 
 ## Prod on BigQuery
 
-Terraform, the loader (`psa load bigquery`, `psa bq-rehydrate`), the WIF-based `prod-dbt`
-workflow and the CI materialization guard are built and tested offline. **Not run yet:** the real
-Sandbox experiment, `terraform apply`, the first load and the dbt prod build. They need the owner's
-GCP project (ADR-0003, ADR-0005 list exactly what will be measured).
+Run on 2026-12-19..20 against a real Sandbox project (no billing account):
+- **Experiment (ADR-0003):** partition-decorator load jobs replace only their partition; a DAY
+  partition older than 60 days is dropped the moment it is loaded; CTAS works; `MERGE` fails with
+  `billingNotEnabled`; the 60-day table expiry cannot be removed.
+- **Terraform:** 19 resources (datasets, a least-privilege loader account, Workload Identity
+  Federation for this repository only); a second `plan` shows no changes.
+- **Load:** 389 partition load jobs, 12 992 rows; BigQuery raw matches DuckDB raw partition by
+  partition (0 mismatches). A changed-only reload took 18 s for 4 partitions.
+- **dbt prod:** PASS=177, WARN=1, ERROR=0. All 26 shared marts tables and five headline numbers
+  are identical in BigQuery and DuckDB, including the pseudonyms. The first run found two
+  DuckDB-only assumptions (seed types, unit tests on prod), fixed since.
+- **Usage:** 66 MB of 10 GiB storage; one prod run bills 1.97 GB of the 1 TiB monthly quota
+  (docs/cost.md). Partition pruning cuts bytes processed by 35 % on a month filter; clustering does
+  nothing measurable at this size (ADR-0005).
 
 ## Cost
 
