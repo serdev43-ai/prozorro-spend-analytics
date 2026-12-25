@@ -2,7 +2,7 @@
 
 - Status: accepted (the framework version is ADR-0012)
 - Date: 2026-12-14
-- Deciders: Serhij Antonyuk
+- Deciders: Serhii Antoniuk
 
 ## Context and problem statement
 

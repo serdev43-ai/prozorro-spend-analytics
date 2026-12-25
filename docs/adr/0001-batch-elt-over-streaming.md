@@ -2,7 +2,7 @@
 
 - Status: accepted
 - Date: 2026-12-14
-- Deciders: Serhij Antonyuk
+- Deciders: Serhii Antoniuk
 
 ## Context and problem statement
 

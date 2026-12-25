@@ -2,7 +2,7 @@
 
 - Status: proposed | accepted | superseded by ADR-XXXX
 - Date: YYYY-MM-DD
-- Deciders: Serhij Antonyuk
+- Deciders: Serhii Antoniuk
 
 ## Context and problem statement
 
