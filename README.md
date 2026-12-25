@@ -1,5 +1,7 @@
 # Prozorro Spend Analytics
 
+[![CI](https://github.com/serdev43-ai/prozorro-spend-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/serdev43-ai/prozorro-spend-analytics/actions/workflows/ci.yml)
+
 Batch ELT on Ukrainian public procurement: the Prozorro API and NBU exchange rates go to bronze
 Parquet, then to DuckDB (dev/CI) or the BigQuery Sandbox (prod), through dbt Kimball marts with
 SCD2 dimensions, to a static Evidence dashboard. Airflow 3.4 orchestrates. Total cost: $0.
